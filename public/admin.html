@@ -1,0 +1,1006 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex">
+<title>Panel · Fantasy Liga</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Panel de trabajo: barra lateral con las secciones, a la derecha el contenido. La alineación es la pantalla principal. */
+:root {
+  --bg: #f2f5f9; --surface: #ffffff; --fg: #111a27; --muted: #5b6778; --line: #dbe2ec;
+  --accent: #1d5cff; --accent-soft: #e4ecff; --on-accent: #ffffff;
+  --ok: #12804a; --ok-soft: #dcf3e6; --warn: #9a5b00; --warn-soft: #fdeccb; --bad: #b3261e; --bad-soft: #fbdedb;
+  --pitch-a: #2f7d4f; --pitch-b: #2a7248; --pitch-mark: rgba(255, 255, 255, .38);
+  --font-display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e141d; --surface: #161e2b; --fg: #e8eef7; --muted: #9aa7ba; --line: #263246;
+    --accent: #6c97ff; --accent-soft: #1d2b4a; --on-accent: #0b1220;
+    --ok: #55d08c; --ok-soft: #173627; --warn: #f1b64f; --warn-soft: #3a2c10; --bad: #ff8a80; --bad-soft: #3d1b19;
+    --pitch-a: #1f5a3a; --pitch-b: #1b5033; --pitch-mark: rgba(255, 255, 255, .28);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e141d; --surface: #161e2b; --fg: #e8eef7; --muted: #9aa7ba; --line: #263246;
+  --accent: #6c97ff; --accent-soft: #1d2b4a; --on-accent: #0b1220;
+  --ok: #55d08c; --ok-soft: #173627; --warn: #f1b64f; --warn-soft: #3a2c10; --bad: #ff8a80; --bad-soft: #3d1b19;
+  --pitch-a: #1f5a3a; --pitch-b: #1b5033; --pitch-mark: rgba(255, 255, 255, .28);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 15px; line-height: 1.45; }
+h1, h2, h3 { font-family: var(--font-display); margin: 0; text-wrap: balance; }
+h2 { font-size: 1.15rem; }
+button, input, select, textarea { font: inherit; color: var(--fg); }
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+[hidden] { display: none !important; }
+
+/* Acceso */
+.login { min-height: 100vh; display: grid; place-items: center; padding: 16px; }
+.login form { width: 100%; max-width: 360px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 14px; }
+.login p { margin: 0; color: var(--muted); }
+.err { color: var(--bad); font-size: .9rem; margin: 0; }
+
+/* Estructura */
+.top { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; justify-content: space-between; background: var(--surface); border-bottom: 1px solid var(--line); padding: 10px max(16px, env(safe-area-inset-right, 0px)) 10px max(16px, env(safe-area-inset-left, 0px)); }
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand .mark { width: 34px; height: 34px; border-radius: 8px; background: var(--fg); color: var(--bg); display: grid; place-items: center; font-family: var(--font-display); font-weight: 700; }
+.brand small { color: var(--muted); display: block; font-size: .78rem; }
+.top .right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.savestate { font-size: .84rem; color: var(--muted); }
+.savestate.saved { color: var(--ok); }
+.savestate.error { color: var(--bad); }
+.savestate.dirty, .savestate.saving { color: var(--warn); }
+.layout { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 20px; max-width: 1280px; margin: 0 auto; padding: 18px max(16px, env(safe-area-inset-right, 0px)) 60px max(16px, env(safe-area-inset-left, 0px)); }
+.side { display: flex; flex-direction: column; gap: 4px; align-self: start; position: sticky; top: 74px; }
+.side button { text-align: left; background: none; border: 0; padding: 10px 12px; border-radius: 8px; cursor: pointer; color: var(--muted); font-weight: 500; }
+.side button:hover { background: var(--accent-soft); color: var(--fg); }
+.side button[aria-current="page"] { background: var(--accent); color: var(--on-accent); }
+.main { min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px; min-width: 0; }
+.card h3 { font-size: 1rem; margin-bottom: 10px; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.toolbar .grow { flex: 1; }
+.hint { color: var(--muted); font-size: .86rem; margin: 0; }
+.hint.ok { color: var(--ok); }
+.hint.warn { color: var(--warn); }
+.notice { background: var(--warn-soft); color: var(--warn); padding: 10px 12px; border-radius: 8px; font-size: .9rem; }
+.notice.bad { background: var(--bad-soft); color: var(--bad); }
+.notice.good { background: var(--ok-soft); color: var(--ok); }
+
+/* Controles */
+.btn { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 8px 14px; cursor: pointer; font-weight: 500; }
+.btn:hover { border-color: var(--accent); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.btn.danger { color: var(--bad); }
+.btn.sm { padding: 5px 10px; font-size: .84rem; }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.seg { display: flex; flex-wrap: wrap; gap: 6px; }
+.seg button { background: var(--surface); border: 1px solid var(--line); padding: 7px 12px; border-radius: 8px; cursor: pointer; font-weight: 500; }
+.seg button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+input[type=text], input[type=number], input[type=url], input[type=password], input[type=datetime-local], select, textarea {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; min-width: 0;
+}
+textarea { width: 100%; min-height: 110px; resize: vertical; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .85rem; }
+label.f { display: flex; flex-direction: column; gap: 4px; font-size: .8rem; color: var(--muted); min-width: 0; }
+input[type=range] { accent-color: var(--accent); width: 100%; min-width: 80px; }
+
+/* Avatares y estados */
+.av { width: 38px; height: 38px; border-radius: 50%; display: inline-grid; place-items: center; color: #fff; font-family: var(--font-display); font-weight: 700; font-size: .85rem; overflow: hidden; flex: none; }
+.av img { width: 100%; height: 100%; object-fit: cover; }
+.av.sm { width: 30px; height: 30px; font-size: .72rem; }
+.st { border: 0; border-radius: 99px; padding: 2px 8px; font-size: .68rem; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; cursor: pointer; }
+.st.ok { background: var(--ok-soft); color: var(--ok); }
+.st.duda { background: var(--warn-soft); color: var(--warn); }
+.st.baja { background: var(--bad-soft); color: var(--bad); }
+.pc { display: flex; align-items: center; gap: 3px; }
+.pc input { width: 58px; text-align: right; padding: 5px 6px; font-variant-numeric: tabular-nums; font-weight: 600; }
+.pc span { color: var(--muted); font-size: .85rem; }
+
+/* Alineación */
+.split { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(280px, 1fr); gap: 16px; align-items: start; }
+.pitch { position: relative; height: 680px; border-radius: 10px; border: 1px solid var(--line); overflow: hidden; touch-action: pan-y;
+  background: repeating-linear-gradient(180deg, var(--pitch-a) 0 68px, var(--pitch-b) 68px 136px); }
+.pitch.over { box-shadow: inset 0 0 0 3px #ffd23f; }
+.mk { position: absolute; border: 2px solid var(--pitch-mark); pointer-events: none; }
+.mk.box-a { left: 26%; right: 26%; top: -2px; height: 15%; }
+.mk.six-a { left: 38%; right: 38%; top: -2px; height: 6%; }
+.mk.box-b { left: 26%; right: 26%; bottom: -2px; height: 15%; }
+.mk.six-b { left: 38%; right: 38%; bottom: -2px; height: 6%; }
+.mk.mid { left: 0; right: 0; top: 50%; border-width: 2px 0 0; }
+.mk.circle { left: 50%; top: 50%; width: 96px; height: 96px; border-radius: 50%; transform: translate(-50%, -50%); }
+.gridov { position: absolute; inset: 0; pointer-events: none; background-image: linear-gradient(rgba(255,255,255,.14) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.14) 1px, transparent 1px); background-size: 5% 5%; }
+.tok { position: absolute; z-index: 2; transform: translate(-50%, -50%); width: 84px; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 3px; background: var(--surface); border: 2px solid transparent; border-radius: 10px; cursor: grab; text-align: center; touch-action: none; user-select: none; -webkit-user-select: none; box-shadow: 0 2px 8px rgba(0,0,0,.25); }
+.tok .nm { font-size: .74rem; line-height: 1.15; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tok.sel, .brow.sel { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+.tok .pc input { width: 44px; padding: 3px 4px; }
+.tok img, .brow img { -webkit-user-drag: none; pointer-events: none; }
+.brow { user-select: none; -webkit-user-select: none; }
+.brow .av { touch-action: none; }
+.dragging { opacity: .35; }
+[data-bench-area].over { border-color: #ffd23f; box-shadow: 0 0 0 3px #ffd23f; }
+.ghost { position: fixed; z-index: 1000; pointer-events: none; transform: translate(-50%, -50%); display: flex; align-items: center; gap: 8px; padding: 6px 12px 6px 6px; background: var(--surface); border: 2px solid var(--accent); border-radius: 999px; box-shadow: 0 8px 24px rgba(0,0,0,.35); font-size: .85rem; }
+.chk { display: flex; align-items: center; gap: 6px; font-size: .85rem; color: var(--muted); }
+.bench h3 { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.benchlist { display: flex; flex-direction: column; gap: 6px; max-height: 620px; overflow-y: auto; margin-top: 10px; padding: 2px; }
+.brow { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; gap: 8px; align-items: center; padding: 6px 8px; background: var(--bg); border: 2px solid transparent; border-radius: 8px; cursor: grab; }
+.brow .bn { min-width: 0; }
+.brow .bn b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .9rem; }
+.brow .bn small { color: var(--muted); }
+
+/* Tablas */
+.tbl { width: 100%; border-collapse: collapse; }
+.tbl th { text-align: left; font-size: .72rem; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); padding: 6px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.tbl td { padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.tbl input[type=text] { width: 100%; }
+.scrollx { overflow-x: auto; }
+.mrow { display: grid; grid-template-columns: auto minmax(120px, 1fr) auto minmax(120px, 1fr) auto auto; gap: 8px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.mrow input[type=number] { width: 56px; text-align: center; }
+.scorebox { display: flex; align-items: center; gap: 4px; }
+.row2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; align-items: end; }
+.alertrow { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.tagsrc { font-size: .7rem; font-weight: 700; padding: 2px 8px; border-radius: 4px; background: var(--accent-soft); color: var(--accent); text-transform: uppercase; }
+
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; gap: 12px; }
+  .side { flex-direction: row; overflow-x: auto; position: static; padding-bottom: 4px; }
+  .side button { white-space: nowrap; }
+  .split { grid-template-columns: 1fr; }
+  .pitch { min-height: 600px; }
+  .benchlist { max-height: 420px; }
+  .mrow { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 480px) {
+  .pitch { height: 560px; }
+  .tok { width: 70px; padding: 4px 1px; gap: 2px; }
+  .tok .av { width: 28px; height: 28px; }
+  .tok .nm { font-size: .64rem; }
+  .tok .pc input { width: 46px; padding: 3px 1px; text-align: center; font-size: .78rem; }
+  .tok .pc span { display: none; }
+  .tok .st { font-size: .54rem; padding: 2px 4px; letter-spacing: 0; }
+}
+</style>
+</head>
+<body>
+
+<div class="login" id="login">
+  <form id="login-form">
+    <div class="brand"><span class="mark">FL</span><div><h1 style="font-size:1.2rem">Panel de administración</h1></div></div>
+    <p>Introduce la clave de administración que pusiste en el archivo .env.</p>
+    <label class="f" for="token">Clave<input id="token" type="password" autocomplete="current-password" required></label>
+    <p class="err" id="login-err" hidden></p>
+    <button class="btn primary" type="submit">Entrar</button>
+  </form>
+</div>
+
+<div id="app" hidden>
+  <header class="top">
+    <div class="brand"><span class="mark">FL</span><div><b>Fantasy Liga</b><small id="season-label">Panel de administración</small></div></div>
+    <div class="right">
+      <span class="savestate" id="savestate" role="status"></span>
+      <a class="btn sm" href="/" target="_blank" rel="noopener">Ver la web</a>
+      <button class="btn sm" type="button" data-act="logout">Salir</button>
+    </div>
+  </header>
+  <div class="layout">
+    <nav class="side" id="nav" aria-label="Secciones"></nav>
+    <main class="main" id="main"></main>
+  </div>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const POS = ['POR', 'DEF', 'MED', 'DEL'];
+const POSN = { POR: 'Portero', DEF: 'Defensa', MED: 'Centrocampista', DEL: 'Delantero' };
+const FORMS = { '4-3-3': [4, 3, 3], '4-4-2': [4, 4, 2], '3-5-2': [3, 5, 2], '5-3-2': [5, 3, 2], '4-5-1': [4, 5, 1], '3-4-3': [3, 4, 3] };
+const STAT = { ok: 'Disponible', duda: 'Duda', baja: 'Baja' };
+const TABS = [['lineup', 'Alineación'], ['squad', 'Plantilla'], ['teams', 'Equipos'], ['calendar', 'Calendario'], ['news', 'Novedades'], ['backups', 'Copias']];
+const OF_URL = 'https://raw.githubusercontent.com/openfootball/football.json/master/2026-27/es.1.json';
+
+let token = '';
+try { token = sessionStorage.getItem('fl-admin-panel') || ''; } catch { /* sin almacenamiento */ }
+const S = { doc: null, hasApi: false, tab: 'lineup', team: null, sel: null, filter: '', round: null, save: '', saveMsg: '', err: '', info: '', imp: null, impMsg: '', alerts: [], confirm: null, paste: false, drag: null };
+
+/* ---------- Comunicación con el servidor ---------- */
+async function call(method, url, body) {
+  const res = await fetch(url, {
+    method,
+    headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
+    body: body === undefined ? undefined : JSON.stringify(body)
+  });
+  const data = await res.json().catch(() => ({}));
+  if (res.status === 401) { logout('La clave no es correcta.'); throw new Error('Clave incorrecta'); }
+  if (!res.ok) throw new Error(data.error || 'Error ' + res.status);
+  return data;
+}
+
+let timer = null;
+function touch() { S.save = 'dirty'; paintSave(); clearTimeout(timer); timer = setTimeout(save, 900); }
+async function save() {
+  clearTimeout(timer);
+  S.save = 'saving'; paintSave();
+  try {
+    const r = await call('PUT', '/api/admin/manual', S.doc);
+    S.doc.updatedAt = r.updatedAt;
+    S.save = 'saved'; S.saveMsg = '';
+  } catch (e) {
+    S.save = 'error'; S.saveMsg = e.message;
+    if (/se actualizaron/.test(e.message)) {
+      try { S.doc = (await call('GET', '/api/admin/manual')).manual; S.save = 'saved'; S.info = 'El servidor actualizó el calendario (horarios automáticos) y se han recargado los datos. Si no ves tu último cambio, repítelo.'; render(); } catch { /* se queda el error */ }
+    }
+  }
+  paintSave();
+}
+function paintSave() {
+  const el = $('#savestate');
+  const txt = { dirty: 'Cambios sin guardar…', saving: 'Guardando…', saved: 'Guardado', error: 'No se pudo guardar: ' + S.saveMsg, '': '' }[S.save];
+  el.textContent = txt; el.className = 'savestate ' + S.save;
+}
+window.addEventListener('beforeunload', e => { if (S.save === 'dirty' || S.save === 'saving') { e.preventDefault(); e.returnValue = ''; } });
+
+/* ---------- Datos ---------- */
+const D = () => S.doc;
+const team = id => D().teams.find(t => t.id === id);
+const player = id => D().players.find(p => p.id === id);
+const teamPlayers = id => D().players.filter(p => p.team === id);
+const nextId = (list, base) => String(Math.max(base - 1, ...list.map(x => Number(x.id) || 0)) + 1);
+const hash = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
+const clampPct = v => Math.max(0, Math.min(100, Math.round(Number(v) || 0)));
+
+function ensureState() {
+  if (!S.team || !team(S.team)) S.team = D().teams[0] ? D().teams[0].id : null;
+}
+
+// La alineación es una lista de hasta 11 jugadores con posición libre en el campo
+// (x, y en %: x 0 izquierda, y 0 ataque arriba, y 100 portería propia abajo)
+const XR = [10, 90], YR = [7, 93];
+const r1 = v => Math.round(v * 10) / 10;
+function clampXY(q) { q.x = r1(Math.max(XR[0], Math.min(XR[1], q.x))); q.y = r1(Math.max(YR[0], Math.min(YR[1], q.y))); return q; }
+function lineupOf(t) {
+  const seen = new Set();
+  const list = ((t.lineup && Array.isArray(t.lineup.players)) ? t.lineup.players : []).filter(q => {
+    const p = player(q.id);
+    if (!p || p.team !== t.id || seen.has(q.id)) return false;
+    seen.add(q.id); clampXY(q); return true;
+  }).slice(0, 11);
+  t.lineup = { players: list };
+  return list;
+}
+const idsInXI = t => new Set(lineupOf(t).map(q => q.id));
+function formSlots(form) {
+  const [d, m, f] = FORMS[form] || FORMS['4-3-3'];
+  const row = (n, k, y) => Array.from({ length: n }, (_, i) => ({ k, x: r1((i + 1) / (n + 1) * 100), y }));
+  return [...row(1, 'POR', 90), ...row(d, 'DEF', 70), ...row(m, 'MED', 45), ...row(f, 'DEL', 18)];
+}
+// Pone (o mueve) a un jugador en un punto del campo. Devuelve false si el once ya está completo.
+function place(t, id, x, y) {
+  const list = lineupOf(t);
+  if (S.snap) { x = Math.round(x / 5) * 5; y = Math.round(y / 5) * 5; }
+  const q = list.find(v => v.id === id);
+  if (q) { q.x = x; q.y = y; clampXY(q); return true; }
+  if (list.length >= 11) return false;
+  list.push(clampXY({ id, x, y }));
+  return true;
+}
+const removeXI = (t, id) => { t.lineup = { players: lineupOf(t).filter(q => q.id !== id) }; };
+// Soltar sobre otro jugador: si venía del campo se intercambian, si venía del banquillo lo sustituye
+function dropOn(t, id, occId) {
+  const list = lineupOf(t);
+  const o = list.find(q => q.id === occId), me = list.find(q => q.id === id);
+  if (!o) return;
+  if (me) { [me.x, o.x] = [o.x, me.x]; [me.y, o.y] = [o.y, me.y]; } else o.id = id;
+}
+// Reordena a los jugadores colocados según el sistema elegido (porteros, defensas, medios y delanteros por filas)
+function layout(t) {
+  const slots = formSlots(t.formation);
+  lineupOf(t).map(q => ({ q, p: player(q.id) }))
+    .sort((a, b) => POS.indexOf(a.p.pos) - POS.indexOf(b.p.pos) || a.q.x - b.q.x)
+    .forEach((o, i) => { o.q.x = slots[i].x; o.q.y = slots[i].y; });
+}
+function autofill(t) {
+  const slots = formSlots(t.formation);
+  const pool = teamPlayers(t.id).filter(p => p.status !== 'baja').sort((a, b) => b.pct - a.pct);
+  const used = new Set();
+  const picked = new Array(slots.length).fill(null);
+  POS.forEach(k => {
+    const idx = slots.map((s, i) => (s.k === k ? i : -1)).filter(i => i >= 0);
+    pool.filter(p => p.pos === k).slice(0, idx.length).forEach((p, j) => { picked[idx[j]] = p.id; used.add(p.id); });
+  });
+  picked.forEach((v, i) => {
+    if (v) return;
+    const p = pool.find(x => !used.has(x.id));
+    if (p) { picked[i] = p.id; used.add(p.id); }
+  });
+  t.lineup = { players: picked.map((id, i) => (id ? { id, x: slots[i].x, y: slots[i].y } : null)).filter(Boolean) };
+}
+
+/* ---------- Fechas (hora de Madrid) ---------- */
+function madridOffset(utcMs) {
+  const p = {};
+  new Intl.DateTimeFormat('en-US', { timeZone: 'Europe/Madrid', hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' })
+    .formatToParts(new Date(utcMs)).forEach(x => { p[x.type] = x.value; });
+  return (Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute) - utcMs) / 60000;
+}
+function madridToISO(dateStr, timeStr) {
+  const [y, m, d] = dateStr.split('-').map(Number);
+  const tm = (timeStr || '').match(/^(\d{1,2}):(\d{2})/);
+  const guess = Date.UTC(y, m - 1, d, tm ? Number(tm[1]) : 0, tm ? Number(tm[2]) : 0);
+  const first = guess - madridOffset(guess) * 60000;
+  return new Date(guess - madridOffset(first) * 60000).toISOString();
+}
+function isoToInput(iso) {
+  const p = {};
+  new Intl.DateTimeFormat('en-US', { timeZone: 'Europe/Madrid', hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' })
+    .formatToParts(new Date(iso)).forEach(x => { p[x.type] = x.value; });
+  return `${p.year}-${p.month}-${p.day}T${p.hour}:${p.minute}`;
+}
+const inputToISO = v => { const [d, t] = v.split('T'); return madridToISO(d, t); };
+
+/* ---------- Pintado general ---------- */
+function avatar(p, cls = '') {
+  if (p.photo) return `<span class="av ${cls}"><img src="${esc(p.photo)}" alt="" loading="lazy"></span>`;
+  const ini = p.name.split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase();
+  return `<span class="av ${cls}" style="background:hsl(${hash(p.name) % 360} 42% 38%)">${esc(ini)}</span>`;
+}
+const teamSelect = () => `<select id="teamsel" aria-label="Equipo">${D().teams.map(t => `<option value="${t.id}"${t.id === S.team ? ' selected' : ''}>${esc(t.name)}</option>`).join('')}</select>`;
+const posSelect = (val, attrs) => `<select ${attrs}>${POS.map(k => `<option value="${k}"${k === val ? ' selected' : ''}>${POSN[k]}</option>`).join('')}</select>`;
+const statusSelect = (val, attrs) => `<select ${attrs}>${Object.keys(STAT).map(k => `<option value="${k}"${k === val ? ' selected' : ''}>${STAT[k]}</option>`).join('')}</select>`;
+const banner = () => (S.err ? `<div class="notice bad" role="alert">${esc(S.err)}</div>` : '') + (S.info ? `<div class="notice good" role="status">${esc(S.info)}</div>` : '');
+
+function renderNav() {
+  $('#nav').innerHTML = TABS.map(([k, n]) => `<button type="button" data-tab="${k}"${S.tab === k ? ' aria-current="page"' : ''}>${n}</button>`).join('');
+  $('#season-label').textContent = S.doc ? 'Temporada ' + S.doc.season : 'Panel de administración';
+}
+
+function render() {
+  renderNav();
+  if (!S.doc) { $('#main').innerHTML = onboarding(); return; }
+  const views = { lineup: renderLineup, squad: renderSquad, teams: renderTeams, calendar: renderCalendar, news: renderNews, backups: renderBackups };
+  $('#main').innerHTML = banner() + views[S.tab]();
+}
+
+function onboarding() {
+  return `${banner()}<div class="card"><h2>Empieza por aquí</h2>
+    <p class="hint" style="margin:6px 0 14px">Todavía no hay datos manuales. Con ellos la web usa lo que tú coloques en este panel en lugar de los datos de la API.</p>
+    <div class="toolbar">
+      <button class="btn primary" type="button" data-act="seed"${S.hasApi ? '' : ' disabled'}>Copiar los datos descargados de la API</button>
+      <button class="btn" type="button" data-act="empty">Empezar vacío</button>
+    </div>
+    <p class="hint" style="margin-top:10px">${S.hasApi ? 'La primera opción copia equipos, plantillas y porcentajes de la temporada que descargaste. Después podrás cambiarlo todo.' : 'Aún no has descargado datos de la API, así que solo puedes empezar vacío.'}</p></div>`;
+}
+
+/* ---------- Pestaña: Alineación ---------- */
+function tokHtml(q) {
+  const p = player(q.id);
+  return `<div class="tok${S.sel === p.id ? ' sel' : ''}" data-pid="${p.id}" style="left:${q.x}%;top:${q.y}%" tabindex="0" title="Arrastra para colocar. Flechas del teclado para afinar.">
+    ${avatar(p)}<b class="nm" title="${esc(p.name)}">${esc(p.name)}</b>
+    <div class="pc"><input type="number" min="0" max="100" value="${p.pct}" data-pct="${p.id}" aria-label="Porcentaje de ${esc(p.name)}"><span>%</span></div>
+    <button type="button" class="st ${p.status}" data-status="${p.id}" title="Cambiar estado">${STAT[p.status]}</button></div>`;
+}
+
+function benchListHtml(t) {
+  const inXI = idsInXI(t);
+  const f = S.filter.trim().toLowerCase();
+  const list = teamPlayers(t.id).filter(p => !inXI.has(p.id) && (!f || p.name.toLowerCase().includes(f)))
+    .sort((a, b) => POS.indexOf(a.pos) - POS.indexOf(b.pos) || b.pct - a.pct);
+  if (!list.length) return '<p class="hint">No hay jugadores en el banquillo.</p>';
+  return list.map(p => `<div class="brow${S.sel === p.id ? ' sel' : ''}" data-bench-row="${p.id}" data-pid="${p.id}" tabindex="0">
+    ${avatar(p, 'sm')}<div class="bn"><b title="${esc(p.name)}">${esc(p.name)}</b><small>${POSN[p.pos]}</small></div>
+    <div class="pc"><input type="number" min="0" max="100" value="${p.pct}" data-pct="${p.id}" aria-label="Porcentaje de ${esc(p.name)}"><span>%</span></div>
+    <button type="button" class="st ${p.status}" data-status="${p.id}" title="Cambiar estado">${STAT[p.status]}</button></div>`).join('');
+}
+
+function renderLineup() {
+  const t = team(S.team);
+  if (!t) return '<div class="card"><p class="hint">Primero crea un equipo en la pestaña Equipos.</p></div>';
+  const list = lineupOf(t);
+  const count = list.length;
+  const status = count === 11
+    ? '<span class="hint ok">Once completo: la web mostrará esta alineación.</span>'
+    : `<span class="hint warn">Faltan ${11 - count} jugadores. Mientras tanto, la web usa el once automático por porcentaje.</span>`;
+  return `<div class="card toolbar">
+      <label class="f" for="teamsel">Equipo${teamSelect()}</label>
+      <div><div class="hint" style="margin-bottom:4px">Sistema (reordena el campo)</div><div class="seg">${Object.keys(FORMS).map(f => `<button type="button" data-form="${f}" aria-pressed="${f === t.formation}">${f}</button>`).join('')}</div></div>
+      <label class="chk"><input type="checkbox" id="snap"${S.snap ? ' checked' : ''}> Ajustar a rejilla</label>
+      <div class="grow"></div>
+      <button class="btn" type="button" data-act="autofill">Autocompletar por %</button>
+      <button class="btn" type="button" data-act="clear-xi">Vaciar once</button>
+    </div>
+    <div>${status} <span class="hint">Coloca a cada jugador donde quieras: arrástralo desde el banquillo o por el campo. Suelta sobre otro jugador para cambiarlos, o en el banquillo para sacarlo. Con el dedo o el teclado: toca un jugador y después un punto del campo (flechas para afinar).</span></div>
+    <div class="split">
+      <div class="pitch" data-pitch><span class="mk box-a"></span><span class="mk six-a"></span><span class="mk box-b"></span><span class="mk six-b"></span><span class="mk mid"></span><span class="mk circle"></span>${S.snap ? '<span class="gridov"></span>' : ''}${list.map(tokHtml).join('')}</div>
+      <div class="card bench" data-bench-area>
+        <h3>Banquillo <span class="hint">${teamPlayers(t.id).length - count} jugadores</span></h3>
+        <input type="text" id="benchfilter" placeholder="Buscar jugador" value="${esc(S.filter)}" aria-label="Buscar jugador">
+        <div class="benchlist" id="benchlist">${benchListHtml(t)}</div>
+        <p class="hint" style="margin-top:8px">Suelta aquí a un jugador del campo para sacarlo del once.</p>
+      </div>
+    </div>`;
+}
+
+/* ---------- Pestaña: Plantilla ---------- */
+function renderSquad() {
+  const t = team(S.team);
+  if (!t) return '<div class="card"><p class="hint">Primero crea un equipo en la pestaña Equipos.</p></div>';
+  const list = teamPlayers(t.id).sort((a, b) => POS.indexOf(a.pos) - POS.indexOf(b.pos) || a.name.localeCompare(b.name, 'es'));
+  const rows = list.map(p => `<tr>
+    <td>${avatar(p, 'sm')}</td>
+    <td><input type="text" value="${esc(p.name)}" maxlength="60" data-ent="player" data-id="${p.id}" data-f="name" aria-label="Nombre"></td>
+    <td>${posSelect(p.pos, `data-ent="player" data-id="${p.id}" data-f="pos" aria-label="Posición"`)}</td>
+    <td>${statusSelect(p.status, `data-ent="player" data-id="${p.id}" data-f="status" aria-label="Estado"`)}</td>
+    <td><div class="pc"><input type="range" min="0" max="100" value="${p.pct}" data-pctr="${p.id}" aria-label="Porcentaje de ${esc(p.name)}"><input type="number" min="0" max="100" value="${p.pct}" data-pct="${p.id}" aria-label="Porcentaje"><span>%</span></div></td>
+    <td><select data-ent="player" data-id="${p.id}" data-f="team" aria-label="Equipo">${D().teams.map(x => `<option value="${x.id}"${x.id === p.team ? ' selected' : ''}>${esc(x.name)}</option>`).join('')}</select></td>
+    <td><button type="button" class="btn danger sm" data-act="del-player" data-id="${p.id}" data-confirm="p${p.id}">${S.confirm === 'p' + p.id ? '¿Seguro?' : 'Borrar'}</button></td></tr>`).join('');
+  return `<div class="card toolbar">
+      <label class="f" for="teamsel">Equipo${teamSelect()}</label><div class="grow"></div>
+      <button class="btn" type="button" data-act="toggle-paste">${S.paste ? 'Cerrar' : 'Pegar una plantilla'}</button>
+    </div>
+    ${S.paste ? `<div class="card"><h3>Pegar una plantilla</h3>
+      <p class="hint" style="margin-bottom:8px">Un jugador por línea: <b>Nombre; Posición</b> y, si quieres, <b>; Porcentaje</b>. La posición puede ser POR, DEF, MED, DEL (o portero, defensa, centrocampista, delantero). Sin porcentaje se pone 60.</p>
+      <textarea id="pastebox" placeholder="Álvaro Ruano; POR; 95&#10;Iván Cordero; DEF; 88&#10;Nico Bermejo; delantero"></textarea>
+      <div class="toolbar" style="margin-top:8px"><button class="btn primary" type="button" data-act="apply-paste">Añadir al equipo</button></div></div>` : ''}
+    <div class="card"><h3>Añadir un jugador</h3>
+      <div class="row2">
+        <label class="f" for="np-name">Nombre<input type="text" id="np-name" maxlength="60"></label>
+        <label class="f" for="np-pos">Posición${posSelect('MED', 'id="np-pos"')}</label>
+        <label class="f" for="np-pct">Porcentaje<input type="number" id="np-pct" min="0" max="100" value="60"></label>
+        <button class="btn primary" type="button" data-act="add-player">Añadir</button>
+      </div></div>
+    <div class="card scrollx"><table class="tbl"><thead><tr><th></th><th>Nombre</th><th>Posición</th><th>Estado</th><th>Porcentaje</th><th>Equipo</th><th></th></tr></thead>
+      <tbody>${rows || '<tr><td colspan="7" class="hint">Este equipo no tiene jugadores. Añádelos arriba.</td></tr>'}</tbody></table></div>`;
+}
+
+/* ---------- Pestaña: Equipos ---------- */
+function renderTeams() {
+  const rows = D().teams.map(t => {
+    const hasMatches = D().matches.some(m => m.home === t.id || m.away === t.id);
+    return `<tr>
+      <td><input type="text" value="${esc(t.name)}" maxlength="60" data-ent="team" data-id="${t.id}" data-f="name" aria-label="Nombre"></td>
+      <td><input type="text" value="${esc(t.code)}" maxlength="4" style="width:70px" data-ent="team" data-id="${t.id}" data-f="code" aria-label="Siglas"></td>
+      <td><input type="number" min="1" max="60" value="${t.rank}" style="width:70px" data-ent="team" data-id="${t.id}" data-f="rank" aria-label="Posición esperada"></td>
+      <td>${teamPlayers(t.id).length}</td>
+      <td><button type="button" class="btn danger sm" data-act="del-team" data-id="${t.id}" data-confirm="t${t.id}"${hasMatches ? ' disabled title="Tiene partidos en el calendario"' : ''}>${S.confirm === 't' + t.id ? '¿Seguro?' : 'Borrar'}</button></td></tr>`;
+  }).join('');
+  return `<div class="card"><h3>Añadir un equipo</h3>
+      <div class="row2">
+        <label class="f" for="nt-name">Nombre<input type="text" id="nt-name" maxlength="60"></label>
+        <label class="f" for="nt-code">Siglas<input type="text" id="nt-code" maxlength="4"></label>
+        <button class="btn primary" type="button" data-act="add-team">Añadir</button>
+      </div>
+      <p class="hint" style="margin-top:8px">Útil para los recién ascendidos. Después añade sus jugadores en la pestaña Plantilla.</p></div>
+    <div class="card scrollx"><table class="tbl"><thead><tr><th>Nombre</th><th>Siglas</th><th>Posición esperada</th><th>Jugadores</th><th></th></tr></thead><tbody>${rows || '<tr><td colspan="5" class="hint">No hay equipos.</td></tr>'}</tbody></table>
+      <p class="hint" style="margin-top:8px">La posición esperada (1 es la mejor) sirve para calcular la dificultad de cada rival en los próximos partidos. No se puede borrar un equipo con partidos en el calendario.</p></div>
+    <div class="card"><h3>Temporada</h3><label class="f" for="season">Nombre que se muestra<input type="text" id="season" maxlength="20" value="${esc(D().season)}" style="max-width:160px"></label></div>`;
+}
+
+/* ---------- Pestaña: Calendario ---------- */
+const STOP = new Set(['fc', 'cf', 'cd', 'ud', 'rcd', 'sd', 'ca', 'rc', 'club', 'de', 'del', 'la', 'el', 'balompie', 'futbol', 'sad']);
+const words = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter(w => w && !STOP.has(w));
+function guessTeam(name) {
+  const w = words(name);
+  if (!w.length) return 'new';
+  const sets = D().teams.map(t => [t.id, words(t.name)]);
+  const exact = sets.find(([, x]) => x.length === w.length && x.every(z => w.includes(z)));
+  if (exact) return exact[0];
+  const sub = sets.filter(([, x]) => x.length && (x.every(z => w.includes(z)) || w.every(z => x.includes(z))));
+  return sub.length === 1 ? sub[0][0] : 'new';
+}
+
+function parseOpenFootball(data) {
+  const out = [];
+  const nm = t => (t && typeof t === 'object' ? t.name : t);
+  const add = (roundName, m) => {
+    const home = nm(m.team1), away = nm(m.team2);
+    const r = parseInt((String(roundName || m.round || '').match(/\d+/) || [])[0], 10);
+    if (!home || !away || !r || !/^\d{4}-\d{2}-\d{2}$/.test(m.date || '')) return;
+    const ft = m.score && m.score.ft;
+    const gh = ft ? ft[0] : (m.score1 ?? null);
+    const ga = ft ? ft[1] : (m.score2 ?? null);
+    out.push({ round: r, date: madridToISO(m.date, m.time), tbc: !m.time, home, away, gh: gh ?? null, ga: ga ?? null });
+  };
+  if (Array.isArray(data.matches)) data.matches.forEach(m => add(m.round, m));
+  if (Array.isArray(data.rounds)) data.rounds.forEach(r => (r.matches || []).forEach(m => add(r.name, m)));
+  return out;
+}
+
+function parseCsv(textIn) {
+  const lines = textIn.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+  const out = [], bad = [];
+  lines.forEach((line, n) => {
+    const sep = line.includes(';') ? ';' : line.includes('\t') ? '\t' : ',';
+    const c = line.split(sep).map(x => x.trim());
+    if (n === 0 && !/^\d+$/.test(c[0])) return;
+    let date = c[1];
+    const dm = (date || '').match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+    if (dm) date = `${dm[3]}-${dm[2].padStart(2, '0')}-${dm[1].padStart(2, '0')}`;
+    const unk = /^(\?|tbc|-|—|por confirmar)$/i.test(c[2] || '');
+    const hasTime = /^\d{1,2}:\d{2}$/.test(c[2] || '') || unk;
+    const o = hasTime ? 3 : 2;
+    if (!/^\d+$/.test(c[0]) || !/^\d{4}-\d{2}-\d{2}$/.test(date || '') || !c[o] || !c[o + 1]) { bad.push(n + 1); return; }
+    const gh = /^\d+$/.test(c[o + 2] || '') && /^\d+$/.test(c[o + 3] || '') ? Number(c[o + 2]) : null;
+    const ga = gh !== null ? Number(c[o + 3]) : null;
+    out.push({ round: Number(c[0]), date: madridToISO(date, hasTime && !unk ? c[2] : '21:00'), tbc: !hasTime || unk, home: c[o], away: c[o + 1], gh, ga });
+  });
+  return { rows: out, bad };
+}
+
+function startImport(rows, source) {
+  const names = [...new Set(rows.flatMap(r => [r.home, r.away]))].sort((a, b) => a.localeCompare(b, 'es'));
+  S.imp = { rows, source, mode: D().matches.length ? 'merge' : 'replace', map: Object.fromEntries(names.map(n => [n, guessTeam(n)])) };
+  S.impMsg = '';
+}
+
+function importDiff() {
+  const I = S.imp, d = { add: 0, time: 0, res: 0, same: 0 };
+  I.rows.forEach(r => {
+    const h = I.map[r.home], a = I.map[r.away];
+    const ex = h !== 'new' && a !== 'new' && D().matches.find(m => m.round === r.round && m.home === h && m.away === a);
+    if (!ex) { d.add++; return; }
+    const rs = r.gh !== null && (ex.gh !== r.gh || ex.ga !== r.ga);
+    if (!r.tbc && (r.date !== ex.date || ex.tbc)) d.time++;
+    if (rs) d.res++;
+    if (!(!r.tbc && (r.date !== ex.date || ex.tbc)) && !rs) d.same++;
+  });
+  return d;
+}
+
+function importHtml() {
+  const I = S.imp;
+  const names = Object.keys(I.map);
+  const used = {};
+  names.forEach(n => { if (I.map[n] !== 'new') used[I.map[n]] = (used[I.map[n]] || 0) + 1; });
+  const dup = Object.values(used).some(v => v > 1);
+  const opts = sel => `<option value="new"${sel === 'new' ? ' selected' : ''}>Crear equipo nuevo</option>` + D().teams.map(t => `<option value="${t.id}"${t.id === sel ? ' selected' : ''}>${esc(t.name)}</option>`).join('');
+  const rows = names.map(n => `<tr><td>${esc(n)}</td><td><select data-map="${esc(n)}" aria-label="Equipo para ${esc(n)}">${opts(I.map[n])}</select></td></tr>`).join('');
+  const news = names.filter(n => I.map[n] === 'new').length;
+  const diff = importDiff();
+  const modeBox = D().matches.length ? `<div class="notice" style="margin:8px 0;background:var(--bg)"><label class="chk" style="margin-bottom:6px"><input type="radio" name="impmode" value="merge"${I.mode === 'merge' ? ' checked' : ''}> <b>Combinar con el calendario actual</b> (recomendado): añade lo nuevo y actualiza horas y resultados, sin borrar nada.</label>
+      <label class="chk"><input type="radio" name="impmode" value="replace"${I.mode === 'replace' ? ' checked' : ''}> Reemplazar todo el calendario</label>
+      <p class="hint" style="margin-top:6px">Comparado con lo que tienes: <b>${diff.add}</b> partidos nuevos, <b>${diff.time}</b> con la hora cambiada, <b>${diff.res}</b> con resultado nuevo, ${diff.same} sin cambios.</p></div>` : '';
+  return `<div class="card"><h3>Revisa los equipos antes de importar</h3>
+    <p class="hint" style="margin-bottom:8px">Se han leído <b>${I.rows.length} partidos</b> y <b>${names.length} equipos</b> (${esc(I.source)}). Comprueba que cada nombre del calendario apunta al equipo correcto.${news ? ` Se crearán ${news} equipos nuevos.` : ''}</p>
+    ${modeBox}
+    ${dup ? '<div class="notice bad" style="margin-bottom:8px">Dos nombres apuntan al mismo equipo. Corrígelo antes de importar.</div>' : ''}
+    <div class="scrollx"><table class="tbl"><thead><tr><th>En el calendario</th><th>Equipo</th></tr></thead><tbody>${rows}</tbody></table></div>
+    <div class="toolbar" style="margin-top:10px">
+      <button class="btn primary" type="button" data-act="apply-import" data-confirm="import"${dup ? ' disabled' : ''}>${I.mode === 'merge' && D().matches.length ? 'Combinar con el calendario' : S.confirm === 'import' ? `¿Reemplazar los ${D().matches.length} partidos actuales?` : 'Importar y reemplazar el calendario'}</button>
+      <button class="btn" type="button" data-act="cancel-import">Cancelar</button>
+    </div></div>`;
+}
+
+function roundsList() {
+  const set = new Set(D().matches.map(m => m.round));
+  if (S.round) set.add(S.round);
+  return [...set].sort((a, b) => a - b);
+}
+function defaultRound() {
+  const now = Date.now();
+  const next = D().matches.filter(m => m.gh === null && new Date(m.date).getTime() >= now - 3 * 36e5).sort((a, b) => a.date.localeCompare(b.date))[0];
+  return next ? next.round : (roundsList().slice(-1)[0] || 1);
+}
+
+function renderCalendar() {
+  if (!S.round) S.round = defaultRound();
+  const rounds = roundsList();
+  const idx = rounds.indexOf(S.round);
+  const ms = D().matches.filter(m => m.round === S.round).sort((a, b) => a.date.localeCompare(b.date));
+  const tOpts = sel => D().teams.map(t => `<option value="${t.id}"${t.id === sel ? ' selected' : ''}>${esc(t.name)}</option>`).join('');
+  const rows = ms.map(m => `<div class="mrow">
+      <input type="datetime-local" value="${isoToInput(m.date)}" data-ent="match" data-id="${m.id}" data-f="date" aria-label="Fecha y hora (Madrid)">
+      <select data-ent="match" data-id="${m.id}" data-f="home" aria-label="Local">${tOpts(m.home)}</select>
+      <span class="scorebox"><input type="number" min="0" max="30" value="${m.gh ?? ''}" data-ent="match" data-id="${m.id}" data-f="gh" aria-label="Goles del local"> - <input type="number" min="0" max="30" value="${m.ga ?? ''}" data-ent="match" data-id="${m.id}" data-f="ga" aria-label="Goles del visitante"></span>
+      <select data-ent="match" data-id="${m.id}" data-f="away" aria-label="Visitante">${tOpts(m.away)}</select>
+      <button type="button" class="btn danger sm" data-act="del-match" data-id="${m.id}" data-confirm="m${m.id}">${S.confirm === 'm' + m.id ? '¿Seguro?' : 'Borrar'}</button><label class="chk" title="La web mostrará «Por confirmar» en lugar de la hora"><input type="checkbox" data-ent="match" data-id="${m.id}" data-f="tbc"${m.tbc ? ' checked' : ''}> Hora por confirmar</label></div>`).join('');
+  return `<div class="card"><h3>Importar el calendario</h3>
+      <p class="hint" style="margin-bottom:8px">Gratis y sin clave: se descarga un calendario público (formato openfootball). Si ese archivo todavía no existe, pega el calendario en formato CSV.</p>
+      <div class="toolbar"><input type="url" id="impurl" value="${esc(OF_URL)}" style="flex:1;min-width:240px" aria-label="Dirección del calendario"><button class="btn primary" type="button" data-act="import-url">Descargar</button></div>
+      <details style="margin-top:10px"><summary class="hint" style="cursor:pointer">O pegar un CSV</summary>
+        <p class="hint" style="margin:8px 0">Una línea por partido: <b>jornada; fecha; hora; local; visitante</b>. La fecha puede ser 2026-08-16 o 16/08/2026. La hora es la de Madrid; pon <b>?</b> o déjala sin poner si no está confirmada. Si el partido ya se jugó, añade <b>; golesLocal; golesVisitante</b>.</p>
+        <textarea id="impcsv" placeholder="1; 2026-08-16; 21:00; Real Betis; Sevilla FC"></textarea>
+        <div class="toolbar" style="margin-top:8px"><button class="btn" type="button" data-act="import-csv">Leer CSV</button></div></details>
+      ${S.impMsg ? `<div class="notice bad" style="margin-top:10px">${esc(S.impMsg)}</div>` : ''}</div>
+    ${S.imp ? importHtml() : ''}
+    ${syncHtml()}
+    <div class="card"><h3>Partidos de la jornada</h3>
+      <div class="toolbar" style="margin-bottom:8px">
+        <button class="btn sm" type="button" data-act="prev-round"${idx <= 0 ? ' disabled' : ''} aria-label="Jornada anterior">&larr;</button>
+        <select id="roundsel" aria-label="Jornada">${rounds.map(r => `<option value="${r}"${r === S.round ? ' selected' : ''}>Jornada ${r}</option>`).join('')}</select>
+        <button class="btn sm" type="button" data-act="next-round"${idx === rounds.length - 1 ? ' disabled' : ''} aria-label="Jornada siguiente">&rarr;</button>
+        <div class="grow"></div>
+        <button class="btn sm" type="button" data-act="new-round">Nueva jornada</button>
+        <button class="btn sm primary" type="button" data-act="add-match"${D().teams.length < 2 ? ' disabled' : ''}>Añadir partido</button>
+      </div>
+      ${rows || '<p class="hint">Esta jornada no tiene partidos.</p>'}
+      <p class="hint" style="margin-top:8px">Horas en horario de Madrid. Escribe el resultado cuando acabe el partido para que desaparezca de «próximos partidos».</p></div>`;
+}
+
+/* ---------- Pestaña: Copias ---------- */
+function renderBackups() {
+  const list = S.backups;
+  const fmt = iso => iso ? new Intl.DateTimeFormat('es-ES', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Europe/Madrid' }).format(new Date(iso)) : 'sin fecha';
+  const rows = !list ? '<p class="hint">Cargando…</p>' : !list.length ? '<p class="hint">Todavía no hay copias. Se crean solas al guardar (como mucho una cada 10 minutos).</p>'
+    : list.map(b => `<div class="alertrow"><span class="tagsrc">${fmt(b.at)}</span><span>${b.teams} equipos · ${b.players} jugadores · ${b.matches} partidos</span>
+      <button class="btn sm danger" type="button" data-act="restore" data-id="${esc(b.name)}" data-confirm="r${esc(b.name)}">${S.confirm === 'r' + b.name ? '¿Restaurar esta copia?' : 'Restaurar'}</button></div>`).join('');
+  return `<div class="card"><h3>Copias de seguridad</h3>
+    <p class="hint" style="margin-bottom:8px">El servidor guarda una copia de tus datos al guardar (como mucho una cada 10 minutos) y conserva las 40 últimas. Al restaurar se guarda antes lo que había, así que se puede deshacer.</p>
+    <div class="toolbar"><button class="btn primary" type="button" data-act="backup-now">Crear copia ahora</button></div></div>
+    <div class="card">${rows}</div>`;
+}
+async function loadBackups() { try { S.backups = (await call('GET', '/api/admin/backups')).backups; } catch { S.backups = []; } }
+
+/* ---------- Horarios automáticos ---------- */
+function syncHtml() {
+  const st = S.syncStatus, rep = S.sync;
+  const fmt = iso => new Intl.DateTimeFormat('es-ES', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Europe/Madrid' }).format(new Date(iso));
+  const last = st ? `Última búsqueda automática: ${fmt(st.at)}. ${esc(st.message)}${st.applied ? ` (${st.applied.add} nuevos, ${st.applied.upd} actualizados)` : ''}` : 'Todavía no se ha hecho ninguna búsqueda automática.';
+  const kind = c => c.kind === 'add' ? 'Nuevo' : c.wasTbc ? 'Hora confirmada' : 'Cambio';
+  const body = rep ? `<div style="margin-top:10px">${rep.message ? `<div class="notice ${rep.ok ? 'good' : 'bad'}">${esc(rep.message)}</div>` : ''}
+    ${(rep.rounds || []).map(r => r.error ? `<p class="hint warn">Jornada ${r.round}: ${esc(r.error)}</p>` : r.changes.length ? `<p class="hint"><b>Jornada ${r.round}</b></p>${r.changes.map(c => `<div class="alertrow"><span class="tagsrc">${kind(c)}</span><span>${esc(c.label)} · ${fmt(c.date)}${c.tbc ? ' (hora por confirmar)' : ''}</span><span></span></div>`).join('')}` : `<p class="hint">Jornada ${r.round}: sin cambios.</p>`).join('')}
+    ${rep.applied ? `<div class="notice good" style="margin-top:8px">Aplicado: ${rep.applied.add} partidos nuevos y ${rep.applied.upd} actualizados.</div>` : ''}</div>` : '';
+  const pending = rep && !rep.applied && (rep.rounds || []).some(r => (r.changes || []).length);
+  return `<div class="card"><h3>Horarios y partidos automáticos</h3>
+    <p class="hint" style="margin-bottom:8px">El servidor mira solo las próximas 3 jornadas en una web pública de calendarios (cada ${S.syncAuto || 6} h) y actualiza horas y partidos. Solo cambia algo cuando la página se lee entera y todos los equipos coinciden con los tuyos; si no, no toca nada y te lo dice aquí. Hace una copia antes de aplicar.</p>
+    <p class="hint" style="margin-bottom:8px">${last}</p>
+    <div class="toolbar"><button class="btn" type="button" data-act="cal-check">Buscar cambios ahora</button>${pending ? '<button class="btn primary" type="button" data-act="cal-apply">Aplicar estos cambios</button>' : ''}</div>${body}</div>`;
+}
+async function loadSync() { try { const d = await call('GET', '/api/admin/calendar-sync'); S.syncStatus = d.status; S.syncAuto = d.auto; } catch { /* sin estado */ } }
+
+/* ---------- Pestaña: Novedades ---------- */
+function renderNews() {
+  const t = team(S.team);
+  if (!t) return '<div class="card"><p class="hint">Primero crea un equipo.</p></div>';
+  const ps = teamPlayers(t.id).sort((a, b) => a.name.localeCompare(b.name, 'es'));
+  const rows = S.alerts.map(a => `<div class="alertrow"><span class="tagsrc">${esc(a.src)}</span>
+    <span><b>${esc(a.who)}</b> · ${esc(a.kind)}<br>${esc(a.text)}<br><small class="hint">${new Date(a.at).toLocaleString('es-ES', { timeZone: 'Europe/Madrid' })}</small></span>
+    <button type="button" class="btn danger sm" data-act="del-news" data-id="${esc(a.at)}" data-confirm="n${esc(a.at)}">${S.confirm === 'n' + a.at ? '¿Seguro?' : 'Borrar'}</button></div>`).join('');
+  return `<div class="card"><h3>Publicar una novedad</h3>
+      <div class="row2">
+        <label class="f" for="teamsel">Equipo${teamSelect()}</label>
+        <label class="f" for="nw-who">Jugador<select id="nw-who">${ps.map(p => `<option value="${p.id}">${esc(p.name)}</option>`).join('')}</select></label>
+        <label class="f" for="nw-kind">Tipo<input type="text" id="nw-kind" maxlength="40" placeholder="Rueda de prensa"></label>
+        <label class="f" for="nw-src">Fuente<select id="nw-src"><option>Oficial</option><option>Declaración</option><option>Prensa</option></select></label>
+      </div>
+      <label class="f" for="nw-text" style="margin-top:10px">Novedad<input type="text" id="nw-text" maxlength="200" placeholder="Qué ha pasado"></label>
+      <div class="toolbar" style="margin-top:10px"><button class="btn primary" type="button" data-act="publish-news">Publicar</button></div></div>
+    <div class="card"><h3>Novedades publicadas</h3>${rows || '<p class="hint">No hay novedades.</p>'}</div>`;
+}
+async function loadAlerts() {
+  try { const r = await fetch('/api/liga', { cache: 'no-store' }); S.alerts = r.ok ? (await r.json()).alerts || [] : []; } catch { S.alerts = []; }
+}
+
+/* ---------- Acciones ---------- */
+const guard = fn => async (...a) => { try { S.err = ''; S.info = ''; await fn(...a); } catch (e) { if (e.message !== 'Clave incorrecta') S.err = e.message; } render(); };
+
+const actions = {
+  logout: () => logout(''),
+  seed: guard(async () => { const d = await call('POST', '/api/admin/seed'); S.doc = d.manual; ensureState(); S.save = 'saved'; paintSave(); S.info = 'Datos copiados. Ya puedes colocar alineaciones y porcentajes.'; }),
+  empty: () => { S.doc = { version: 1, season: '2026-27', teams: [], players: [], matches: [] }; S.tab = 'teams'; render(); },
+  autofill: () => { autofill(team(S.team)); touch(); render(); },
+  'clear-xi': () => { team(S.team).lineup = { players: [] }; touch(); render(); },
+  'toggle-paste': () => { S.paste = !S.paste; render(); },
+  'add-player': guard(async () => {
+    const name = $('#np-name').value.trim();
+    if (!name) throw new Error('Escribe el nombre del jugador.');
+    D().players.push({ id: nextId(D().players, 900001), team: S.team, name, pos: $('#np-pos').value, pct: clampPct($('#np-pct').value), status: 'ok', photo: null });
+    touch();
+  }),
+  'apply-paste': guard(async () => {
+    const posOf = s => { const x = s.toLowerCase(); return /^(por|gk|portero)/.test(x) ? 'POR' : /^(def|df|dc|lat)/.test(x) ? 'DEF' : /^(del|fw|st|delantero)/.test(x) ? 'DEL' : /^(med|mc|mf|cm|cen)/.test(x) ? 'MED' : null; };
+    const lines = $('#pastebox').value.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+    let added = 0; const bad = [];
+    lines.forEach((line, n) => {
+      const c = line.split(/[;\t,]/).map(x => x.trim()).filter(Boolean);
+      let pct = 60;
+      if (c.length >= 3 && /^\d+$/.test(c[c.length - 1])) pct = clampPct(c.pop());
+      const pos = c.length >= 2 ? posOf(c[c.length - 1]) : null;
+      if (!pos) { bad.push(n + 1); return; }
+      c.pop();
+      const name = c.join(', ');
+      if (!name) { bad.push(n + 1); return; }
+      D().players.push({ id: nextId(D().players, 900001), team: S.team, name: name.slice(0, 60), pos, pct, status: 'ok', photo: null });
+      added++;
+    });
+    if (added) touch();
+    S.paste = false;
+    S.info = `Añadidos ${added} jugadores.` + (bad.length ? ` No se entendieron las líneas: ${bad.slice(0, 8).join(', ')}.` : '');
+  }),
+  'del-player': guard(async (d) => {
+    if (S.confirm !== 'p' + d.id) { S.confirm = 'p' + d.id; return; }
+    S.confirm = null; D().players = D().players.filter(p => p.id !== d.id); touch();
+  }),
+  'add-team': guard(async () => {
+    const name = $('#nt-name').value.trim();
+    if (!name) throw new Error('Escribe el nombre del equipo.');
+    const id = nextId(D().teams, 9001);
+    D().teams.push({ id, name, code: ($('#nt-code').value.trim() || name.slice(0, 3)).toUpperCase().slice(0, 4), rank: 10, formation: '4-3-3', lineup: null });
+    S.team = S.team || id; touch();
+  }),
+  'del-team': guard(async (d) => {
+    if (S.confirm !== 't' + d.id) { S.confirm = 't' + d.id; return; }
+    S.confirm = null;
+    D().players = D().players.filter(p => p.team !== d.id);
+    D().teams = D().teams.filter(t => t.id !== d.id);
+    ensureState(); touch();
+  }),
+  'import-url': guard(async () => {
+    S.imp = null; S.impMsg = '';
+    const url = $('#impurl').value.trim();
+    if (!/^https:\/\//.test(url)) throw new Error('La dirección debe empezar por https://');
+    let res;
+    try { res = await fetch(url); } catch { S.impMsg = 'No se pudo descargar. Comprueba la conexión o usa el CSV.'; return; }
+    if (!res.ok) { S.impMsg = `No se pudo descargar (error ${res.status}). Puede que ese calendario todavía no exista: usa el CSV.`; return; }
+    const rows = parseOpenFootball(await res.json().catch(() => ({})));
+    if (!rows.length) { S.impMsg = 'El archivo no tiene partidos en un formato conocido. Usa el CSV.'; return; }
+    startImport(rows, 'descargado de ' + new URL(url).hostname);
+  }),
+  'import-csv': guard(async () => {
+    S.imp = null; S.impMsg = '';
+    const { rows, bad } = parseCsv($('#impcsv').value);
+    if (!rows.length) { S.impMsg = 'No se ha podido leer ningún partido. Revisa el formato.'; return; }
+    startImport(rows, 'CSV' + (bad.length ? `, ${bad.length} líneas ignoradas (${bad.slice(0, 6).join(', ')})` : ''));
+  }),
+  'cancel-import': () => { S.imp = null; S.confirm = null; render(); },
+  'apply-import': guard(async () => {
+    const I = S.imp;
+    const merge = I.mode === 'merge' && D().matches.length > 0;
+    if (!merge && D().matches.length && S.confirm !== 'import') { S.confirm = 'import'; return; }
+    S.confirm = null;
+    const ids = {};
+    Object.entries(I.map).forEach(([name, tid]) => {
+      if (tid !== 'new') { ids[name] = tid; return; }
+      const id = nextId(D().teams, 9001);
+      D().teams.push({ id, name, code: name.replace(/[^A-Za-zÁÉÍÓÚáéíóúÑñ]/g, '').slice(0, 3).toUpperCase(), rank: 10, formation: '4-3-3', lineup: null });
+      ids[name] = id;
+    });
+    if (merge) {
+      let add = 0, upd = 0;
+      I.rows.forEach(r => {
+        const h = ids[r.home], a = ids[r.away];
+        const ex = D().matches.find(m => m.round === r.round && m.home === h && m.away === a);
+        if (!ex) { D().matches.push({ id: nextId(D().matches, 1), round: r.round, date: r.date, tbc: r.tbc, home: h, away: a, gh: r.gh, ga: r.ga }); add++; return; }
+        let ch = false;
+        if (!r.tbc && (ex.date !== r.date || ex.tbc)) { ex.date = r.date; ex.tbc = false; ch = true; }
+        if (r.gh !== null && (ex.gh !== r.gh || ex.ga !== r.ga)) { ex.gh = r.gh; ex.ga = r.ga; ch = true; }
+        if (ch) upd++;
+      });
+      S.imp = null; S.round = null; touch();
+      S.info = `Calendario combinado: ${add} partidos nuevos y ${upd} actualizados. No se ha borrado nada.`;
+      return;
+    }
+    D().matches = I.rows.map((r, i) => ({ id: String(i + 1), round: r.round, date: r.date, tbc: r.tbc, home: ids[r.home], away: ids[r.away], gh: r.gh, ga: r.ga }));
+    S.imp = null; S.round = null; ensureState(); touch();
+    S.info = `Calendario importado: ${D().matches.length} partidos.`;
+  }),
+  'prev-round': () => { const r = roundsList(); S.round = r[Math.max(0, r.indexOf(S.round) - 1)]; render(); },
+  'next-round': () => { const r = roundsList(); S.round = r[Math.min(r.length - 1, r.indexOf(S.round) + 1)]; render(); },
+  'new-round': () => { S.round = Math.max(0, ...roundsList()) + 1; render(); },
+  'add-match': guard(async () => {
+    const ts = D().teams;
+    D().matches.push({ id: nextId(D().matches, 1), round: S.round, date: new Date(Math.ceil(Date.now() / 36e5) * 36e5).toISOString(), home: ts[0].id, away: ts[1].id, gh: null, ga: null });
+    touch();
+  }),
+  'del-match': guard(async (d) => {
+    if (S.confirm !== 'm' + d.id) { S.confirm = 'm' + d.id; return; }
+    S.confirm = null; D().matches = D().matches.filter(m => m.id !== d.id); touch();
+  }),
+  'publish-news': guard(async () => {
+    const t = team(S.team), p = player($('#nw-who').value);
+    if (!p) throw new Error('Elige un jugador.');
+    const body = { team: t.id, pid: p.id, who: p.name, kind: $('#nw-kind').value, src: $('#nw-src').value, text: $('#nw-text').value };
+    await call('POST', '/api/alert', body);
+    await loadAlerts();
+    S.info = 'Novedad publicada.';
+  }),
+  'cal-check': guard(async () => { await save(); S.sync = (await call('POST', '/api/admin/calendar-sync', { apply: false })).report; }),
+  'cal-apply': guard(async () => {
+    await save();
+    S.sync = (await call('POST', '/api/admin/calendar-sync', { apply: true })).report;
+    S.doc = (await call('GET', '/api/admin/manual')).manual; S.save = 'saved'; paintSave(); S.round = null; await loadSync();
+  }),
+  'backup-now': guard(async () => { await save(); await call('POST', '/api/admin/backups'); await loadBackups(); S.info = 'Copia creada.'; }),
+  restore: guard(async (d) => {
+    if (S.confirm !== 'r' + d.id) { S.confirm = 'r' + d.id; return; }
+    S.confirm = null; await save();
+    S.doc = (await call('POST', '/api/admin/restore', { name: d.id })).manual; S.save = 'saved'; paintSave(); ensureState(); S.round = null;
+    await loadBackups(); S.info = 'Copia restaurada.';
+  }),
+  'del-news': guard(async (d) => {
+    if (S.confirm !== 'n' + d.id) { S.confirm = 'n' + d.id; return; }
+    S.confirm = null; await call('POST', '/api/alert/delete', { at: d.id }); await loadAlerts();
+  })
+};
+
+/* ---------- Eventos ---------- */
+document.addEventListener('click', async e => {
+  if (S.suppress) return;
+  const el = e.target;
+  if (S.confirm && !el.closest('[data-confirm="' + S.confirm + '"]')) { S.confirm = null; if (!el.closest('[data-act]')) render(); }
+  const tab = el.closest('[data-tab]');
+  if (tab) { S.tab = tab.dataset.tab; S.err = ''; S.info = ''; S.sel = null; if (S.tab === 'news') await loadAlerts(); if (S.tab === 'backups') await loadBackups(); if (S.tab === 'calendar') await loadSync(); render(); return; }
+  const st = el.closest('[data-status]');
+  if (st) {
+    const p = player(st.dataset.status);
+    const was = p.status;
+    p.status = { ok: 'duda', duda: 'baja', baja: 'ok' }[was];
+    if (p.status === 'baja') p.pct = 0;
+    if (was === 'baja' && p.pct === 0) p.pct = 70;
+    touch(); render(); return;
+  }
+  const form = el.closest('[data-form]');
+  if (form) { const t = team(S.team); t.formation = form.dataset.form; if (lineupOf(t).length) layout(t); else autofill(t); touch(); render(); return; }
+  const act = el.closest('[data-act]');
+  if (act) { await actions[act.dataset.act](act.dataset); return; }
+  if (el.closest('input, select, textarea, button')) return;
+  const t = team(S.team);
+  const pick = el.closest('.tok,[data-bench-row]');
+  if (pick && t) {
+    const id = pick.dataset.pid;
+    const onPitch = lineupOf(t).some(q => q.id === id);
+    if (S.sel && S.sel !== id && (onPitch || S.sel)) {
+      if (onPitch) dropOn(t, S.sel, id);
+      else if (lineupOf(t).some(q => q.id === S.sel)) { /* de un jugador del campo a uno del banquillo: lo sustituye */ const q = lineupOf(t).find(x => x.id === S.sel); q.id = id; }
+      else { S.sel = id; render(); return; }
+      S.sel = null; touch();
+    } else S.sel = S.sel === id ? null : id;
+    render(); return;
+  }
+  const pitchEl = el.closest('[data-pitch]');
+  if (pitchEl && S.sel && t) {
+    const r = pitchEl.getBoundingClientRect();
+    if (!place(t, S.sel, (e.clientX - r.left) / r.width * 100, (e.clientY - r.top) / r.height * 100)) S.err = FULL; else touch();
+    S.sel = null; render(); return;
+  }
+  if (el.closest('[data-bench-area]') && S.sel && t) { removeXI(t, S.sel); S.sel = null; touch(); render(); }
+});
+
+document.addEventListener('input', e => {
+  const el = e.target;
+  const id = el.dataset.pct || el.dataset.pctr;
+  if (id) {
+    const p = player(id); if (!p) return;
+    p.pct = clampPct(el.value);
+    document.querySelectorAll(`[data-pct="${id}"],[data-pctr="${id}"]`).forEach(x => { if (x !== el) x.value = p.pct; });
+    touch(); return;
+  }
+  if (el.id === 'benchfilter') { S.filter = el.value; $('#benchlist').innerHTML = benchListHtml(team(S.team)); }
+});
+
+document.addEventListener('change', e => {
+  const el = e.target;
+  if (el.name === 'impmode') { S.imp.mode = el.value; S.confirm = null; render(); return; }
+  if (el.id === 'teamsel') { S.team = el.value; S.sel = null; render(); return; }
+  if (el.id === 'roundsel') { S.round = Number(el.value); render(); return; }
+  if (el.id === 'season') { D().season = el.value.trim().slice(0, 20) || '2026-27'; touch(); renderNav(); return; }
+  if (el.dataset.map !== undefined) { S.imp.map[el.dataset.map] = el.value; S.confirm = null; render(); return; }
+  if (el.dataset.pct || el.dataset.pctr) return;
+  const ent = el.dataset.ent; if (!ent) return;
+  const f = el.dataset.f, id = el.dataset.id;
+  const obj = ent === 'player' ? player(id) : ent === 'team' ? team(id) : D().matches.find(m => m.id === id);
+  if (!obj) return;
+  if (ent === 'match' && f === 'tbc') { obj.tbc = el.checked; touch(); return; }
+  if (ent === 'match' && f === 'date') { if (!el.value) return; obj.date = inputToISO(el.value); obj.tbc = false; S.round = obj.round; render(); }
+  else if (f === 'gh' || f === 'ga') {
+    if (el.value === '') {
+      obj.gh = null; obj.ga = null;
+      document.querySelectorAll(`[data-ent="match"][data-id="${id}"][data-f="gh"],[data-ent="match"][data-id="${id}"][data-f="ga"]`).forEach(i => { i.value = ''; });
+    } else obj[f] = Math.max(0, Math.min(30, Math.round(Number(el.value))));
+  }
+  else if (f === 'rank') obj.rank = Math.max(1, Math.min(60, Math.round(Number(el.value)) || 10));
+  else if (f === 'name' || f === 'code') { const v = el.value.trim(); if (!v) { render(); return; } obj[f] = f === 'code' ? v.toUpperCase().slice(0, 4) : v.slice(0, 60); }
+  else obj[f] = el.value;
+  if (ent === 'player' && f === 'status') { if (obj.status === 'baja') obj.pct = 0; }
+  // Solo se redibuja al elegir en un desplegable: si se redibujara al salir de un campo de texto, se perdería el clic en el botón siguiente
+  touch(); if (el.tagName === 'SELECT') render();
+});
+
+/* Mover jugadores con el ratón o el dedo (eventos de puntero) */
+let dr = null;
+const FULL = 'Ya hay 11 jugadores en el campo. Saca a uno al banquillo o suelta sobre un jugador para sustituirlo.';
+document.addEventListener('dragstart', e => { if (e.target.closest && e.target.closest('.tok,.brow')) e.preventDefault(); });
+document.addEventListener('pointerdown', e => {
+  S.suppress = false; // cada pulsación nueva empieza limpia
+  if (e.button > 0 || !S.doc) return;
+  const el = e.target.closest && e.target.closest('[data-pid]');
+  if (!el || e.target.closest('input,select,textarea,button')) return;
+  if (e.pointerType === 'touch' && el.matches('.brow') && !e.target.closest('.av')) return; // en el banquillo el dedo solo arrastra desde la foto, para poder desplazar la lista
+  dr = { id: el.dataset.pid, el, sx: e.clientX, sy: e.clientY, on: false, ghost: null, pid: e.pointerId };
+});
+function startDrag() {
+  const p = player(dr.id);
+  const g = document.createElement('div');
+  g.className = 'ghost';
+  g.innerHTML = avatar(p) + '<b>' + esc(p.name) + '</b>';
+  document.body.appendChild(g);
+  dr.ghost = g; dr.on = true;
+  dr.el.classList.add('dragging');
+  S.err = '';
+}
+function overZones(e) {
+  const inside = n => { const r = n && n.getBoundingClientRect(); return !!r && e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom; };
+  const pitch = document.querySelector('[data-pitch]'), bench = document.querySelector('[data-bench-area]');
+  const inP = inside(pitch), inB = !inP && inside(bench);
+  if (pitch) pitch.classList.toggle('over', inP);
+  if (bench) bench.classList.toggle('over', inB);
+  return { pitch, inP, inB };
+}
+document.addEventListener('pointermove', e => {
+  if (!dr || e.pointerId !== dr.pid) return;
+  if (!dr.on) { if (Math.hypot(e.clientX - dr.sx, e.clientY - dr.sy) < 5) return; startDrag(); }
+  dr.ghost.style.left = e.clientX + 'px'; dr.ghost.style.top = e.clientY + 'px';
+  overZones(e);
+});
+function endDrag() {
+  if (!dr) return;
+  if (dr.ghost) dr.ghost.remove();
+  dr.el.classList.remove('dragging');
+  document.querySelectorAll('.over').forEach(x => x.classList.remove('over'));
+  dr = null;
+}
+document.addEventListener('pointerup', e => {
+  if (!dr || e.pointerId !== dr.pid) return;
+  if (!dr.on) { dr = null; return; } // fue un toque o un clic: lo gestiona el evento click
+  const t = team(S.team), id = dr.id, z = overZones(e);
+  endDrag();
+  S.suppress = true; setTimeout(() => { S.suppress = false; }, 60);
+  if (!t) return;
+  if (z.inP) {
+    const occ = document.elementsFromPoint(e.clientX, e.clientY).find(n => n.matches && n.matches('.tok') && n.dataset.pid !== id);
+    if (occ) dropOn(t, id, occ.dataset.pid);
+    else {
+      const r = z.pitch.getBoundingClientRect();
+      if (!place(t, id, (e.clientX - r.left) / r.width * 100, (e.clientY - r.top) / r.height * 100)) S.err = FULL;
+    }
+  } else if (z.inB) removeXI(t, id);
+  else { render(); return; }
+  S.sel = null; touch(); render();
+});
+document.addEventListener('pointercancel', () => { endDrag(); });
+
+document.addEventListener('keydown', e => {
+  const tk = e.target.matches && e.target.matches('.tok,.brow') && e.target === document.activeElement ? e.target : null;
+  if (!tk) return;
+  if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tk.click(); return; }
+  const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+  if (d && tk.matches('.tok')) {
+    e.preventDefault();
+    const q = lineupOf(team(S.team)).find(x => x.id === tk.dataset.pid);
+    const s = e.shiftKey ? 5 : 1.5;
+    q.x += d[0] * s; q.y += d[1] * s; clampXY(q);
+    touch(); render();
+    const n = document.querySelector(`.tok[data-pid="${q.id}"]`); if (n) n.focus();
+  }
+});
+
+/* ---------- Entrada y salida ---------- */
+function logout(msg) {
+  token = ''; S.doc = null;
+  try { sessionStorage.removeItem('fl-admin-panel'); } catch { /* sin almacenamiento */ }
+  $('#app').hidden = true; $('#login').hidden = false;
+  const er = $('#login-err'); er.textContent = msg || ''; er.hidden = !msg;
+}
+async function enter() {
+  const d = await call('GET', '/api/admin/manual');
+  S.hasApi = d.hasApi; S.doc = d.manual;
+  if (S.doc) ensureState();
+  try { sessionStorage.setItem('fl-admin-panel', token); } catch { /* sin almacenamiento */ }
+  $('#login').hidden = true; $('#app').hidden = false;
+  S.save = ''; paintSave(); render();
+}
+$('#login-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  token = $('#token').value;
+  const er = $('#login-err');
+  try { await enter(); er.hidden = true; } catch (x) { if (x.message !== 'Clave incorrecta') { er.textContent = 'No se pudo conectar: ' + x.message; er.hidden = false; } }
+});
+if (token) enter().catch(() => logout(''));
+</script>
+</body>
+</html>

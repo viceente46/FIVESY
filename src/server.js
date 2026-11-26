@@ -1,0 +1,234 @@
+import http from 'node:http';
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import { cfg, ROOT, DATA } from './config.js';
+import { readJson, writeJson } from './store.js';
+import { sync } from './sync.js';
+import { syncCalendar, readStatus, writeStatus, autoHours } from './calendar.js';
+import { loadManual, saveManual, validateManual, seedFromApi, manualToLiga, listBackups, makeBackup, restoreBackup } from './manual.js';
+
+const PUBLIC = path.join(ROOT, 'public');
+const LIGA = path.join(DATA, 'liga.json');
+const OVERRIDES = path.join(DATA, 'overrides.json');
+const ALERTS = path.join(DATA, 'alerts.json');
+const SOURCES = ['Oficial', 'Declaración', 'Prensa'];
+const TYPES = {
+  '.html': 'text/html; charset=utf-8',
+  '.js': 'text/javascript; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.svg': 'image/svg+xml',
+  '.png': 'image/png',
+  '.ico': 'image/x-icon'
+};
+
+function send(res, code, body, type = 'application/json; charset=utf-8') {
+  res.writeHead(code, { 'Content-Type': type, 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' });
+  res.end(typeof body === 'string' || Buffer.isBuffer(body) ? body : JSON.stringify(body));
+}
+
+function isAdmin(req) {
+  if (!cfg.adminToken) return false;
+  const given = (req.headers.authorization || '').replace(/^Bearer\s+/i, '');
+  const hash = s => crypto.createHash('sha256').update(s).digest();
+  return crypto.timingSafeEqual(hash(given), hash(cfg.adminToken));
+}
+
+function readBody(req, limit = 10_000) {
+  return new Promise((resolve, reject) => {
+    let size = 0;
+    const chunks = [];
+    req.on('data', chunk => {
+      size += chunk.length;
+      if (size > limit) {
+        reject(new Error('Cuerpo demasiado grande'));
+        req.destroy();
+      } else chunks.push(chunk);
+    });
+    req.on('end', () => {
+      try {
+        resolve(JSON.parse(Buffer.concat(chunks).toString() || '{}'));
+      } catch (e) {
+        reject(e);
+      }
+    });
+  });
+}
+
+const text = (v, max) => (typeof v === 'string' && v.trim().length > 0 && v.length <= max ? v.trim() : null);
+
+let syncing = false;
+async function runCalendarSync(apply) {
+  if (syncing) return { ok: false, message: 'Ya hay una búsqueda en marcha', rounds: [], at: new Date().toISOString() };
+  syncing = true;
+  try {
+    const manual = loadManual();
+    if (!manual) return { ok: false, message: 'Todavía no hay datos manuales', rounds: [], at: new Date().toISOString() };
+    const { report, changed } = await syncCalendar(manual, { apply });
+    if (changed) { makeBackup(true); saveManual(validateManual(manual)); }
+    if (apply) writeStatus(report);
+    return report;
+  } catch (e) {
+    return { ok: false, message: e.message, rounds: [], at: new Date().toISOString() };
+  } finally { syncing = false; }
+}
+
+const server = http.createServer(async (req, res) => {
+  try {
+    const url = new URL(req.url, 'http://localhost');
+
+    if (req.method === 'GET' && url.pathname === '/api/liga') {
+      const manual = loadManual();
+      if (manual) {
+        const liga = manualToLiga(manual);
+        const alerts = readJson(ALERTS, []).sort((a, b) => b.at.localeCompare(a.at)).slice(0, 60);
+        return send(res, 200, { updatedAt: liga.updatedAt, source: 'manual', teams: liga.teams, calendar: liga.calendar, standings: liga.standings, alerts, overrides: {} });
+      }
+      const liga = readJson(LIGA, null);
+      if (!liga) return send(res, 503, { error: 'Todavía no hay datos. Ejecuta npm run sync.' });
+      const alerts = [...liga.autoAlerts, ...readJson(ALERTS, [])].sort((a, b) => b.at.localeCompare(a.at)).slice(0, 60);
+      return send(res, 200, { updatedAt: liga.updatedAt, teams: liga.teams, calendar: liga.calendar || [], standings: liga.standings || [], alerts, overrides: readJson(OVERRIDES, {}) });
+    }
+
+    // ---- Panel de administración ----
+    if (url.pathname === '/api/admin/manual' && req.method === 'GET') {
+      if (!isAdmin(req)) return send(res, 401, { error: 'No autorizado' });
+      return send(res, 200, { manual: loadManual(), hasApi: fs.existsSync(LIGA) });
+    }
+
+    if (url.pathname === '/api/admin/manual' && req.method === 'PUT') {
+      if (!isAdmin(req)) return send(res, 401, { error: 'No autorizado' });
+      let doc;
+      try {
+        const body = await readBody(req, 3_000_000);
+        const cur = loadManual();
+        // Si el servidor actualizó los datos (horarios automáticos) mientras el panel estaba abierto, no se pisan
+        if (cur && body.updatedAt && body.updatedAt !== cur.updatedAt) return send(res, 409, { error: 'Los datos se actualizaron en el servidor' });
+        doc = validateManual(body);
+      } catch (e) {
+        return send(res, 400, { error: e.message });
+      }
+      makeBackup();
+      saveManual(doc);
+      return send(res, 200, { ok: true, updatedAt: doc.updatedAt });
+    }
+
+    if (url.pathname === '/api/admin/backups' && req.method === 'GET') {
+      if (!isAdmin(req)) return send(res, 401, { error: 'No autorizado' });
+      return send(res, 200, { backups: listBackups() });
+    }
+    if (url.pathname === '/api/admin/backups' && req.method === 'POST') {
+      if (!isAdmin(req)) return send(res, 401, { error: 'No autorizado' });
+      const name = makeBackup(true);
+      return send(res, 200, { ok: !!name, name });
+    }
+    if (url.pathname === '/api/admin/restore' && req.method === 'POST') {
+      if (!isAdmin(req)) return send(res, 401, { error: 'No autorizado' });
+      try {
+        const b = await readBody(req);
+        return send(res, 200, { manual: restoreBackup(String(b.name || '')) });
+      } catch (e) {
+        return send(res, 400, { error: e.message });
+      }
+    }
+
+    if (url.pathname === '/api/admin/calendar-sync' && req.method === 'GET') {
+      if (!isAdmin(req)) return send(res, 401, { error: 'No autorizado' });
+      return send(res, 200, { status: readStatus(), auto: autoHours() });
+    }
+    if (url.pathname === '/api/admin/calendar-sync' && req.method === 'POST') {
+      if (!isAdmin(req)) return send(res, 401, { error: 'No autorizado' });
+      const b = await readBody(req);
+      return send(res, 200, { report: await runCalendarSync(b.apply === true) });
+    }
+
+    if (url.pathname === '/api/admin/seed' && req.method === 'POST') {
+      if (!isAdmin(req)) return send(res, 401, { error: 'No autorizado' });
+      if (loadManual()) return send(res, 409, { error: 'Ya hay datos manuales. Bórralos a mano si quieres empezar de nuevo.' });
+      try {
+        const doc = seedFromApi();
+        saveManual(doc);
+        return send(res, 200, { manual: doc });
+      } catch (e) {
+        return send(res, 400, { error: e.message });
+      }
+    }
+
+    if (url.pathname === '/api/alert/delete' && req.method === 'POST') {
+      if (!isAdmin(req)) return send(res, 401, { error: 'No autorizado' });
+      const b = await readBody(req);
+      const all = readJson(ALERTS, []);
+      const left = all.filter(a => a.at !== b.at);
+      writeJson(ALERTS, left, true);
+      return send(res, 200, { ok: true, removed: all.length - left.length });
+    }
+
+    if (req.method === 'POST' && url.pathname === '/api/override') {
+      if (!isAdmin(req)) return send(res, 401, { error: 'No autorizado' });
+      const { id, override } = await readBody(req);
+      if (typeof id !== 'string' || !/^\d+-\d+$/.test(id)) return send(res, 400, { error: 'Jugador no válido' });
+      const all = readJson(OVERRIDES, {});
+      if (override === null) {
+        delete all[id];
+      } else {
+        const value = Number(override?.value);
+        if (!Number.isInteger(value) || value < 0 || value > 100) return send(res, 400, { error: 'El porcentaje debe estar entre 0 y 100' });
+        all[id] = { value, reason: String(override.reason || '').slice(0, 90), at: new Date().toISOString() };
+      }
+      writeJson(OVERRIDES, all, true);
+      return send(res, 200, { ok: true, override: all[id] || null });
+    }
+
+    if (req.method === 'POST' && url.pathname === '/api/alert') {
+      if (!isAdmin(req)) return send(res, 401, { error: 'No autorizado' });
+      const b = await readBody(req);
+      const alert = {
+        team: /^\d+$/.test(b.team) ? b.team : null,
+        pid: /^\d+$/.test(b.pid) ? b.pid : undefined,
+        who: text(b.who, 60),
+        kind: text(b.kind, 40),
+        src: SOURCES.includes(b.src) ? b.src : null,
+        text: text(b.text, 200),
+        at: new Date().toISOString()
+      };
+      if (!alert.team || !alert.who || !alert.kind || !alert.src || !alert.text) return send(res, 400, { error: 'Faltan datos o no son válidos' });
+      const all = [alert, ...readJson(ALERTS, [])].slice(0, 200);
+      writeJson(ALERTS, all, true);
+      return send(res, 200, alert);
+    }
+
+    if (req.method === 'GET') {
+      const rel = url.pathname === '/' ? '/index.html' : decodeURIComponent(url.pathname);
+      const file = path.join(PUBLIC, rel);
+      if (!file.startsWith(PUBLIC + path.sep)) return send(res, 403, 'Prohibido', 'text/plain; charset=utf-8');
+      if (!fs.existsSync(file) || !fs.statSync(file).isFile()) return send(res, 404, 'No encontrado', 'text/plain; charset=utf-8');
+      return send(res, 200, fs.readFileSync(file), TYPES[path.extname(file)] || 'application/octet-stream');
+    }
+
+    return send(res, 405, { error: 'Método no permitido' });
+  } catch (e) {
+    console.error(e);
+    return send(res, 500, { error: 'Error interno' });
+  }
+});
+
+server.listen(cfg.port, () => {
+  console.log(`Fantasy Liga en http://localhost:${cfg.port}`);
+  if (!cfg.adminToken) console.log('Aviso: sin ADMIN_TOKEN no se pueden hacer ajustes ni publicar novedades.');
+});
+
+// Actualiza los datos al arrancar (si faltan) y cada cierto número de horas
+if (cfg.apiKey) {
+  const run = () => sync().catch(e => console.error(e));
+  if (!fs.existsSync(LIGA)) run();
+  setInterval(run, cfg.syncEveryHours * 36e5);
+} else {
+  console.log('Aviso: falta API_FOOTBALL_KEY en .env, no se descargarán datos.');
+}
+
+// Actualización automática de horarios y partidos (CALENDAR_SYNC_HOURS=0 la desactiva)
+if (autoHours() > 0) {
+  const tick = () => runCalendarSync(true).then(r => console.log(`[calendario] ${r.message}${r.applied ? ` (${r.applied.add} nuevos, ${r.applied.upd} actualizados)` : ''}`)).catch(e => console.error(e));
+  setTimeout(tick, 30_000);
+  setInterval(tick, autoHours() * 36e5);
+}

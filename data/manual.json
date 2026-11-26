@@ -1,0 +1,7958 @@
+{
+  "version": 1,
+  "season": "2026-27",
+  "updatedAt": "2026-11-26T08:38:26.632Z",
+  "teams": [
+    {
+      "id": "529",
+      "name": "Barcelona",
+      "code": "BAR",
+      "rank": 1,
+      "formation": "4-3-3",
+      "lineup": {
+        "players": [
+          {
+            "id": "182718",
+            "x": 50,
+            "y": 90
+          },
+          {
+            "id": "181701",
+            "x": 12,
+            "y": 70
+          },
+          {
+            "id": "619",
+            "x": 37.3,
+            "y": 70
+          },
+          {
+            "id": "900001",
+            "x": 62.7,
+            "y": 70
+          },
+          {
+            "id": "1257",
+            "x": 88,
+            "y": 70
+          },
+          {
+            "id": "133609",
+            "x": 12,
+            "y": 45
+          },
+          {
+            "id": "538",
+            "x": 50,
+            "y": 45
+          },
+          {
+            "id": "340626",
+            "x": 88,
+            "y": 45
+          },
+          {
+            "id": "7334",
+            "x": 12,
+            "y": 18
+          },
+          {
+            "id": "1496",
+            "x": 50,
+            "y": 18
+          },
+          {
+            "id": "386828",
+            "x": 90,
+            "y": 17
+          }
+        ]
+      }
+    },
+    {
+      "id": "530",
+      "name": "Atletico Madrid",
+      "code": "ATM",
+      "rank": 3,
+      "formation": "4-3-3",
+      "lineup": {
+        "players": [
+          {
+            "id": "29",
+            "x": 50,
+            "y": 90
+          },
+          {
+            "id": "563",
+            "x": 12,
+            "y": 70
+          },
+          {
+            "id": "30399",
+            "x": 37.3,
+            "y": 70
+          },
+          {
+            "id": "295793",
+            "x": 62.7,
+            "y": 70
+          },
+          {
+            "id": "753",
+            "x": 88,
+            "y": 70
+          },
+          {
+            "id": "182219",
+            "x": 12,
+            "y": 45
+          },
+          {
+            "id": "7712",
+            "x": 50,
+            "y": 45
+          },
+          {
+            "id": "336594",
+            "x": 88,
+            "y": 45
+          },
+          {
+            "id": "927",
+            "x": 12,
+            "y": 18
+          },
+          {
+            "id": "6009",
+            "x": 50,
+            "y": 18
+          },
+          {
+            "id": "323935",
+            "x": 88,
+            "y": 18
+          }
+        ]
+      }
+    },
+    {
+      "id": "531",
+      "name": "Athletic Club",
+      "code": "BIL",
+      "rank": 4,
+      "formation": "4-3-3",
+      "lineup": null
+    },
+    {
+      "id": "532",
+      "name": "Valencia",
+      "code": "VAL",
+      "rank": 12,
+      "formation": "4-3-3",
+      "lineup": null
+    },
+    {
+      "id": "533",
+      "name": "Villarreal",
+      "code": "VIL",
+      "rank": 5,
+      "formation": "4-3-3",
+      "lineup": null
+    },
+    {
+      "id": "536",
+      "name": "Sevilla",
+      "code": "SEV",
+      "rank": 17,
+      "formation": "4-4-2",
+      "lineup": {
+        "players": [
+          {
+            "id": "557",
+            "x": 50,
+            "y": 90
+          },
+          {
+            "id": "11421",
+            "x": 12,
+            "y": 70
+          },
+          {
+            "id": "338902",
+            "x": 37.3,
+            "y": 70
+          },
+          {
+            "id": "297311",
+            "x": 62.7,
+            "y": 70
+          },
+          {
+            "id": "119742",
+            "x": 88,
+            "y": 70
+          },
+          {
+            "id": "135749",
+            "x": 12,
+            "y": 45
+          },
+          {
+            "id": "22254",
+            "x": 37.3,
+            "y": 45
+          },
+          {
+            "id": "21004",
+            "x": 62.7,
+            "y": 45
+          },
+          {
+            "id": "48471",
+            "x": 88,
+            "y": 45
+          },
+          {
+            "id": "322560",
+            "x": 12,
+            "y": 18
+          },
+          {
+            "id": "185398",
+            "x": 88,
+            "y": 18
+          }
+        ]
+      }
+    },
+    {
+      "id": "538",
+      "name": "Celta Vigo",
+      "code": "CEL",
+      "rank": 7,
+      "formation": "4-3-3",
+      "lineup": null
+    },
+    {
+      "id": "541",
+      "name": "Real Madrid",
+      "code": "REA",
+      "rank": 2,
+      "formation": "4-3-3",
+      "lineup": {
+        "players": [
+          {
+            "id": "730",
+            "x": 50,
+            "y": 90
+          },
+          {
+            "id": "47380",
+            "x": 12,
+            "y": 70
+          },
+          {
+            "id": "1145",
+            "x": 37.3,
+            "y": 70
+          },
+          {
+            "id": "361497",
+            "x": 62.7,
+            "y": 70
+          },
+          {
+            "id": "756",
+            "x": 88,
+            "y": 70
+          },
+          {
+            "id": "1271",
+            "x": 12,
+            "y": 45
+          },
+          {
+            "id": "129718",
+            "x": 50,
+            "y": 45
+          },
+          {
+            "id": "291964",
+            "x": 88,
+            "y": 45
+          },
+          {
+            "id": "513776",
+            "x": 12,
+            "y": 18
+          },
+          {
+            "id": "278",
+            "x": 50,
+            "y": 18
+          },
+          {
+            "id": "762",
+            "x": 88,
+            "y": 18
+          }
+        ]
+      }
+    },
+    {
+      "id": "542",
+      "name": "Alaves",
+      "code": "ALA",
+      "rank": 15,
+      "formation": "4-3-3",
+      "lineup": null
+    },
+    {
+      "id": "543",
+      "name": "Real Betis",
+      "code": "BET",
+      "rank": 6,
+      "formation": "4-5-1",
+      "lineup": {
+        "players": [
+          {
+            "id": "46990",
+            "x": 50,
+            "y": 90
+          },
+          {
+            "id": "736",
+            "x": 12,
+            "y": 70
+          },
+          {
+            "id": "1561",
+            "x": 37.3,
+            "y": 70
+          },
+          {
+            "id": "195100",
+            "x": 62.7,
+            "y": 70
+          },
+          {
+            "id": "1439",
+            "x": 88,
+            "y": 70
+          },
+          {
+            "id": "181421",
+            "x": 12,
+            "y": 45
+          },
+          {
+            "id": "1697",
+            "x": 31,
+            "y": 45
+          },
+          {
+            "id": "745",
+            "x": 50,
+            "y": 45
+          },
+          {
+            "id": "47341",
+            "x": 69,
+            "y": 45
+          },
+          {
+            "id": "9971",
+            "x": 88,
+            "y": 45
+          },
+          {
+            "id": "47582",
+            "x": 50,
+            "y": 18
+          }
+        ]
+      }
+    },
+    {
+      "id": "546",
+      "name": "Getafe",
+      "code": "GET",
+      "rank": 13,
+      "formation": "4-3-3",
+      "lineup": null
+    },
+    {
+      "id": "548",
+      "name": "Real Sociedad",
+      "code": "RSO",
+      "rank": 11,
+      "formation": "4-3-3",
+      "lineup": null
+    },
+    {
+      "id": "727",
+      "name": "Osasuna",
+      "code": "OSA",
+      "rank": 9,
+      "formation": "4-3-3",
+      "lineup": null
+    },
+    {
+      "id": "728",
+      "name": "Rayo Vallecano",
+      "code": "RAY",
+      "rank": 8,
+      "formation": "4-3-3",
+      "lineup": null
+    },
+    {
+      "id": "9001",
+      "name": "Elche CF",
+      "code": "ELC",
+      "rank": 10,
+      "formation": "4-3-3",
+      "lineup": null
+    },
+    {
+      "id": "9002",
+      "name": "Levante UD",
+      "code": "LEV",
+      "rank": 10,
+      "formation": "4-3-3",
+      "lineup": null
+    },
+    {
+      "id": "9003",
+      "name": "Málaga CF",
+      "code": "MÁL",
+      "rank": 10,
+      "formation": "4-3-3",
+      "lineup": null
+    },
+    {
+      "id": "9004",
+      "name": "RC Deportivo La Coruña",
+      "code": "RCD",
+      "rank": 10,
+      "formation": "4-3-3",
+      "lineup": null
+    },
+    {
+      "id": "9005",
+      "name": "RCD Espanyol de Barcelona",
+      "code": "RCD",
+      "rank": 10,
+      "formation": "4-3-3",
+      "lineup": null
+    },
+    {
+      "id": "9006",
+      "name": "Real Racing Club de Santander",
+      "code": "REA",
+      "rank": 10,
+      "formation": "4-3-3",
+      "lineup": null
+    }
+  ],
+  "players": [
+    {
+      "id": "543468",
+      "team": "529",
+      "name": "Eder Aller",
+      "pos": "POR",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/543468.png"
+    },
+    {
+      "id": "182718",
+      "team": "529",
+      "name": "Joan García",
+      "pos": "POR",
+      "pct": 90,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/182718.png"
+    },
+    {
+      "id": "1305",
+      "team": "529",
+      "name": "D. Livaković",
+      "pos": "POR",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/1305.png"
+    },
+    {
+      "id": "639167",
+      "team": "529",
+      "name": "I. Rodriguez",
+      "pos": "POR",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/639167.png"
+    },
+    {
+      "id": "851",
+      "team": "529",
+      "name": "W. Szczęsny",
+      "pos": "POR",
+      "pct": 38,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/851.png"
+    },
+    {
+      "id": "161928",
+      "team": "529",
+      "name": "Alejandro Balde",
+      "pos": "DEF",
+      "pct": 42,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/161928.png"
+    },
+    {
+      "id": "567999",
+      "team": "529",
+      "name": "A. Campos",
+      "pos": "DEF",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/567999.png"
+    },
+    {
+      "id": "855",
+      "team": "529",
+      "name": "João Cancelo",
+      "pos": "DEF",
+      "pct": 75,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/855.png"
+    },
+    {
+      "id": "2282",
+      "team": "529",
+      "name": "A. Christensen",
+      "pos": "DEF",
+      "pct": 20,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/2282.png"
+    },
+    {
+      "id": "396623",
+      "team": "529",
+      "name": "Pau Cubarsí Paredes",
+      "pos": "DEF",
+      "pct": 68,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/396623.png"
+    },
+    {
+      "id": "568001",
+      "team": "529",
+      "name": "X. Espart",
+      "pos": "DEF",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/568001.png"
+    },
+    {
+      "id": "619",
+      "team": "529",
+      "name": "Eric García",
+      "pos": "DEF",
+      "pct": 79,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/619.png"
+    },
+    {
+      "id": "1257",
+      "team": "529",
+      "name": "J. Koundé",
+      "pos": "DEF",
+      "pct": 62,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/1257.png"
+    },
+    {
+      "id": "181701",
+      "team": "529",
+      "name": "Gerard Martín",
+      "pos": "DEF",
+      "pct": 86,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/181701.png"
+    },
+    {
+      "id": "570752",
+      "team": "529",
+      "name": "J. Pesquer",
+      "pos": "DEF",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/570752.png"
+    },
+    {
+      "id": "446281",
+      "team": "529",
+      "name": "Guillem Víctor",
+      "pos": "DEF",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/446281.png"
+    },
+    {
+      "id": "433396",
+      "team": "529",
+      "name": "Marc Bernal",
+      "pos": "MED",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/433396.png"
+    },
+    {
+      "id": "478610",
+      "team": "529",
+      "name": "M. Catovic",
+      "pos": "MED",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/478610.png"
+    },
+    {
+      "id": "574799",
+      "team": "529",
+      "name": "B. Farinas",
+      "pos": "MED",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/574799.png"
+    },
+    {
+      "id": "340626",
+      "team": "529",
+      "name": "Fermín",
+      "pos": "MED",
+      "pct": 70,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/340626.png"
+    },
+    {
+      "id": "296667",
+      "team": "529",
+      "name": "Gavi",
+      "pos": "MED",
+      "pct": 68,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/296667.png"
+    },
+    {
+      "id": "568002",
+      "team": "529",
+      "name": "O. Goren",
+      "pos": "MED",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/568002.png"
+    },
+    {
+      "id": "1323",
+      "team": "529",
+      "name": "Dani Olmo",
+      "pos": "MED",
+      "pct": 40,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/1323.png"
+    },
+    {
+      "id": "133609",
+      "team": "529",
+      "name": "Pedri",
+      "pos": "MED",
+      "pct": 93,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/133609.png"
+    },
+    {
+      "id": "44",
+      "team": "529",
+      "name": "Rodri",
+      "pos": "MED",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/44.png"
+    },
+    {
+      "id": "568143",
+      "team": "529",
+      "name": "E. Tunkara",
+      "pos": "MED",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/568143.png"
+    },
+    {
+      "id": "538",
+      "team": "529",
+      "name": "F. de Jong",
+      "pos": "DEF",
+      "pct": 75,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/538.png"
+    },
+    {
+      "id": "550547",
+      "team": "529",
+      "name": "H. Abdelkarim",
+      "pos": "DEL",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/550547.png"
+    },
+    {
+      "id": "7334",
+      "team": "529",
+      "name": "K. Adeyemi",
+      "pos": "DEL",
+      "pct": 65,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/7334.png"
+    },
+    {
+      "id": "338958",
+      "team": "529",
+      "name": "R. Bardghji",
+      "pos": "DEL",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/338958.png"
+    },
+    {
+      "id": "426446",
+      "team": "529",
+      "name": "J. Bisiwu",
+      "pos": "DEL",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/426446.png"
+    },
+    {
+      "id": "643",
+      "team": "529",
+      "name": "Gabriel Jesus",
+      "pos": "DEL",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/643.png"
+    },
+    {
+      "id": "138787",
+      "team": "529",
+      "name": "A. Gordon",
+      "pos": "DEL",
+      "pct": 78,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/138787.png"
+    },
+    {
+      "id": "386828",
+      "team": "529",
+      "name": "Lamine Yamal",
+      "pos": "DEL",
+      "pct": 90,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/386828.png"
+    },
+    {
+      "id": "1496",
+      "team": "529",
+      "name": "Raphinha",
+      "pos": "DEL",
+      "pct": 85,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/1496.png"
+    },
+    {
+      "id": "393198",
+      "team": "530",
+      "name": "Salvador Esquivel",
+      "pos": "POR",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/393198.png"
+    },
+    {
+      "id": "2465",
+      "team": "530",
+      "name": "J. Musso",
+      "pos": "POR",
+      "pct": 36,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/2465.png"
+    },
+    {
+      "id": "402280",
+      "team": "530",
+      "name": "A. Yaakobishvili",
+      "pos": "DEF",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/402280.png"
+    },
+    {
+      "id": "548790",
+      "team": "530",
+      "name": "J. Castillo",
+      "pos": "MED",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/548790.png"
+    },
+    {
+      "id": "313383",
+      "team": "530",
+      "name": "O. Vargas",
+      "pos": "MED",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/313383.png"
+    },
+    {
+      "id": "548707",
+      "team": "530",
+      "name": "M. Llorente",
+      "pos": "DEL",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/548707.png"
+    },
+    {
+      "id": "491091",
+      "team": "530",
+      "name": "Sergio Esteban",
+      "pos": "DEL",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/491091.png"
+    },
+    {
+      "id": "29",
+      "team": "530",
+      "name": "Jan Oblak",
+      "pos": "POR",
+      "pct": 90,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/29.png"
+    },
+    {
+      "id": "563",
+      "team": "530",
+      "name": "Alejandro Grimaldo",
+      "pos": "DEF",
+      "pct": 60,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/563.png"
+    },
+    {
+      "id": "30776",
+      "team": "530",
+      "name": "Cristian Romero",
+      "pos": "DEF",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/30776.png"
+    },
+    {
+      "id": "386869",
+      "team": "530",
+      "name": "Daniel Martinez Moreno",
+      "pos": "DEF",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/386869.png"
+    },
+    {
+      "id": "30399",
+      "team": "530",
+      "name": "Dávid Hancko",
+      "pos": "DEF",
+      "pct": 75,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/30399.png"
+    },
+    {
+      "id": "753",
+      "team": "530",
+      "name": "Marcos Llorente",
+      "pos": "DEF",
+      "pct": 85,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/753.png"
+    },
+    {
+      "id": "295793",
+      "team": "530",
+      "name": "Marc Pubill",
+      "pos": "DEF",
+      "pct": 80,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/295793.png"
+    },
+    {
+      "id": "47301",
+      "team": "530",
+      "name": "Robin Le Normand",
+      "pos": "DEF",
+      "pct": 69,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/47301.png"
+    },
+    {
+      "id": "133185",
+      "team": "530",
+      "name": "Johnny Cardoso",
+      "pos": "MED",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/133185.png"
+    },
+    {
+      "id": "927",
+      "team": "530",
+      "name": "Lee Kang-In",
+      "pos": "MED",
+      "pct": 65,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/927.png"
+    },
+    {
+      "id": "6009",
+      "team": "530",
+      "name": "Julián Álvarez",
+      "pos": "DEL",
+      "pct": 90,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/6009.png"
+    },
+    {
+      "id": "8489",
+      "team": "530",
+      "name": "Jonathan David",
+      "pos": "DEL",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/8489.png"
+    },
+    {
+      "id": "50",
+      "team": "530",
+      "name": "Koke",
+      "pos": "MED",
+      "pct": 83,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/50.png"
+    },
+    {
+      "id": "7712",
+      "team": "530",
+      "name": "Morten Hjulmand",
+      "pos": "MED",
+      "pct": 65,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/7712.png"
+    },
+    {
+      "id": "336594",
+      "team": "530",
+      "name": "Pablo Barrios Rivas",
+      "pos": "MED",
+      "pct": 60,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/336594.png"
+    },
+    {
+      "id": "341371",
+      "team": "530",
+      "name": "Rodrigo Mendoza",
+      "pos": "MED",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/341371.png"
+    },
+    {
+      "id": "18767",
+      "team": "530",
+      "name": "Ademola Lookman",
+      "pos": "DEL",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/18767.png"
+    },
+    {
+      "id": "182219",
+      "team": "530",
+      "name": "Alejandro Baena Rodríguez",
+      "pos": "MED",
+      "pct": 85,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/182219.png"
+    },
+    {
+      "id": "8492",
+      "team": "530",
+      "name": "Alexander Sørloth",
+      "pos": "DEL",
+      "pct": 53,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/8492.png"
+    },
+    {
+      "id": "183948",
+      "team": "530",
+      "name": "Arnau Ortiz",
+      "pos": "DEL",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/183948.png"
+    },
+    {
+      "id": "323935",
+      "team": "530",
+      "name": "Giuliano Simeone Baldini",
+      "pos": "MED",
+      "pct": 85,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/323935.png"
+    },
+    {
+      "id": "312468",
+      "team": "531",
+      "name": "Álex Padilla",
+      "pos": "POR",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/312468.png"
+    },
+    {
+      "id": "437637",
+      "team": "531",
+      "name": "Mikel Santos",
+      "pos": "POR",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/437637.png"
+    },
+    {
+      "id": "47270",
+      "team": "531",
+      "name": "Unai Simón",
+      "pos": "POR",
+      "pct": 99,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/47270.png"
+    },
+    {
+      "id": "47271",
+      "team": "531",
+      "name": "Yeray",
+      "pos": "DEF",
+      "pct": 38,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/47271.png"
+    },
+    {
+      "id": "182181",
+      "team": "531",
+      "name": "Jesús Areso",
+      "pos": "DEF",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/182181.png"
+    },
+    {
+      "id": "47273",
+      "team": "531",
+      "name": "Yuri",
+      "pos": "DEF",
+      "pct": 84,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/47273.png"
+    },
+    {
+      "id": "332305",
+      "team": "531",
+      "name": "Unai Eguíluz",
+      "pos": "DEF",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/332305.png"
+    },
+    {
+      "id": "622",
+      "team": "531",
+      "name": "Aymeric Laporte",
+      "pos": "DEF",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/622.png"
+    },
+    {
+      "id": "344838",
+      "team": "531",
+      "name": "J. Louis-Jean",
+      "pos": "DEF",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/344838.png"
+    },
+    {
+      "id": "407677",
+      "team": "531",
+      "name": "Iker Monreal",
+      "pos": "DEF",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/407677.png"
+    },
+    {
+      "id": "183849",
+      "team": "531",
+      "name": "Aitor Paredes",
+      "pos": "DEF",
+      "pct": 68,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/183849.png"
+    },
+    {
+      "id": "332309",
+      "team": "531",
+      "name": "Alejandro Rego",
+      "pos": "MED",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/332309.png"
+    },
+    {
+      "id": "313025",
+      "team": "531",
+      "name": "Hugo Rincón",
+      "pos": "DEF",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/313025.png"
+    },
+    {
+      "id": "47278",
+      "team": "531",
+      "name": "Dani Vivian",
+      "pos": "DEF",
+      "pct": 71,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/47278.png"
+    },
+    {
+      "id": "437643",
+      "team": "531",
+      "name": "Peio Canales",
+      "pos": "MED",
+      "pct": 20,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/437643.png"
+    },
+    {
+      "id": "332307",
+      "team": "531",
+      "name": "Beñat Gerenabarrena",
+      "pos": "MED",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/332307.png"
+    },
+    {
+      "id": "383780",
+      "team": "531",
+      "name": "Mikel Jauregizar",
+      "pos": "MED",
+      "pct": 70,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/383780.png"
+    },
+    {
+      "id": "84086",
+      "team": "531",
+      "name": "Robert Navarro",
+      "pos": "MED",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/84086.png"
+    },
+    {
+      "id": "182617",
+      "team": "531",
+      "name": "Beñat Prados",
+      "pos": "MED",
+      "pct": 38,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/182617.png"
+    },
+    {
+      "id": "47007",
+      "team": "531",
+      "name": "Ruíz de Galarreta",
+      "pos": "MED",
+      "pct": 81,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/47007.png"
+    },
+    {
+      "id": "128398",
+      "team": "531",
+      "name": "Oihan Sancet",
+      "pos": "MED",
+      "pct": 24,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/128398.png"
+    },
+    {
+      "id": "568156",
+      "team": "531",
+      "name": "S. Sanchez",
+      "pos": "MED",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/568156.png"
+    },
+    {
+      "id": "30510",
+      "team": "531",
+      "name": "Álex Berenguer",
+      "pos": "MED",
+      "pct": 84,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/30510.png"
+    },
+    {
+      "id": "190489",
+      "team": "531",
+      "name": "Álvaro Djaló",
+      "pos": "DEL",
+      "pct": 21,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/190489.png"
+    },
+    {
+      "id": "47291",
+      "team": "531",
+      "name": "Gorka Guruzeta",
+      "pos": "DEL",
+      "pct": 53,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/47291.png"
+    },
+    {
+      "id": "437644",
+      "team": "531",
+      "name": "Asier Hierro",
+      "pos": "DEL",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/437644.png"
+    },
+    {
+      "id": "567714",
+      "team": "531",
+      "name": "C. Mitogo",
+      "pos": "DEL",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/567714.png"
+    },
+    {
+      "id": "287680",
+      "team": "531",
+      "name": "Maroan Sannadi",
+      "pos": "DEL",
+      "pct": 68,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/287680.png"
+    },
+    {
+      "id": "286593",
+      "team": "531",
+      "name": "Nico Serrano",
+      "pos": "DEL",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/286593.png"
+    },
+    {
+      "id": "560980",
+      "team": "531",
+      "name": "T. Vizcay",
+      "pos": "DEL",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/560980.png"
+    },
+    {
+      "id": "47294",
+      "team": "531",
+      "name": "I. Williams",
+      "pos": "DEL",
+      "pct": 22,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/47294.png"
+    },
+    {
+      "id": "183799",
+      "team": "531",
+      "name": "Nico Williams",
+      "pos": "MED",
+      "pct": 35,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/183799.png"
+    },
+    {
+      "id": "401983",
+      "team": "532",
+      "name": "Vicent Abril",
+      "pos": "POR",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/401983.png"
+    },
+    {
+      "id": "47527",
+      "team": "532",
+      "name": "S. Dimitrievski",
+      "pos": "POR",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/47527.png"
+    },
+    {
+      "id": "913",
+      "team": "532",
+      "name": "Cristian Rivero",
+      "pos": "POR",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/913.png"
+    },
+    {
+      "id": "181582",
+      "team": "532",
+      "name": "Copete",
+      "pos": "DEF",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/181582.png"
+    },
+    {
+      "id": "442188",
+      "team": "532",
+      "name": "Iker Córdoba",
+      "pos": "DEF",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/442188.png"
+    },
+    {
+      "id": "36884",
+      "team": "532",
+      "name": "J. de Haas",
+      "pos": "DEF",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/36884.png"
+    },
+    {
+      "id": "916",
+      "team": "532",
+      "name": "M. Diakhaby",
+      "pos": "DEF",
+      "pct": 85,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/916.png"
+    },
+    {
+      "id": "623732",
+      "team": "532",
+      "name": "Joel Fontanet",
+      "pos": "DEF",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/623732.png"
+    },
+    {
+      "id": "918",
+      "team": "532",
+      "name": "José Gayà",
+      "pos": "DEF",
+      "pct": 67,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/918.png"
+    },
+    {
+      "id": "417560",
+      "team": "532",
+      "name": "Marcos Navarro",
+      "pos": "DEF",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/417560.png"
+    },
+    {
+      "id": "445029",
+      "team": "532",
+      "name": "A. Panach",
+      "pos": "DEF",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/445029.png"
+    },
+    {
+      "id": "315701",
+      "team": "532",
+      "name": "Rubo Iranzo",
+      "pos": "DEF",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/315701.png"
+    },
+    {
+      "id": "333672",
+      "team": "532",
+      "name": "César Tárrega",
+      "pos": "DEF",
+      "pct": 84,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/333672.png"
+    },
+    {
+      "id": "162175",
+      "team": "532",
+      "name": "Jesús Vázquez",
+      "pos": "DEF",
+      "pct": 37,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/162175.png"
+    },
+    {
+      "id": "41157",
+      "team": "532",
+      "name": "André Almeida",
+      "pos": "MED",
+      "pct": 67,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/41157.png"
+    },
+    {
+      "id": "4458",
+      "team": "532",
+      "name": "A. Dieng",
+      "pos": "MED",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/4458.png"
+    },
+    {
+      "id": "315699",
+      "team": "532",
+      "name": "Javi Guerra",
+      "pos": "DEL",
+      "pct": 83,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/315699.png"
+    },
+    {
+      "id": "621195",
+      "team": "532",
+      "name": "M. Martinez",
+      "pos": "MED",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/621195.png"
+    },
+    {
+      "id": "47463",
+      "team": "532",
+      "name": "Pepelu",
+      "pos": "MED",
+      "pct": 53,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/47463.png"
+    },
+    {
+      "id": "2476",
+      "team": "532",
+      "name": "G. Rodríguez",
+      "pos": "MED",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/2476.png"
+    },
+    {
+      "id": "410840",
+      "team": "532",
+      "name": "R. Sato",
+      "pos": "MED",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/410840.png"
+    },
+    {
+      "id": "48465",
+      "team": "532",
+      "name": "F. Ugrinic",
+      "pos": "MED",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/48465.png"
+    },
+    {
+      "id": "406045",
+      "team": "532",
+      "name": "Aimar Blázquez",
+      "pos": "DEL",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/406045.png"
+    },
+    {
+      "id": "83",
+      "team": "532",
+      "name": "A. Danjuma",
+      "pos": "DEL",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/83.png"
+    },
+    {
+      "id": "47264",
+      "team": "532",
+      "name": "Hugo Duro",
+      "pos": "DEL",
+      "pct": 54,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/47264.png"
+    },
+    {
+      "id": "162127",
+      "team": "532",
+      "name": "Diego López",
+      "pos": "DEL",
+      "pct": 92,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/162127.png"
+    },
+    {
+      "id": "439578",
+      "team": "532",
+      "name": "David Otorbi",
+      "pos": "MED",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/439578.png"
+    },
+    {
+      "id": "1708",
+      "team": "532",
+      "name": "Dani Raba",
+      "pos": "MED",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/1708.png"
+    },
+    {
+      "id": "46933",
+      "team": "532",
+      "name": "Luis Rioja",
+      "pos": "MED",
+      "pct": 68,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/46933.png"
+    },
+    {
+      "id": "31406",
+      "team": "532",
+      "name": "U. Sadiq",
+      "pos": "DEL",
+      "pct": 52,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/31406.png"
+    },
+    {
+      "id": "26302",
+      "team": "532",
+      "name": "Pablo Carmine Maffeo Becerra",
+      "pos": "DEF",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/26302.png"
+    },
+    {
+      "id": "453834",
+      "team": "532",
+      "name": "J. Dura",
+      "pos": "MED",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/453834.png"
+    },
+    {
+      "id": "328669",
+      "team": "532",
+      "name": "K. van Oevelen",
+      "pos": "POR",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/328669.png"
+    },
+    {
+      "id": "19035",
+      "team": "532",
+      "name": "Harvey Elliott",
+      "pos": "MED",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/19035.png"
+    },
+    {
+      "id": "641317",
+      "team": "532",
+      "name": "Aaron Mayol",
+      "pos": "MED",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/641317.png"
+    },
+    {
+      "id": "302277",
+      "team": "533",
+      "name": "Rubén Gómez",
+      "pos": "POR",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/302277.png"
+    },
+    {
+      "id": "1139",
+      "team": "533",
+      "name": "P. Gulácsi",
+      "pos": "POR",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/1139.png"
+    },
+    {
+      "id": "548871",
+      "team": "533",
+      "name": "Y. Kinareykin",
+      "pos": "POR",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/548871.png"
+    },
+    {
+      "id": "278619",
+      "team": "533",
+      "name": "Luíz Júnior",
+      "pos": "POR",
+      "pct": 69,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/278619.png"
+    },
+    {
+      "id": "548899",
+      "team": "533",
+      "name": "C. Bonafe",
+      "pos": "DEF",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/548899.png"
+    },
+    {
+      "id": "70500",
+      "team": "533",
+      "name": "Sergi Cardona",
+      "pos": "DEF",
+      "pct": 53,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/70500.png"
+    },
+    {
+      "id": "561089",
+      "team": "533",
+      "name": "E. Chukwuma",
+      "pos": "DEF",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/561089.png"
+    },
+    {
+      "id": "21997",
+      "team": "533",
+      "name": "Logan Costa",
+      "pos": "DEF",
+      "pct": 99,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/21997.png"
+    },
+    {
+      "id": "166",
+      "team": "533",
+      "name": "J. Foyth",
+      "pos": "DEF",
+      "pct": 68,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/166.png"
+    },
+    {
+      "id": "355994",
+      "team": "533",
+      "name": "A. Freeman",
+      "pos": "DEF",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/355994.png"
+    },
+    {
+      "id": "311773",
+      "team": "533",
+      "name": "S. Mouriño",
+      "pos": "DEF",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/311773.png"
+    },
+    {
+      "id": "435552",
+      "team": "533",
+      "name": "Pau Navarro",
+      "pos": "DEF",
+      "pct": 82,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/435552.png"
+    },
+    {
+      "id": "548644",
+      "team": "533",
+      "name": "E. Pujol",
+      "pos": "DEF",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/548644.png"
+    },
+    {
+      "id": "184420",
+      "team": "533",
+      "name": "Carlos Romero",
+      "pos": "DEF",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/184420.png"
+    },
+    {
+      "id": "336671",
+      "team": "533",
+      "name": "Renato Veiga",
+      "pos": "DEF",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/336671.png"
+    },
+    {
+      "id": "567723",
+      "team": "533",
+      "name": "S. Barrera",
+      "pos": "MED",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/567723.png"
+    },
+    {
+      "id": "51016",
+      "team": "533",
+      "name": "T. Buchanan",
+      "pos": "MED",
+      "pct": 38,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/51016.png"
+    },
+    {
+      "id": "47541",
+      "team": "533",
+      "name": "Santi Comesaña",
+      "pos": "MED",
+      "pct": 54,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/47541.png"
+    },
+    {
+      "id": "463280",
+      "team": "533",
+      "name": "A. Diatta",
+      "pos": "MED",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/463280.png"
+    },
+    {
+      "id": "20696",
+      "team": "533",
+      "name": "P. Gueye",
+      "pos": "MED",
+      "pct": 81,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/20696.png"
+    },
+    {
+      "id": "548734",
+      "team": "533",
+      "name": "C. Macia",
+      "pos": "MED",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/548734.png"
+    },
+    {
+      "id": "182519",
+      "team": "533",
+      "name": "Alberto Moleiro",
+      "pos": "DEL",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/182519.png"
+    },
+    {
+      "id": "567724",
+      "team": "533",
+      "name": "M. Martinez",
+      "pos": "MED",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/567724.png"
+    },
+    {
+      "id": "294824",
+      "team": "533",
+      "name": "N. Saliba",
+      "pos": "MED",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/294824.png"
+    },
+    {
+      "id": "548735",
+      "team": "533",
+      "name": "C. Tidiane Thiam",
+      "pos": "MED",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/548735.png"
+    },
+    {
+      "id": "290740",
+      "team": "533",
+      "name": "Ilias Akhomach",
+      "pos": "DEL",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/290740.png"
+    },
+    {
+      "id": "616886",
+      "team": "533",
+      "name": "N. El Jmili",
+      "pos": "DEL",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/616886.png"
+    },
+    {
+      "id": "548807",
+      "team": "533",
+      "name": "J. A. Gaitan Diaz",
+      "pos": "DEL",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/548807.png"
+    },
+    {
+      "id": "180496",
+      "team": "533",
+      "name": "G. Mikautadze",
+      "pos": "DEL",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/180496.png"
+    },
+    {
+      "id": "1707",
+      "team": "533",
+      "name": "Gerard Moreno",
+      "pos": "DEL",
+      "pct": 10,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/1707.png"
+    },
+    {
+      "id": "351587",
+      "team": "533",
+      "name": "T. Oluwaseyi",
+      "pos": "MED",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/351587.png"
+    },
+    {
+      "id": "3246",
+      "team": "533",
+      "name": "N. Pépé",
+      "pos": "DEL",
+      "pct": 69,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/3246.png"
+    },
+    {
+      "id": "18906",
+      "team": "533",
+      "name": "Ayoze Pérez",
+      "pos": "DEL",
+      "pct": 66,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/18906.png"
+    },
+    {
+      "id": "396475",
+      "team": "536",
+      "name": "Fran González",
+      "pos": "POR",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/396475.png"
+    },
+    {
+      "id": "548843",
+      "team": "536",
+      "name": "L. Luchino",
+      "pos": "POR",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/548843.png"
+    },
+    {
+      "id": "290686",
+      "team": "536",
+      "name": "Rafael Romero",
+      "pos": "POR",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/290686.png"
+    },
+    {
+      "id": "557",
+      "team": "536",
+      "name": "O. Vlachodimos",
+      "pos": "POR",
+      "pct": 90,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/557.png"
+    },
+    {
+      "id": "41208",
+      "team": "536",
+      "name": "Fábio Cardoso",
+      "pos": "DEF",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/41208.png"
+    },
+    {
+      "id": "195923",
+      "team": "536",
+      "name": "José Ángel Carmona",
+      "pos": "DEF",
+      "pct": 80,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/195923.png"
+    },
+    {
+      "id": "338902",
+      "team": "536",
+      "name": "Andrés Castrín",
+      "pos": "DEF",
+      "pct": 80,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/338902.png"
+    },
+    {
+      "id": "386870",
+      "team": "536",
+      "name": "Julio Díaz del Romo",
+      "pos": "DEF",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/386870.png"
+    },
+    {
+      "id": "433",
+      "team": "536",
+      "name": "Marcão",
+      "pos": "DEF",
+      "pct": 36,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/433.png"
+    },
+    {
+      "id": "546857",
+      "team": "536",
+      "name": "I. Munoz",
+      "pos": "DEF",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/546857.png"
+    },
+    {
+      "id": "297311",
+      "team": "536",
+      "name": "Kike Salas",
+      "pos": "DEF",
+      "pct": 97,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/297311.png"
+    },
+    {
+      "id": "174927",
+      "team": "536",
+      "name": "A. Sangante",
+      "pos": "DEF",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/174927.png"
+    },
+    {
+      "id": "11421",
+      "team": "536",
+      "name": "G. Suazo",
+      "pos": "DEF",
+      "pct": 75,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/11421.png"
+    },
+    {
+      "id": "21004",
+      "team": "536",
+      "name": "L. Agoumé",
+      "pos": "MED",
+      "pct": 90,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/21004.png"
+    },
+    {
+      "id": "443593",
+      "team": "536",
+      "name": "Eduardo Altozano Agudo",
+      "pos": "MED",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/443593.png"
+    },
+    {
+      "id": "331607",
+      "team": "536",
+      "name": "Manu Bueno",
+      "pos": "MED",
+      "pct": 7,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/331607.png"
+    },
+    {
+      "id": "651809",
+      "team": "536",
+      "name": "Jesus Cruz",
+      "pos": "MED",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/651809.png"
+    },
+    {
+      "id": "22254",
+      "team": "536",
+      "name": "Y. Fofana",
+      "pos": "MED",
+      "pct": 80,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/22254.png"
+    },
+    {
+      "id": "546882",
+      "team": "536",
+      "name": "N. Guillen",
+      "pos": "MED",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/546882.png"
+    },
+    {
+      "id": "104821",
+      "team": "536",
+      "name": "Jon Guridi",
+      "pos": "MED",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/104821.png"
+    },
+    {
+      "id": "119742",
+      "team": "536",
+      "name": "Juan Iglesias",
+      "pos": "DEF",
+      "pct": 85,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/119742.png"
+    },
+    {
+      "id": "119795",
+      "team": "536",
+      "name": "G. Kochorashvili",
+      "pos": "MED",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/119795.png"
+    },
+    {
+      "id": "48471",
+      "team": "536",
+      "name": "R. Vargas",
+      "pos": "MED",
+      "pct": 65,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/48471.png"
+    },
+    {
+      "id": "548686",
+      "team": "536",
+      "name": "M. Castillo",
+      "pos": "DEL",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/548686.png"
+    },
+    {
+      "id": "135749",
+      "team": "536",
+      "name": "Félix Correia",
+      "pos": "MED",
+      "pct": 80,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/135749.png"
+    },
+    {
+      "id": "39121",
+      "team": "536",
+      "name": "C. Ejuke",
+      "pos": "DEL",
+      "pct": 8,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/39121.png"
+    },
+    {
+      "id": "119213",
+      "team": "536",
+      "name": "Alfon González",
+      "pos": "DEL",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/119213.png"
+    },
+    {
+      "id": "162126",
+      "team": "536",
+      "name": "Peque Fernández",
+      "pos": "DEL",
+      "pct": 37,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/162126.png"
+    },
+    {
+      "id": "185398",
+      "team": "536",
+      "name": "Isaac",
+      "pos": "DEL",
+      "pct": 75,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/185398.png"
+    },
+    {
+      "id": "438263",
+      "team": "536",
+      "name": "Miguel Ángel",
+      "pos": "DEL",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/438263.png"
+    },
+    {
+      "id": "386270",
+      "team": "536",
+      "name": "Ibrahima Sow",
+      "pos": "DEL",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/386270.png"
+    },
+    {
+      "id": "322560",
+      "team": "536",
+      "name": "L. Stassin",
+      "pos": "DEL",
+      "pct": 85,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/322560.png"
+    },
+    {
+      "id": "327536",
+      "team": "536",
+      "name": "R. Ure",
+      "pos": "DEL",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/327536.png"
+    },
+    {
+      "id": "50132",
+      "team": "538",
+      "name": "A. Bayındır",
+      "pos": "POR",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/50132.png"
+    },
+    {
+      "id": "286623",
+      "team": "538",
+      "name": "Coke Carrillo",
+      "pos": "POR",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/286623.png"
+    },
+    {
+      "id": "30765",
+      "team": "538",
+      "name": "I. Radu",
+      "pos": "POR",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/30765.png"
+    },
+    {
+      "id": "47427",
+      "team": "538",
+      "name": "Iván Villar",
+      "pos": "POR",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/47427.png"
+    },
+    {
+      "id": "2278",
+      "team": "538",
+      "name": "Marcos Alonso",
+      "pos": "DEF",
+      "pct": 82,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/2278.png"
+    },
+    {
+      "id": "51535",
+      "team": "538",
+      "name": "S. Cáceres",
+      "pos": "DEF",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/51535.png"
+    },
+    {
+      "id": "157988",
+      "team": "538",
+      "name": "Sergio Carreira",
+      "pos": "MED",
+      "pct": 66,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/157988.png"
+    },
+    {
+      "id": "437776",
+      "team": "538",
+      "name": "A. Faye",
+      "pos": "DEF",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/437776.png"
+    },
+    {
+      "id": "47566",
+      "team": "538",
+      "name": "Javi Galán",
+      "pos": "MED",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/47566.png"
+    },
+    {
+      "id": "329722",
+      "team": "538",
+      "name": "Yoel Lago",
+      "pos": "DEF",
+      "pct": 54,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/329722.png"
+    },
+    {
+      "id": "284057",
+      "team": "538",
+      "name": "Joel López",
+      "pos": "DEF",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/284057.png"
+    },
+    {
+      "id": "182661",
+      "team": "538",
+      "name": "Álvaro Núñez",
+      "pos": "DEF",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/182661.png"
+    },
+    {
+      "id": "585415",
+      "team": "538",
+      "name": "K. Ribes",
+      "pos": "DEF",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/585415.png"
+    },
+    {
+      "id": "384135",
+      "team": "538",
+      "name": "Javi Rodríguez",
+      "pos": "DEF",
+      "pct": 87,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/384135.png"
+    },
+    {
+      "id": "179955",
+      "team": "538",
+      "name": "Javi Rueda",
+      "pos": "DEF",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/179955.png"
+    },
+    {
+      "id": "47988",
+      "team": "538",
+      "name": "C. Starfelt",
+      "pos": "DEF",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/47988.png"
+    },
+    {
+      "id": "481678",
+      "team": "538",
+      "name": "Andrés Antañón",
+      "pos": "MED",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/481678.png"
+    },
+    {
+      "id": "560930",
+      "team": "538",
+      "name": "H. Burcio",
+      "pos": "MED",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/560930.png"
+    },
+    {
+      "id": "46711",
+      "team": "538",
+      "name": "Aleix Febas",
+      "pos": "MED",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/46711.png"
+    },
+    {
+      "id": "162123",
+      "team": "538",
+      "name": "I. Moriba",
+      "pos": "MED",
+      "pct": 86,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/162123.png"
+    },
+    {
+      "id": "333502",
+      "team": "538",
+      "name": "Miguel Román",
+      "pos": "MED",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/333502.png"
+    },
+    {
+      "id": "329720",
+      "team": "538",
+      "name": "Hugo Álvarez",
+      "pos": "DEL",
+      "pct": 23,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/329720.png"
+    },
+    {
+      "id": "462992",
+      "team": "538",
+      "name": "Ángel Arcos",
+      "pos": "DEL",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/462992.png"
+    },
+    {
+      "id": "47445",
+      "team": "538",
+      "name": "Iago Aspas",
+      "pos": "DEL",
+      "pct": 52,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/47445.png"
+    },
+    {
+      "id": "272543",
+      "team": "538",
+      "name": "C. Driouech",
+      "pos": "DEL",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/272543.png"
+    },
+    {
+      "id": "320517",
+      "team": "538",
+      "name": "Pablo Durán",
+      "pos": "DEL",
+      "pct": 41,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/320517.png"
+    },
+    {
+      "id": "351913",
+      "team": "538",
+      "name": "J. El Abdellaoui",
+      "pos": "DEL",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/351913.png"
+    },
+    {
+      "id": "161875",
+      "team": "538",
+      "name": "Hugo González",
+      "pos": "DEL",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/161875.png"
+    },
+    {
+      "id": "47348",
+      "team": "538",
+      "name": "Borja Iglesias",
+      "pos": "DEL",
+      "pct": 67,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/47348.png"
+    },
+    {
+      "id": "122734",
+      "team": "538",
+      "name": "Ferran Jutglà",
+      "pos": "DEL",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/122734.png"
+    },
+    {
+      "id": "560932",
+      "team": "538",
+      "name": "G. Miller",
+      "pos": "DEL",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/560932.png"
+    },
+    {
+      "id": "269163",
+      "team": "538",
+      "name": "W. Swedberg",
+      "pos": "DEL",
+      "pct": 39,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/269163.png"
+    },
+    {
+      "id": "730",
+      "team": "541",
+      "name": "T. Courtois",
+      "pos": "POR",
+      "pct": 90,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/730.png"
+    },
+    {
+      "id": "47400",
+      "team": "541",
+      "name": "A. Lunin",
+      "pos": "POR",
+      "pct": 53,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/47400.png"
+    },
+    {
+      "id": "386872",
+      "team": "541",
+      "name": "Sergio Mestre",
+      "pos": "POR",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/386872.png"
+    },
+    {
+      "id": "494060",
+      "team": "541",
+      "name": "Javier Navarro",
+      "pos": "POR",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/494060.png"
+    },
+    {
+      "id": "460594",
+      "team": "541",
+      "name": "I. Voloshyn",
+      "pos": "POR",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/460594.png"
+    },
+    {
+      "id": "283",
+      "team": "541",
+      "name": "T. Alexander-Arnold",
+      "pos": "DEF",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/283.png"
+    },
+    {
+      "id": "341640",
+      "team": "541",
+      "name": "Raúl Asencio",
+      "pos": "DEF",
+      "pct": 81,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/341640.png"
+    },
+    {
+      "id": "284300",
+      "team": "541",
+      "name": "Álvaro Fernández",
+      "pos": "DEF",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/284300.png"
+    },
+    {
+      "id": "47380",
+      "team": "541",
+      "name": "Marc Cucurella",
+      "pos": "DEF",
+      "pct": 70,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/47380.png"
+    },
+    {
+      "id": "226",
+      "team": "541",
+      "name": "D. Dumfries",
+      "pos": "DEF",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/226.png"
+    },
+    {
+      "id": "372",
+      "team": "541",
+      "name": "Éder Militão",
+      "pos": "DEF",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/372.png"
+    },
+    {
+      "id": "561032",
+      "team": "541",
+      "name": "L. Fati",
+      "pos": "DEF",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/561032.png"
+    },
+    {
+      "id": "443595",
+      "team": "541",
+      "name": "Jesús Fortea",
+      "pos": "DEF",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/443595.png"
+    },
+    {
+      "id": "361497",
+      "team": "541",
+      "name": "D. Huijsen",
+      "pos": "DEF",
+      "pct": 65,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/361497.png"
+    },
+    {
+      "id": "1145",
+      "team": "541",
+      "name": "I. Konaté",
+      "pos": "DEF",
+      "pct": 70,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/1145.png"
+    },
+    {
+      "id": "561033",
+      "team": "541",
+      "name": "J. Martinez",
+      "pos": "DEF",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/561033.png"
+    },
+    {
+      "id": "456014",
+      "team": "541",
+      "name": "Mario Rivas",
+      "pos": "DEF",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/456014.png"
+    },
+    {
+      "id": "2285",
+      "team": "541",
+      "name": "A. Rüdiger",
+      "pos": "DEF",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/2285.png"
+    },
+    {
+      "id": "129718",
+      "team": "541",
+      "name": "J. Bellingham",
+      "pos": "MED",
+      "pct": 90,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/129718.png"
+    },
+    {
+      "id": "2207",
+      "team": "541",
+      "name": "E. Camavinga",
+      "pos": "MED",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/2207.png"
+    },
+    {
+      "id": "560905",
+      "team": "541",
+      "name": "J. Cestero Sancho",
+      "pos": "MED",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/560905.png"
+    },
+    {
+      "id": "744",
+      "team": "541",
+      "name": "Brahim Díaz",
+      "pos": "MED",
+      "pct": 37,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/744.png"
+    },
+    {
+      "id": "291964",
+      "team": "541",
+      "name": "A. Güler",
+      "pos": "MED",
+      "pct": 95,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/291964.png"
+    },
+    {
+      "id": "518384",
+      "team": "541",
+      "name": "Sergio Martínez",
+      "pos": "MED",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/518384.png"
+    },
+    {
+      "id": "509470",
+      "team": "541",
+      "name": "Thiago Pitarch",
+      "pos": "MED",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/509470.png"
+    },
+    {
+      "id": "636",
+      "team": "541",
+      "name": "Bernardo Silva",
+      "pos": "MED",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/636.png"
+    },
+    {
+      "id": "1271",
+      "team": "541",
+      "name": "A. Tchouaméni",
+      "pos": "MED",
+      "pct": 82,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/1271.png"
+    },
+    {
+      "id": "756",
+      "team": "541",
+      "name": "F. Valverde",
+      "pos": "MED",
+      "pct": 99,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/756.png"
+    },
+    {
+      "id": "548685",
+      "team": "541",
+      "name": "A. Ciria",
+      "pos": "DEL",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/548685.png"
+    },
+    {
+      "id": "513776",
+      "team": "541",
+      "name": "Y. Diomande",
+      "pos": "MED",
+      "pct": 75,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/513776.png"
+    },
+    {
+      "id": "377122",
+      "team": "541",
+      "name": "Endrick",
+      "pos": "DEL",
+      "pct": 36,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/377122.png"
+    },
+    {
+      "id": "450497",
+      "team": "541",
+      "name": "Carlos Espí",
+      "pos": "DEL",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/450497.png"
+    },
+    {
+      "id": "308998",
+      "team": "541",
+      "name": "Ávaro Leiva",
+      "pos": "DEL",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/308998.png"
+    },
+    {
+      "id": "278",
+      "team": "541",
+      "name": "Kylian Mbappé",
+      "pos": "DEL",
+      "pct": 99,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/278.png"
+    },
+    {
+      "id": "762",
+      "team": "541",
+      "name": "Vinícius Júnior",
+      "pos": "DEL",
+      "pct": 85,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/762.png"
+    },
+    {
+      "id": "441497",
+      "team": "541",
+      "name": "Daniel Yañez",
+      "pos": "DEL",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/441497.png"
+    },
+    {
+      "id": "439032",
+      "team": "542",
+      "name": "Rubén Montero",
+      "pos": "POR",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/439032.png"
+    },
+    {
+      "id": "163060",
+      "team": "542",
+      "name": "A. Giménez",
+      "pos": "POR",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/163060.png"
+    },
+    {
+      "id": "47353",
+      "team": "542",
+      "name": "Sivera",
+      "pos": "POR",
+      "pct": 99,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/47353.png"
+    },
+    {
+      "id": "377215",
+      "team": "542",
+      "name": "G. Swiderski",
+      "pos": "POR",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/377215.png"
+    },
+    {
+      "id": "18740",
+      "team": "542",
+      "name": "Jonny",
+      "pos": "DEF",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/18740.png"
+    },
+    {
+      "id": "106759",
+      "team": "542",
+      "name": "V. Koski",
+      "pos": "DEF",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/106759.png"
+    },
+    {
+      "id": "162170",
+      "team": "542",
+      "name": "Hugo Novoa",
+      "pos": "DEL",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/162170.png"
+    },
+    {
+      "id": "6233",
+      "team": "542",
+      "name": "N. Tenaglia",
+      "pos": "DEF",
+      "pct": 85,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/6233.png"
+    },
+    {
+      "id": "311071",
+      "team": "542",
+      "name": "N. Valentini",
+      "pos": "DEF",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/311071.png"
+    },
+    {
+      "id": "361384",
+      "team": "542",
+      "name": "Yusi",
+      "pos": "DEF",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/361384.png"
+    },
+    {
+      "id": "143",
+      "team": "542",
+      "name": "Carles Aleñá",
+      "pos": "MED",
+      "pct": 97,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/143.png"
+    },
+    {
+      "id": "162686",
+      "team": "542",
+      "name": "Antonio Blanco",
+      "pos": "MED",
+      "pct": 98,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/162686.png"
+    },
+    {
+      "id": "297973",
+      "team": "542",
+      "name": "Selu Diallo",
+      "pos": "MED",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/297973.png"
+    },
+    {
+      "id": "47309",
+      "team": "542",
+      "name": "Guevara",
+      "pos": "MED",
+      "pct": 68,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/47309.png"
+    },
+    {
+      "id": "139001",
+      "team": "542",
+      "name": "Pablo Ibáñez",
+      "pos": "MED",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/139001.png"
+    },
+    {
+      "id": "6085",
+      "team": "542",
+      "name": "C. Benavídez",
+      "pos": "MED",
+      "pct": 38,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/6085.png"
+    },
+    {
+      "id": "332645",
+      "team": "542",
+      "name": "Mikel Rodríguez",
+      "pos": "MED",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/332645.png"
+    },
+    {
+      "id": "1461",
+      "team": "542",
+      "name": "Denis Suárez",
+      "pos": "MED",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/1461.png"
+    },
+    {
+      "id": "608",
+      "team": "542",
+      "name": "L. Boyé",
+      "pos": "DEL",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/608.png"
+    },
+    {
+      "id": "760",
+      "team": "542",
+      "name": "M. Díaz",
+      "pos": "DEL",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/760.png"
+    },
+    {
+      "id": "330440",
+      "team": "542",
+      "name": "Aitor Mañas",
+      "pos": "DEL",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/330440.png"
+    },
+    {
+      "id": "47181",
+      "team": "542",
+      "name": "Toni Martínez",
+      "pos": "DEL",
+      "pct": 22,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/47181.png"
+    },
+    {
+      "id": "331369",
+      "team": "542",
+      "name": "Angel Pérez",
+      "pos": "MED",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/331369.png"
+    },
+    {
+      "id": "183751",
+      "team": "542",
+      "name": "A. Rebbach",
+      "pos": "MED",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/183751.png"
+    },
+    {
+      "id": "192434",
+      "team": "542",
+      "name": "Miguel Rodríguez",
+      "pos": "DEL",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/192434.png"
+    },
+    {
+      "id": "122956",
+      "team": "543",
+      "name": "Diego Conde",
+      "pos": "POR",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/122956.png"
+    },
+    {
+      "id": "456619",
+      "team": "543",
+      "name": "Manu González",
+      "pos": "POR",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/456619.png"
+    },
+    {
+      "id": "46990",
+      "team": "543",
+      "name": "Álvaro Vallés",
+      "pos": "POR",
+      "pct": 90,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/46990.png"
+    },
+    {
+      "id": "602558",
+      "team": "543",
+      "name": "A. de Pablo",
+      "pos": "POR",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/602558.png"
+    },
+    {
+      "id": "1561",
+      "team": "543",
+      "name": "Marc Bartra",
+      "pos": "DEF",
+      "pct": 83,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/1561.png"
+    },
+    {
+      "id": "1439",
+      "team": "543",
+      "name": "Héctor Bellerín",
+      "pos": "DEF",
+      "pct": 80,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/1439.png"
+    },
+    {
+      "id": "610742",
+      "team": "543",
+      "name": "C. De Roa",
+      "pos": "DEF",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/610742.png"
+    },
+    {
+      "id": "1564",
+      "team": "543",
+      "name": "Junior Firpo",
+      "pos": "DEF",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/1564.png"
+    },
+    {
+      "id": "736",
+      "team": "543",
+      "name": "Fran García",
+      "pos": "DEF",
+      "pct": 60,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/736.png"
+    },
+    {
+      "id": "355004",
+      "team": "543",
+      "name": "V. Gómez",
+      "pos": "DEF",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/355004.png"
+    },
+    {
+      "id": "47302",
+      "team": "543",
+      "name": "Diego Llorente",
+      "pos": "DEF",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/47302.png"
+    },
+    {
+      "id": "195100",
+      "team": "543",
+      "name": "Natan",
+      "pos": "DEF",
+      "pct": 99,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/195100.png"
+    },
+    {
+      "id": "334574",
+      "team": "543",
+      "name": "Ángel Ortiz",
+      "pos": "DEF",
+      "pct": 7,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/334574.png"
+    },
+    {
+      "id": "316519",
+      "team": "543",
+      "name": "F. Bernal",
+      "pos": "MED",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/316519.png"
+    },
+    {
+      "id": "748",
+      "team": "543",
+      "name": "Dani Ceballos",
+      "pos": "MED",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/748.png"
+    },
+    {
+      "id": "450714",
+      "team": "543",
+      "name": "Ivan Corralejo",
+      "pos": "MED",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/450714.png"
+    },
+    {
+      "id": "300885",
+      "team": "543",
+      "name": "N. Deossa",
+      "pos": "MED",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/300885.png"
+    },
+    {
+      "id": "750",
+      "team": "543",
+      "name": "Álvaro Fidalgo",
+      "pos": "MED",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/750.png"
+    },
+    {
+      "id": "1697",
+      "team": "543",
+      "name": "Pablo Fornals",
+      "pos": "MED",
+      "pct": 70,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/1697.png"
+    },
+    {
+      "id": "745",
+      "team": "543",
+      "name": "Isco",
+      "pos": "MED",
+      "pct": 85,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/745.png"
+    },
+    {
+      "id": "1578",
+      "team": "543",
+      "name": "G. Lo Celso",
+      "pos": "MED",
+      "pct": 51,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/1578.png"
+    },
+    {
+      "id": "47341",
+      "team": "543",
+      "name": "Marc Roca",
+      "pos": "MED",
+      "pct": 80,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/47341.png"
+    },
+    {
+      "id": "9971",
+      "team": "543",
+      "name": "Antony",
+      "pos": "MED",
+      "pct": 72,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/9971.png"
+    },
+    {
+      "id": "181421",
+      "team": "543",
+      "name": "A. Ezzalzouli",
+      "pos": "MED",
+      "pct": 85,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/181421.png"
+    },
+    {
+      "id": "47582",
+      "team": "543",
+      "name": "C. Hernández",
+      "pos": "DEL",
+      "pct": 60,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/47582.png"
+    },
+    {
+      "id": "128985",
+      "team": "543",
+      "name": "Iker Losada",
+      "pos": "DEL",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/128985.png"
+    },
+    {
+      "id": "544644",
+      "team": "543",
+      "name": "J. A. Morante",
+      "pos": "DEL",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/544644.png"
+    },
+    {
+      "id": "149551",
+      "team": "543",
+      "name": "T. Parrott",
+      "pos": "DEL",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/149551.png"
+    },
+    {
+      "id": "136117",
+      "team": "543",
+      "name": "Rodrigo Riquelme",
+      "pos": "MED",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/136117.png"
+    },
+    {
+      "id": "47119",
+      "team": "543",
+      "name": "Aitor Ruibal",
+      "pos": "DEL",
+      "pct": 71,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/47119.png"
+    },
+    {
+      "id": "482071",
+      "team": "546",
+      "name": "Diego Ferrer",
+      "pos": "POR",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/482071.png"
+    },
+    {
+      "id": "66491",
+      "team": "546",
+      "name": "J. Letáček",
+      "pos": "POR",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/66491.png"
+    },
+    {
+      "id": "47247",
+      "team": "546",
+      "name": "David Soria",
+      "pos": "POR",
+      "pct": 99,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/47247.png"
+    },
+    {
+      "id": "46813",
+      "team": "546",
+      "name": "A. Abqar",
+      "pos": "DEF",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/46813.png"
+    },
+    {
+      "id": "316516",
+      "team": "546",
+      "name": "S. Boselli",
+      "pos": "DEF",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/316516.png"
+    },
+    {
+      "id": "427182",
+      "team": "546",
+      "name": "Curro Burgos",
+      "pos": "DEF",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/427182.png"
+    },
+    {
+      "id": "733",
+      "team": "546",
+      "name": "Dani Carvajal",
+      "pos": "DEF",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/733.png"
+    },
+    {
+      "id": "471478",
+      "team": "546",
+      "name": "Davinchi",
+      "pos": "DEF",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/471478.png"
+    },
+    {
+      "id": "47250",
+      "team": "546",
+      "name": "D. Dakonam",
+      "pos": "DEF",
+      "pct": 52,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/47250.png"
+    },
+    {
+      "id": "388013",
+      "team": "546",
+      "name": "Andrés García",
+      "pos": "DEF",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/388013.png"
+    },
+    {
+      "id": "407302",
+      "team": "546",
+      "name": "M. Hamdoune",
+      "pos": "DEF",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/407302.png"
+    },
+    {
+      "id": "18794",
+      "team": "546",
+      "name": "Kiko Femenía",
+      "pos": "DEF",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/18794.png"
+    },
+    {
+      "id": "561092",
+      "team": "546",
+      "name": "V. Kysil",
+      "pos": "DEF",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/561092.png"
+    },
+    {
+      "id": "64268",
+      "team": "546",
+      "name": "J. Mojica",
+      "pos": "DEF",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/64268.png"
+    },
+    {
+      "id": "625636",
+      "team": "546",
+      "name": "Jorge Montes",
+      "pos": "DEF",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/625636.png"
+    },
+    {
+      "id": "180927",
+      "team": "546",
+      "name": "Z. Romero",
+      "pos": "DEF",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/180927.png"
+    },
+    {
+      "id": "268728",
+      "team": "546",
+      "name": "S. Sazonov",
+      "pos": "DEF",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/268728.png"
+    },
+    {
+      "id": "484474",
+      "team": "546",
+      "name": "J. Valou",
+      "pos": "DEF",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/484474.png"
+    },
+    {
+      "id": "465838",
+      "team": "546",
+      "name": "Alberto Risco",
+      "pos": "MED",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/465838.png"
+    },
+    {
+      "id": "162249",
+      "team": "546",
+      "name": "Francho Serrano",
+      "pos": "MED",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/162249.png"
+    },
+    {
+      "id": "1489",
+      "team": "546",
+      "name": "N. Gudelj",
+      "pos": "MED",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/1489.png"
+    },
+    {
+      "id": "671625",
+      "team": "546",
+      "name": "Alvaro Gutierrez",
+      "pos": "MED",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/671625.png"
+    },
+    {
+      "id": "499908",
+      "team": "546",
+      "name": "Óscar López",
+      "pos": "MED",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/499908.png"
+    },
+    {
+      "id": "669800",
+      "team": "546",
+      "name": "Mady Macalou",
+      "pos": "MED",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/669800.png"
+    },
+    {
+      "id": "24882",
+      "team": "546",
+      "name": "O. Mangala",
+      "pos": "MED",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/24882.png"
+    },
+    {
+      "id": "343205",
+      "team": "546",
+      "name": "Mario Martín",
+      "pos": "MED",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/343205.png"
+    },
+    {
+      "id": "345967",
+      "team": "546",
+      "name": "Jesús",
+      "pos": "MED",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/345967.png"
+    },
+    {
+      "id": "631889",
+      "team": "546",
+      "name": "Adrián Riquelme",
+      "pos": "MED",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/631889.png"
+    },
+    {
+      "id": "187987",
+      "team": "546",
+      "name": "Ramón Terrats",
+      "pos": "MED",
+      "pct": 97,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/187987.png"
+    },
+    {
+      "id": "403554",
+      "team": "546",
+      "name": "Christantus Uche",
+      "pos": "MED",
+      "pct": 67,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/403554.png"
+    },
+    {
+      "id": "681461",
+      "team": "546",
+      "name": "Moha Achraf",
+      "pos": "DEL",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/681461.png"
+    },
+    {
+      "id": "161590",
+      "team": "546",
+      "name": "Iván Azón",
+      "pos": "DEL",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/161590.png"
+    },
+    {
+      "id": "670698",
+      "team": "546",
+      "name": "I. K. Danfakha",
+      "pos": "DEL",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/670698.png"
+    },
+    {
+      "id": "671518",
+      "team": "546",
+      "name": "Ebrahima Drammeh",
+      "pos": "DEL",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/671518.png"
+    },
+    {
+      "id": "333369",
+      "team": "546",
+      "name": "Joselu",
+      "pos": "DEL",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/333369.png"
+    },
+    {
+      "id": "47472",
+      "team": "546",
+      "name": "Borja Mayoral",
+      "pos": "DEL",
+      "pct": 84,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/47472.png"
+    },
+    {
+      "id": "195512",
+      "team": "546",
+      "name": "M. Satriano",
+      "pos": "DEL",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/195512.png"
+    },
+    {
+      "id": "47499",
+      "team": "546",
+      "name": "E. Ünal",
+      "pos": "DEL",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/47499.png"
+    },
+    {
+      "id": "431160",
+      "team": "548",
+      "name": "T. Folgado",
+      "pos": "POR",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/431160.png"
+    },
+    {
+      "id": "337843",
+      "team": "548",
+      "name": "Aitor Fraga",
+      "pos": "POR",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/337843.png"
+    },
+    {
+      "id": "189832",
+      "team": "548",
+      "name": "Unai Marrero",
+      "pos": "POR",
+      "pct": 36,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/189832.png"
+    },
+    {
+      "id": "47269",
+      "team": "548",
+      "name": "Álex Remiro",
+      "pos": "POR",
+      "pct": 69,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/47269.png"
+    },
+    {
+      "id": "199044",
+      "team": "548",
+      "name": "J. Aramburu",
+      "pos": "DEF",
+      "pct": 57,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/199044.png"
+    },
+    {
+      "id": "349063",
+      "team": "548",
+      "name": "Luken Beitia",
+      "pos": "DEF",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/349063.png"
+    },
+    {
+      "id": "386859",
+      "team": "548",
+      "name": "Héctor Fort",
+      "pos": "DEF",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/386859.png"
+    },
+    {
+      "id": "23",
+      "team": "548",
+      "name": "Sergio Gómez",
+      "pos": "DEF",
+      "pct": 67,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/23.png"
+    },
+    {
+      "id": "410841",
+      "team": "548",
+      "name": "K. Kita",
+      "pos": "DEF",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/410841.png"
+    },
+    {
+      "id": "405073",
+      "team": "548",
+      "name": "Jon Martín",
+      "pos": "DEF",
+      "pct": 68,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/405073.png"
+    },
+    {
+      "id": "47303",
+      "team": "548",
+      "name": "Aihen Muñoz",
+      "pos": "DEF",
+      "pct": 67,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/47303.png"
+    },
+    {
+      "id": "182546",
+      "team": "548",
+      "name": "Jon Pacheco",
+      "pos": "DEF",
+      "pct": 36,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/182546.png"
+    },
+    {
+      "id": "381599",
+      "team": "548",
+      "name": "Rupérez",
+      "pos": "DEF",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/381599.png"
+    },
+    {
+      "id": "276184",
+      "team": "548",
+      "name": "M. Sarr",
+      "pos": "DEF",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/276184.png"
+    },
+    {
+      "id": "47314",
+      "team": "548",
+      "name": "Zubeldia",
+      "pos": "DEF",
+      "pct": 41,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/47314.png"
+    },
+    {
+      "id": "469672",
+      "team": "548",
+      "name": "Ibai Aguirre",
+      "pos": "MED",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/469672.png"
+    },
+    {
+      "id": "287654",
+      "team": "548",
+      "name": "Jon Gorrotxategi",
+      "pos": "MED",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/287654.png"
+    },
+    {
+      "id": "2449",
+      "team": "548",
+      "name": "Y. Herrera",
+      "pos": "MED",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/2449.png"
+    },
+    {
+      "id": "353634",
+      "team": "548",
+      "name": "A. Lebarbier",
+      "pos": "MED",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/353634.png"
+    },
+    {
+      "id": "290106",
+      "team": "548",
+      "name": "Pablo Marín",
+      "pos": "MED",
+      "pct": 95,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/290106.png"
+    },
+    {
+      "id": "930",
+      "team": "548",
+      "name": "Carlos Soler",
+      "pos": "MED",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/930.png"
+    },
+    {
+      "id": "7332",
+      "team": "548",
+      "name": "L. Sučić",
+      "pos": "MED",
+      "pct": 55,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/7332.png"
+    },
+    {
+      "id": "183744",
+      "team": "548",
+      "name": "Beñat Turrientes",
+      "pos": "MED",
+      "pct": 38,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/183744.png"
+    },
+    {
+      "id": "268960",
+      "team": "548",
+      "name": "A. Zakharyan",
+      "pos": "MED",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/268960.png"
+    },
+    {
+      "id": "445881",
+      "team": "548",
+      "name": "Lander Astiazarán",
+      "pos": "DEL",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/445881.png"
+    },
+    {
+      "id": "47317",
+      "team": "548",
+      "name": "Barrenetxea",
+      "pos": "DEL",
+      "pct": 39,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/47317.png"
+    },
+    {
+      "id": "403561",
+      "team": "548",
+      "name": "Gorka Carrera",
+      "pos": "DEL",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/403561.png"
+    },
+    {
+      "id": "412738",
+      "team": "548",
+      "name": "Dani Díaz",
+      "pos": "DEL",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/412738.png"
+    },
+    {
+      "id": "925",
+      "team": "548",
+      "name": "Gonçalo Guedes",
+      "pos": "MED",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/925.png"
+    },
+    {
+      "id": "32862",
+      "team": "548",
+      "name": "T. Kubo",
+      "pos": "DEL",
+      "pct": 96,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/32862.png"
+    },
+    {
+      "id": "449063",
+      "team": "548",
+      "name": "Alex Garcia",
+      "pos": "DEL",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/449063.png"
+    },
+    {
+      "id": "387139",
+      "team": "548",
+      "name": "J. Ochieng",
+      "pos": "DEL",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/387139.png"
+    },
+    {
+      "id": "61774",
+      "team": "548",
+      "name": "O. Óskarsson",
+      "pos": "DEL",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/61774.png"
+    },
+    {
+      "id": "47323",
+      "team": "548",
+      "name": "Mikel Oyarzabal",
+      "pos": "DEL",
+      "pct": 67,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/47323.png"
+    },
+    {
+      "id": "585235",
+      "team": "727",
+      "name": "M. Bermejo",
+      "pos": "POR",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/585235.png"
+    },
+    {
+      "id": "47448",
+      "team": "727",
+      "name": "Aitor Fernández",
+      "pos": "POR",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/47448.png"
+    },
+    {
+      "id": "46646",
+      "team": "727",
+      "name": "Sergio Herrera",
+      "pos": "POR",
+      "pct": 99,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/46646.png"
+    },
+    {
+      "id": "400901",
+      "team": "727",
+      "name": "Rafa Fernández",
+      "pos": "POR",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/400901.png"
+    },
+    {
+      "id": "279822",
+      "team": "727",
+      "name": "F. Boyomo",
+      "pos": "DEF",
+      "pct": 99,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/279822.png"
+    },
+    {
+      "id": "181259",
+      "team": "727",
+      "name": "Abel Bretones",
+      "pos": "DEF",
+      "pct": 24,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/181259.png"
+    },
+    {
+      "id": "47533",
+      "team": "727",
+      "name": "Catena",
+      "pos": "DEF",
+      "pct": 84,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/47533.png"
+    },
+    {
+      "id": "182592",
+      "team": "727",
+      "name": "Jorge Herrando",
+      "pos": "DEF",
+      "pct": 21,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/182592.png"
+    },
+    {
+      "id": "18867",
+      "team": "727",
+      "name": "Diego Rico",
+      "pos": "DEF",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/18867.png"
+    },
+    {
+      "id": "21701",
+      "team": "727",
+      "name": "V. Rosier",
+      "pos": "DEF",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/21701.png"
+    },
+    {
+      "id": "560924",
+      "team": "727",
+      "name": "U. Santos",
+      "pos": "DEF",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/560924.png"
+    },
+    {
+      "id": "428586",
+      "team": "727",
+      "name": "R. Yeboah",
+      "pos": "DEF",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/428586.png"
+    },
+    {
+      "id": "429553",
+      "team": "727",
+      "name": "Mauro Echegoyen",
+      "pos": "MED",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/429553.png"
+    },
+    {
+      "id": "46662",
+      "team": "727",
+      "name": "Moncayola",
+      "pos": "MED",
+      "pct": 8,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/46662.png"
+    },
+    {
+      "id": "182621",
+      "team": "727",
+      "name": "Iker Muñoz",
+      "pos": "MED",
+      "pct": 14,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/182621.png"
+    },
+    {
+      "id": "67939",
+      "team": "727",
+      "name": "Aimar Oroz",
+      "pos": "MED",
+      "pct": 99,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/67939.png"
+    },
+    {
+      "id": "381197",
+      "team": "727",
+      "name": "Asier Osambela",
+      "pos": "MED",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/381197.png"
+    },
+    {
+      "id": "1825",
+      "team": "727",
+      "name": "Lucas Torró",
+      "pos": "MED",
+      "pct": 97,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/1825.png"
+    },
+    {
+      "id": "421044",
+      "team": "727",
+      "name": "Íñigo Arguibide",
+      "pos": "DEF",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/421044.png"
+    },
+    {
+      "id": "46667",
+      "team": "727",
+      "name": "Kike Barja",
+      "pos": "MED",
+      "pct": 10,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/46667.png"
+    },
+    {
+      "id": "484459",
+      "team": "727",
+      "name": "Asier Bonel",
+      "pos": "DEL",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/484459.png"
+    },
+    {
+      "id": "46746",
+      "team": "727",
+      "name": "A. Budimir",
+      "pos": "DEL",
+      "pct": 97,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/46746.png"
+    },
+    {
+      "id": "2214",
+      "team": "727",
+      "name": "R. Del Castillo",
+      "pos": "DEL",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/2214.png"
+    },
+    {
+      "id": "183931",
+      "team": "727",
+      "name": "Jonathan Dubasin",
+      "pos": "DEL",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/183931.png"
+    },
+    {
+      "id": "146751",
+      "team": "727",
+      "name": "Raúl García",
+      "pos": "DEL",
+      "pct": 10,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/146751.png"
+    },
+    {
+      "id": "46658",
+      "team": "727",
+      "name": "Rubén García",
+      "pos": "MED",
+      "pct": 80,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/46658.png"
+    },
+    {
+      "id": "47574",
+      "team": "727",
+      "name": "Moi Gómez",
+      "pos": "MED",
+      "pct": 19,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/47574.png"
+    },
+    {
+      "id": "264470",
+      "team": "727",
+      "name": "Raul Moro",
+      "pos": "DEL",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/264470.png"
+    },
+    {
+      "id": "30441",
+      "team": "728",
+      "name": "E. Audero",
+      "pos": "POR",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/30441.png"
+    },
+    {
+      "id": "11379",
+      "team": "728",
+      "name": "A. Batalla",
+      "pos": "POR",
+      "pct": 84,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/11379.png"
+    },
+    {
+      "id": "156488",
+      "team": "728",
+      "name": "Dani Cárdenas",
+      "pos": "POR",
+      "pct": 21,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/156488.png"
+    },
+    {
+      "id": "285505",
+      "team": "728",
+      "name": "Juanpe",
+      "pos": "POR",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/285505.png"
+    },
+    {
+      "id": "478244",
+      "team": "728",
+      "name": "Adrián Molina",
+      "pos": "POR",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/478244.png"
+    },
+    {
+      "id": "20520",
+      "team": "728",
+      "name": "I. Balliu",
+      "pos": "DEF",
+      "pct": 96,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/20520.png"
+    },
+    {
+      "id": "333292",
+      "team": "728",
+      "name": "Pelayo Fernández",
+      "pos": "DEF",
+      "pct": 7,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/333292.png"
+    },
+    {
+      "id": "30924",
+      "team": "728",
+      "name": "M. Kumbulla",
+      "pos": "DEF",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/30924.png"
+    },
+    {
+      "id": "18895",
+      "team": "728",
+      "name": "F. Lejeune",
+      "pos": "DEF",
+      "pct": 99,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/18895.png"
+    },
+    {
+      "id": "469405",
+      "team": "728",
+      "name": "Sergio Lozano",
+      "pos": "DEF",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/469405.png"
+    },
+    {
+      "id": "1847",
+      "team": "728",
+      "name": "Luiz Felipe",
+      "pos": "DEF",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/1847.png"
+    },
+    {
+      "id": "47329",
+      "team": "728",
+      "name": "Adrià Pedrosa",
+      "pos": "DEF",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/47329.png"
+    },
+    {
+      "id": "1703",
+      "team": "728",
+      "name": "A. Rațiu",
+      "pos": "DEF",
+      "pct": 83,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/1703.png"
+    },
+    {
+      "id": "104795",
+      "team": "728",
+      "name": "Mujaid Sadick",
+      "pos": "DEF",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/104795.png"
+    },
+    {
+      "id": "314006",
+      "team": "728",
+      "name": "J. Vertrouwd",
+      "pos": "DEF",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/314006.png"
+    },
+    {
+      "id": "478243",
+      "team": "728",
+      "name": "Marco de las Sías",
+      "pos": "DEF",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/478243.png"
+    },
+    {
+      "id": "619508",
+      "team": "728",
+      "name": "I. Alonso Martin",
+      "pos": "MED",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/619508.png"
+    },
+    {
+      "id": "439633",
+      "team": "728",
+      "name": "Samu Becerra",
+      "pos": "MED",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/439633.png"
+    },
+    {
+      "id": "443668",
+      "team": "728",
+      "name": "Rayane Belid",
+      "pos": "DEL",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/443668.png"
+    },
+    {
+      "id": "548809",
+      "team": "728",
+      "name": "G. Bouare",
+      "pos": "MED",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/548809.png"
+    },
+    {
+      "id": "41552",
+      "team": "728",
+      "name": "P. Ciss",
+      "pos": "MED",
+      "pct": 81,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/41552.png"
+    },
+    {
+      "id": "46887",
+      "team": "728",
+      "name": "Pedro Díaz",
+      "pos": "MED",
+      "pct": 27,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/46887.png"
+    },
+    {
+      "id": "47543",
+      "team": "728",
+      "name": "Álvaro García",
+      "pos": "MED",
+      "pct": 85,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/47543.png"
+    },
+    {
+      "id": "47285",
+      "team": "728",
+      "name": "Unai López",
+      "pos": "MED",
+      "pct": 80,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/47285.png"
+    },
+    {
+      "id": "122657",
+      "team": "728",
+      "name": "R. Nteka",
+      "pos": "DEL",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/122657.png"
+    },
+    {
+      "id": "626805",
+      "team": "728",
+      "name": "M. Roman",
+      "pos": "MED",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/626805.png"
+    },
+    {
+      "id": "47109",
+      "team": "728",
+      "name": "Óscar Valentín",
+      "pos": "MED",
+      "pct": 39,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/47109.png"
+    },
+    {
+      "id": "91745",
+      "team": "728",
+      "name": "Alemão",
+      "pos": "DEL",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/91745.png"
+    },
+    {
+      "id": "52",
+      "team": "728",
+      "name": "Sergio Camello",
+      "pos": "MED",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/52.png"
+    },
+    {
+      "id": "131546",
+      "team": "728",
+      "name": "Isi Palazón",
+      "pos": "MED",
+      "pct": 99,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/131546.png"
+    },
+    {
+      "id": "162931",
+      "team": "728",
+      "name": "Fran Pérez",
+      "pos": "DEL",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/162931.png"
+    },
+    {
+      "id": "2181",
+      "team": "728",
+      "name": "G. Tsitaishvili",
+      "pos": "DEF",
+      "pct": 6,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/2181.png"
+    },
+    {
+      "id": "128582",
+      "team": "728",
+      "name": "Jorge de Frutos",
+      "pos": "MED",
+      "pct": 83,
+      "status": "ok",
+      "photo": "https://media.api-sports.io/football/players/128582.png"
+    },
+    {
+      "id": "900001",
+      "team": "529",
+      "name": "Cubarsi",
+      "pos": "DEF",
+      "pct": 80,
+      "status": "ok",
+      "photo": null
+    }
+  ],
+  "matches": [
+    {
+      "id": "1",
+      "round": 1,
+      "date": "2026-08-15T17:30:00.000Z",
+      "home": "542",
+      "away": "546",
+      "gh": 3,
+      "ga": 0
+    },
+    {
+      "id": "2",
+      "round": 1,
+      "date": "2026-08-15T19:30:00.000Z",
+      "home": "536",
+      "away": "728",
+      "gh": 2,
+      "ga": 1
+    },
+    {
+      "id": "3",
+      "round": 1,
+      "date": "2026-08-16T15:00:00.000Z",
+      "home": "9006",
+      "away": "533",
+      "gh": 2,
+      "ga": 2
+    },
+    {
+      "id": "4",
+      "round": 1,
+      "date": "2026-08-16T17:00:00.000Z",
+      "home": "9005",
+      "away": "9002",
+      "gh": 3,
+      "ga": 0
+    },
+    {
+      "id": "5",
+      "round": 1,
+      "date": "2026-08-17T19:00:00.000Z",
+      "home": "9004",
+      "away": "9001",
+      "gh": 1,
+      "ga": 1
+    },
+    {
+      "id": "6",
+      "round": 1,
+      "date": "2026-08-19T19:00:00.000Z",
+      "home": "530",
+      "away": "9003",
+      "gh": 2,
+      "ga": 0
+    },
+    {
+      "id": "7",
+      "round": 2,
+      "date": "2026-08-20T19:00:00.000Z",
+      "home": "728",
+      "away": "542",
+      "gh": 1,
+      "ga": 1
+    },
+    {
+      "id": "8",
+      "round": 2,
+      "date": "2026-08-21T19:00:00.000Z",
+      "home": "543",
+      "away": "548",
+      "gh": 1,
+      "ga": 0
+    },
+    {
+      "id": "9",
+      "round": 2,
+      "date": "2026-08-22T15:00:00.000Z",
+      "home": "531",
+      "away": "536",
+      "gh": 1,
+      "ga": 3
+    },
+    {
+      "id": "10",
+      "round": 2,
+      "date": "2026-08-22T17:30:00.000Z",
+      "home": "532",
+      "away": "538",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "11",
+      "round": 2,
+      "date": "2026-08-22T19:30:00.000Z",
+      "home": "9005",
+      "away": "541",
+      "gh": 1,
+      "ga": 2
+    },
+    {
+      "id": "12",
+      "round": 2,
+      "date": "2026-08-23T15:00:00.000Z",
+      "home": "530",
+      "away": "533",
+      "gh": 2,
+      "ga": 2
+    },
+    {
+      "id": "13",
+      "round": 2,
+      "date": "2026-08-23T17:30:00.000Z",
+      "home": "546",
+      "away": "9006",
+      "gh": 1,
+      "ga": 0
+    },
+    {
+      "id": "14",
+      "round": 2,
+      "date": "2026-08-23T19:30:00.000Z",
+      "home": "9001",
+      "away": "529",
+      "gh": 0,
+      "ga": 5
+    },
+    {
+      "id": "15",
+      "round": 2,
+      "date": "2026-08-24T17:30:00.000Z",
+      "home": "727",
+      "away": "9002",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "16",
+      "round": 2,
+      "date": "2026-08-24T19:30:00.000Z",
+      "home": "9003",
+      "away": "9004",
+      "gh": 1,
+      "ga": 1
+    },
+    {
+      "id": "17",
+      "round": 1,
+      "date": "2026-08-25T19:00:00.000Z",
+      "home": "532",
+      "away": "543",
+      "gh": 0,
+      "ga": 1
+    },
+    {
+      "id": "18",
+      "round": 1,
+      "date": "2026-08-26T19:00:00.000Z",
+      "home": "541",
+      "away": "548",
+      "gh": 4,
+      "ga": 1
+    },
+    {
+      "id": "19",
+      "round": 1,
+      "date": "2026-08-27T18:30:00.000Z",
+      "home": "538",
+      "away": "727",
+      "gh": 1,
+      "ga": 2
+    },
+    {
+      "id": "20",
+      "round": 1,
+      "date": "2026-08-27T19:00:00.000Z",
+      "home": "529",
+      "away": "531",
+      "gh": 2,
+      "ga": 0
+    },
+    {
+      "id": "21",
+      "round": 3,
+      "date": "2026-08-28T17:00:00.000Z",
+      "home": "9006",
+      "away": "9001",
+      "gh": 3,
+      "ga": 2
+    },
+    {
+      "id": "22",
+      "round": 3,
+      "date": "2026-08-28T19:30:00.000Z",
+      "home": "542",
+      "away": "533",
+      "gh": 1,
+      "ga": 0
+    },
+    {
+      "id": "23",
+      "round": 3,
+      "date": "2026-08-29T15:00:00.000Z",
+      "home": "9002",
+      "away": "543",
+      "gh": 5,
+      "ga": 2
+    },
+    {
+      "id": "24",
+      "round": 3,
+      "date": "2026-08-29T17:00:00.000Z",
+      "home": "548",
+      "away": "9005",
+      "gh": 2,
+      "ga": 1
+    },
+    {
+      "id": "25",
+      "round": 3,
+      "date": "2026-08-29T19:30:00.000Z",
+      "home": "536",
+      "away": "530",
+      "gh": 1,
+      "ga": 3
+    },
+    {
+      "id": "26",
+      "round": 3,
+      "date": "2026-08-30T15:00:00.000Z",
+      "home": "541",
+      "away": "9003",
+      "gh": 4,
+      "ga": 0
+    },
+    {
+      "id": "27",
+      "round": 3,
+      "date": "2026-08-30T17:30:00.000Z",
+      "home": "9004",
+      "away": "532",
+      "gh": 3,
+      "ga": 1
+    },
+    {
+      "id": "28",
+      "round": 3,
+      "date": "2026-08-30T19:30:00.000Z",
+      "home": "538",
+      "away": "531",
+      "gh": 0,
+      "ga": 2
+    },
+    {
+      "id": "29",
+      "round": 3,
+      "date": "2026-08-31T17:30:00.000Z",
+      "home": "727",
+      "away": "546",
+      "gh": 1,
+      "ga": 0
+    },
+    {
+      "id": "30",
+      "round": 3,
+      "date": "2026-08-31T19:30:00.000Z",
+      "home": "529",
+      "away": "728",
+      "gh": 5,
+      "ga": 2
+    },
+    {
+      "id": "31",
+      "round": 6,
+      "date": "2026-09-03T19:00:00.000Z",
+      "home": "548",
+      "away": "538",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "32",
+      "round": 4,
+      "date": "2026-09-04T19:00:00.000Z",
+      "home": "543",
+      "away": "541",
+      "gh": 1,
+      "ga": 0
+    },
+    {
+      "id": "33",
+      "round": 4,
+      "date": "2026-09-05T14:15:00.000Z",
+      "home": "531",
+      "away": "530",
+      "gh": 3,
+      "ga": 0
+    },
+    {
+      "id": "34",
+      "round": 4,
+      "date": "2026-09-05T16:30:00.000Z",
+      "home": "728",
+      "away": "9006",
+      "gh": 3,
+      "ga": 2
+    },
+    {
+      "id": "35",
+      "round": 4,
+      "date": "2026-09-05T19:00:00.000Z",
+      "home": "533",
+      "away": "9004",
+      "gh": 2,
+      "ga": 3
+    },
+    {
+      "id": "36",
+      "round": 4,
+      "date": "2026-09-06T14:15:00.000Z",
+      "home": "532",
+      "away": "529",
+      "gh": 0,
+      "ga": 5
+    },
+    {
+      "id": "37",
+      "round": 4,
+      "date": "2026-09-06T16:30:00.000Z",
+      "home": "542",
+      "away": "727",
+      "gh": 5,
+      "ga": 2
+    },
+    {
+      "id": "38",
+      "round": 4,
+      "date": "2026-09-06T16:30:00.000Z",
+      "home": "9003",
+      "away": "9002",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "39",
+      "round": 4,
+      "date": "2026-09-06T19:00:00.000Z",
+      "home": "9005",
+      "away": "536",
+      "gh": 1,
+      "ga": 1
+    },
+    {
+      "id": "40",
+      "round": 4,
+      "date": "2026-09-07T17:00:00.000Z",
+      "home": "546",
+      "away": "538",
+      "gh": 1,
+      "ga": 1
+    },
+    {
+      "id": "41",
+      "round": 4,
+      "date": "2026-09-07T19:30:00.000Z",
+      "home": "9001",
+      "away": "548",
+      "gh": 2,
+      "ga": 3
+    },
+    {
+      "id": "42",
+      "round": 5,
+      "date": "2026-09-11T19:00:00.000Z",
+      "home": "536",
+      "away": "532",
+      "gh": 1,
+      "ga": 0
+    },
+    {
+      "id": "43",
+      "round": 5,
+      "date": "2026-09-12T12:00:00.000Z",
+      "home": "9006",
+      "away": "542",
+      "gh": 2,
+      "ga": 1
+    },
+    {
+      "id": "44",
+      "round": 5,
+      "date": "2026-09-12T14:15:00.000Z",
+      "home": "727",
+      "away": "9005",
+      "gh": 0,
+      "ga": 2
+    },
+    {
+      "id": "45",
+      "round": 5,
+      "date": "2026-09-12T16:30:00.000Z",
+      "home": "531",
+      "away": "9001",
+      "gh": 1,
+      "ga": 1
+    },
+    {
+      "id": "46",
+      "round": 5,
+      "date": "2026-09-12T19:00:00.000Z",
+      "home": "541",
+      "away": "728",
+      "gh": 4,
+      "ga": 1
+    },
+    {
+      "id": "47",
+      "round": 5,
+      "date": "2026-09-13T12:00:00.000Z",
+      "home": "538",
+      "away": "9003",
+      "gh": 1,
+      "ga": 1
+    },
+    {
+      "id": "48",
+      "round": 5,
+      "date": "2026-09-13T14:15:00.000Z",
+      "home": "9002",
+      "away": "529",
+      "gh": 2,
+      "ga": 4
+    },
+    {
+      "id": "49",
+      "round": 5,
+      "date": "2026-09-13T16:30:00.000Z",
+      "home": "546",
+      "away": "9004",
+      "gh": 1,
+      "ga": 1
+    },
+    {
+      "id": "50",
+      "round": 5,
+      "date": "2026-09-13T19:00:00.000Z",
+      "home": "548",
+      "away": "530",
+      "gh": 0,
+      "ga": 3
+    },
+    {
+      "id": "51",
+      "round": 5,
+      "date": "2026-09-14T19:00:00.000Z",
+      "home": "533",
+      "away": "543",
+      "gh": 1,
+      "ga": 2
+    },
+    {
+      "id": "52",
+      "round": 6,
+      "date": "2026-09-15T17:00:00.000Z",
+      "home": "728",
+      "away": "9005",
+      "gh": 2,
+      "ga": 1
+    },
+    {
+      "id": "53",
+      "round": 6,
+      "date": "2026-09-15T18:00:00.000Z",
+      "home": "542",
+      "away": "532",
+      "gh": 0,
+      "ga": 1
+    },
+    {
+      "id": "54",
+      "round": 6,
+      "date": "2026-09-15T19:30:00.000Z",
+      "home": "9001",
+      "away": "541",
+      "gh": 2,
+      "ga": 3
+    },
+    {
+      "id": "55",
+      "round": 6,
+      "date": "2026-09-16T17:00:00.000Z",
+      "home": "9004",
+      "away": "536",
+      "gh": 0,
+      "ga": 1
+    },
+    {
+      "id": "56",
+      "round": 6,
+      "date": "2026-09-16T17:00:00.000Z",
+      "home": "530",
+      "away": "727",
+      "gh": 4,
+      "ga": 0
+    },
+    {
+      "id": "57",
+      "round": 6,
+      "date": "2026-09-16T19:30:00.000Z",
+      "home": "529",
+      "away": "9006",
+      "gh": 7,
+      "ga": 2
+    },
+    {
+      "id": "58",
+      "round": 6,
+      "date": "2026-09-17T17:00:00.000Z",
+      "home": "543",
+      "away": "546",
+      "gh": 1,
+      "ga": 0
+    },
+    {
+      "id": "59",
+      "round": 6,
+      "date": "2026-09-17T19:30:00.000Z",
+      "home": "9003",
+      "away": "533",
+      "gh": 1,
+      "ga": 3
+    },
+    {
+      "id": "60",
+      "round": 7,
+      "date": "2026-09-18T19:00:00.000Z",
+      "home": "9005",
+      "away": "9001",
+      "gh": 1,
+      "ga": 3
+    },
+    {
+      "id": "61",
+      "round": 7,
+      "date": "2026-09-19T12:00:00.000Z",
+      "home": "727",
+      "away": "728",
+      "gh": 1,
+      "ga": 1
+    },
+    {
+      "id": "62",
+      "round": 7,
+      "date": "2026-09-19T14:15:00.000Z",
+      "home": "531",
+      "away": "542",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "63",
+      "round": 7,
+      "date": "2026-09-19T16:30:00.000Z",
+      "home": "538",
+      "away": "9006",
+      "gh": 5,
+      "ga": 0
+    },
+    {
+      "id": "64",
+      "round": 7,
+      "date": "2026-09-19T19:00:00.000Z",
+      "home": "536",
+      "away": "529",
+      "gh": 1,
+      "ga": 3
+    },
+    {
+      "id": "65",
+      "round": 7,
+      "date": "2026-09-20T12:00:00.000Z",
+      "home": "546",
+      "away": "9003",
+      "gh": 1,
+      "ga": 0
+    },
+    {
+      "id": "66",
+      "round": 7,
+      "date": "2026-09-20T14:15:00.000Z",
+      "home": "530",
+      "away": "541",
+      "gh": 2,
+      "ga": 1
+    },
+    {
+      "id": "67",
+      "round": 7,
+      "date": "2026-09-20T16:30:00.000Z",
+      "home": "9004",
+      "away": "543",
+      "gh": 1,
+      "ga": 1
+    },
+    {
+      "id": "68",
+      "round": 7,
+      "date": "2026-09-20T16:30:00.000Z",
+      "home": "533",
+      "away": "9002",
+      "gh": 3,
+      "ga": 1
+    },
+    {
+      "id": "69",
+      "round": 7,
+      "date": "2026-09-20T19:00:00.000Z",
+      "home": "532",
+      "away": "548",
+      "gh": 2,
+      "ga": 3
+    },
+    {
+      "id": "70",
+      "round": 8,
+      "date": "2026-10-09T19:00:00.000Z",
+      "home": "9003",
+      "away": "9005",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "71",
+      "round": 8,
+      "date": "2026-10-10T12:00:00.000Z",
+      "home": "728",
+      "away": "531",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "72",
+      "round": 8,
+      "date": "2026-10-10T14:15:00.000Z",
+      "home": "542",
+      "away": "530",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "73",
+      "round": 8,
+      "date": "2026-10-10T16:30:00.000Z",
+      "home": "529",
+      "away": "546",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "74",
+      "round": 8,
+      "date": "2026-10-10T19:00:00.000Z",
+      "home": "541",
+      "away": "533",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "75",
+      "round": 8,
+      "date": "2026-10-11T12:00:00.000Z",
+      "home": "9001",
+      "away": "538",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "76",
+      "round": 8,
+      "date": "2026-10-11T14:15:00.000Z",
+      "home": "548",
+      "away": "9004",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "77",
+      "round": 8,
+      "date": "2026-10-11T16:30:00.000Z",
+      "home": "543",
+      "away": "727",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "78",
+      "round": 8,
+      "date": "2026-10-11T19:00:00.000Z",
+      "home": "9006",
+      "away": "532",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "79",
+      "round": 8,
+      "date": "2026-10-12T19:00:00.000Z",
+      "home": "9002",
+      "away": "536",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "80",
+      "round": 9,
+      "date": "2026-10-16T19:00:00.000Z",
+      "home": "9004",
+      "away": "9002",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "81",
+      "round": 9,
+      "date": "2026-10-17T12:00:00.000Z",
+      "home": "9005",
+      "away": "530",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "82",
+      "round": 9,
+      "date": "2026-10-17T14:15:00.000Z",
+      "home": "533",
+      "away": "9001",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "83",
+      "round": 9,
+      "date": "2026-10-17T16:30:00.000Z",
+      "home": "543",
+      "away": "529",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "84",
+      "round": 9,
+      "date": "2026-10-17T19:00:00.000Z",
+      "home": "532",
+      "away": "531",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "85",
+      "round": 9,
+      "date": "2026-10-18T12:00:00.000Z",
+      "home": "727",
+      "away": "9006",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "86",
+      "round": 9,
+      "date": "2026-10-18T14:15:00.000Z",
+      "home": "538",
+      "away": "542",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "87",
+      "round": 9,
+      "date": "2026-10-18T16:30:00.000Z",
+      "home": "9003",
+      "away": "548",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "88",
+      "round": 9,
+      "date": "2026-10-18T19:00:00.000Z",
+      "home": "541",
+      "away": "536",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "89",
+      "round": 9,
+      "date": "2026-10-19T19:00:00.000Z",
+      "home": "546",
+      "away": "728",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "90",
+      "round": 6,
+      "date": "2026-10-21T18:00:00.000Z",
+      "home": "9002",
+      "away": "531",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "91",
+      "round": 10,
+      "date": "2026-10-24T22:00:00.000Z",
+      "home": "728",
+      "away": "9001",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "92",
+      "round": 10,
+      "date": "2026-10-24T22:00:00.000Z",
+      "home": "542",
+      "away": "9003",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "93",
+      "round": 10,
+      "date": "2026-10-24T22:00:00.000Z",
+      "home": "531",
+      "away": "546",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "94",
+      "round": 10,
+      "date": "2026-10-24T22:00:00.000Z",
+      "home": "536",
+      "away": "727",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "95",
+      "round": 10,
+      "date": "2026-10-24T22:00:00.000Z",
+      "home": "532",
+      "away": "533",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "96",
+      "round": 10,
+      "date": "2026-10-24T22:00:00.000Z",
+      "home": "529",
+      "away": "541",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "97",
+      "round": 10,
+      "date": "2026-10-24T22:00:00.000Z",
+      "home": "530",
+      "away": "9004",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "98",
+      "round": 10,
+      "date": "2026-10-24T22:00:00.000Z",
+      "home": "538",
+      "away": "543",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "99",
+      "round": 10,
+      "date": "2026-10-24T22:00:00.000Z",
+      "home": "548",
+      "away": "9002",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "100",
+      "round": 10,
+      "date": "2026-10-24T22:00:00.000Z",
+      "home": "9006",
+      "away": "9005",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "101",
+      "round": 11,
+      "date": "2026-10-31T23:00:00.000Z",
+      "home": "543",
+      "away": "9003",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "102",
+      "round": 11,
+      "date": "2026-10-31T23:00:00.000Z",
+      "home": "533",
+      "away": "9005",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "103",
+      "round": 11,
+      "date": "2026-10-31T23:00:00.000Z",
+      "home": "9001",
+      "away": "532",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "104",
+      "round": 11,
+      "date": "2026-10-31T23:00:00.000Z",
+      "home": "531",
+      "away": "548",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "105",
+      "round": 11,
+      "date": "2026-10-31T23:00:00.000Z",
+      "home": "9002",
+      "away": "530",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "106",
+      "round": 11,
+      "date": "2026-10-31T23:00:00.000Z",
+      "home": "9004",
+      "away": "727",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "107",
+      "round": 11,
+      "date": "2026-10-31T23:00:00.000Z",
+      "home": "529",
+      "away": "542",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "108",
+      "round": 11,
+      "date": "2026-10-31T23:00:00.000Z",
+      "home": "546",
+      "away": "536",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "109",
+      "round": 11,
+      "date": "2026-10-31T23:00:00.000Z",
+      "home": "9006",
+      "away": "541",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "110",
+      "round": 11,
+      "date": "2026-10-31T23:00:00.000Z",
+      "home": "728",
+      "away": "538",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "111",
+      "round": 12,
+      "date": "2026-11-07T23:00:00.000Z",
+      "home": "9001",
+      "away": "543",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "112",
+      "round": 12,
+      "date": "2026-11-07T23:00:00.000Z",
+      "home": "727",
+      "away": "531",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "113",
+      "round": 12,
+      "date": "2026-11-07T23:00:00.000Z",
+      "home": "536",
+      "away": "542",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "114",
+      "round": 12,
+      "date": "2026-11-07T23:00:00.000Z",
+      "home": "532",
+      "away": "541",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "115",
+      "round": 12,
+      "date": "2026-11-07T23:00:00.000Z",
+      "home": "538",
+      "away": "9002",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "116",
+      "round": 12,
+      "date": "2026-11-07T23:00:00.000Z",
+      "home": "548",
+      "away": "728",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "117",
+      "round": 12,
+      "date": "2026-11-07T23:00:00.000Z",
+      "home": "9003",
+      "away": "9006",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "118",
+      "round": 12,
+      "date": "2026-11-07T23:00:00.000Z",
+      "home": "9005",
+      "away": "9004",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "119",
+      "round": 12,
+      "date": "2026-11-07T23:00:00.000Z",
+      "home": "530",
+      "away": "529",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "120",
+      "round": 12,
+      "date": "2026-11-07T23:00:00.000Z",
+      "home": "533",
+      "away": "546",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "121",
+      "round": 13,
+      "date": "2026-11-21T23:00:00.000Z",
+      "home": "531",
+      "away": "9005",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "122",
+      "round": 13,
+      "date": "2026-11-21T23:00:00.000Z",
+      "home": "529",
+      "away": "533",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "123",
+      "round": 13,
+      "date": "2026-11-21T23:00:00.000Z",
+      "home": "9006",
+      "away": "548",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "124",
+      "round": 13,
+      "date": "2026-11-21T23:00:00.000Z",
+      "home": "728",
+      "away": "532",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "125",
+      "round": 13,
+      "date": "2026-11-21T23:00:00.000Z",
+      "home": "727",
+      "away": "9003",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "126",
+      "round": 13,
+      "date": "2026-11-21T23:00:00.000Z",
+      "home": "546",
+      "away": "530",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "127",
+      "round": 13,
+      "date": "2026-11-21T23:00:00.000Z",
+      "home": "541",
+      "away": "538",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "128",
+      "round": 13,
+      "date": "2026-11-21T23:00:00.000Z",
+      "home": "542",
+      "away": "9004",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "129",
+      "round": 13,
+      "date": "2026-11-21T23:00:00.000Z",
+      "home": "536",
+      "away": "543",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "130",
+      "round": 13,
+      "date": "2026-11-21T23:00:00.000Z",
+      "home": "9002",
+      "away": "9001",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "131",
+      "round": 14,
+      "date": "2026-11-29T11:00:00.000Z",
+      "home": "538",
+      "away": "533",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "132",
+      "round": 14,
+      "date": "2026-11-28T23:00:00.000Z",
+      "home": "9001",
+      "away": "530",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "133",
+      "round": 14,
+      "date": "2026-11-28T23:00:00.000Z",
+      "home": "543",
+      "away": "728",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "134",
+      "round": 14,
+      "date": "2026-11-28T23:00:00.000Z",
+      "home": "532",
+      "away": "727",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "135",
+      "round": 14,
+      "date": "2026-11-28T23:00:00.000Z",
+      "home": "541",
+      "away": "542",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "136",
+      "round": 14,
+      "date": "2026-11-28T23:00:00.000Z",
+      "home": "9005",
+      "away": "546",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "137",
+      "round": 14,
+      "date": "2026-11-28T23:00:00.000Z",
+      "home": "548",
+      "away": "536",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "138",
+      "round": 14,
+      "date": "2026-11-28T23:00:00.000Z",
+      "home": "9002",
+      "away": "9006",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "139",
+      "round": 14,
+      "date": "2026-11-28T23:00:00.000Z",
+      "home": "9004",
+      "away": "529",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "140",
+      "round": 14,
+      "date": "2026-11-28T23:00:00.000Z",
+      "home": "9003",
+      "away": "531",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "141",
+      "round": 15,
+      "date": "2026-12-05T23:00:00.000Z",
+      "home": "727",
+      "away": "9001",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "142",
+      "round": 15,
+      "date": "2026-12-05T23:00:00.000Z",
+      "home": "536",
+      "away": "9003",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "143",
+      "round": 15,
+      "date": "2026-12-05T23:00:00.000Z",
+      "home": "542",
+      "away": "9005",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "144",
+      "round": 15,
+      "date": "2026-12-05T23:00:00.000Z",
+      "home": "530",
+      "away": "543",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "145",
+      "round": 15,
+      "date": "2026-12-05T23:00:00.000Z",
+      "home": "9006",
+      "away": "9004",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "146",
+      "round": 15,
+      "date": "2026-12-05T23:00:00.000Z",
+      "home": "529",
+      "away": "538",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "147",
+      "round": 15,
+      "date": "2026-12-05T23:00:00.000Z",
+      "home": "546",
+      "away": "532",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "148",
+      "round": 15,
+      "date": "2026-12-05T23:00:00.000Z",
+      "home": "531",
+      "away": "541",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "149",
+      "round": 15,
+      "date": "2026-12-05T23:00:00.000Z",
+      "home": "533",
+      "away": "548",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "150",
+      "round": 15,
+      "date": "2026-12-05T23:00:00.000Z",
+      "home": "728",
+      "away": "9002",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "151",
+      "round": 16,
+      "date": "2026-12-12T23:00:00.000Z",
+      "home": "9005",
+      "away": "538",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "152",
+      "round": 16,
+      "date": "2026-12-12T23:00:00.000Z",
+      "home": "9003",
+      "away": "529",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "153",
+      "round": 16,
+      "date": "2026-12-12T23:00:00.000Z",
+      "home": "541",
+      "away": "727",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "154",
+      "round": 16,
+      "date": "2026-12-12T23:00:00.000Z",
+      "home": "9004",
+      "away": "531",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "155",
+      "round": 16,
+      "date": "2026-12-12T23:00:00.000Z",
+      "home": "9002",
+      "away": "542",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "156",
+      "round": 16,
+      "date": "2026-12-12T23:00:00.000Z",
+      "home": "9001",
+      "away": "536",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "157",
+      "round": 16,
+      "date": "2026-12-12T23:00:00.000Z",
+      "home": "533",
+      "away": "728",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "158",
+      "round": 16,
+      "date": "2026-12-12T23:00:00.000Z",
+      "home": "543",
+      "away": "9006",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "159",
+      "round": 16,
+      "date": "2026-12-12T23:00:00.000Z",
+      "home": "548",
+      "away": "546",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "160",
+      "round": 16,
+      "date": "2026-12-12T23:00:00.000Z",
+      "home": "530",
+      "away": "532",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "161",
+      "round": 17,
+      "date": "2026-12-19T23:00:00.000Z",
+      "home": "531",
+      "away": "543",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "162",
+      "round": 17,
+      "date": "2026-12-19T23:00:00.000Z",
+      "home": "546",
+      "away": "9002",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "163",
+      "round": 17,
+      "date": "2026-12-19T23:00:00.000Z",
+      "home": "542",
+      "away": "9001",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "164",
+      "round": 17,
+      "date": "2026-12-19T23:00:00.000Z",
+      "home": "532",
+      "away": "9005",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "165",
+      "round": 17,
+      "date": "2026-12-19T23:00:00.000Z",
+      "home": "727",
+      "away": "533",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "166",
+      "round": 17,
+      "date": "2026-12-19T23:00:00.000Z",
+      "home": "529",
+      "away": "548",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "167",
+      "round": 17,
+      "date": "2026-12-19T23:00:00.000Z",
+      "home": "538",
+      "away": "530",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "168",
+      "round": 17,
+      "date": "2026-12-19T23:00:00.000Z",
+      "home": "728",
+      "away": "9003",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "169",
+      "round": 17,
+      "date": "2026-12-19T23:00:00.000Z",
+      "home": "9004",
+      "away": "541",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "170",
+      "round": 17,
+      "date": "2026-12-19T23:00:00.000Z",
+      "home": "536",
+      "away": "9006",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "171",
+      "round": 18,
+      "date": "2027-01-02T23:00:00.000Z",
+      "home": "541",
+      "away": "546",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "172",
+      "round": 18,
+      "date": "2027-01-02T23:00:00.000Z",
+      "home": "548",
+      "away": "727",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "173",
+      "round": 18,
+      "date": "2027-01-02T23:00:00.000Z",
+      "home": "9002",
+      "away": "532",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "174",
+      "round": 18,
+      "date": "2027-01-02T23:00:00.000Z",
+      "home": "9006",
+      "away": "531",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "175",
+      "round": 18,
+      "date": "2027-01-02T23:00:00.000Z",
+      "home": "9003",
+      "away": "9001",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "176",
+      "round": 18,
+      "date": "2027-01-02T23:00:00.000Z",
+      "home": "543",
+      "away": "542",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "177",
+      "round": 18,
+      "date": "2027-01-02T23:00:00.000Z",
+      "home": "538",
+      "away": "9004",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "178",
+      "round": 18,
+      "date": "2027-01-02T23:00:00.000Z",
+      "home": "9005",
+      "away": "529",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "179",
+      "round": 18,
+      "date": "2027-01-02T23:00:00.000Z",
+      "home": "533",
+      "away": "536",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "180",
+      "round": 18,
+      "date": "2027-01-02T23:00:00.000Z",
+      "home": "728",
+      "away": "530",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "181",
+      "round": 19,
+      "date": "2027-01-09T23:00:00.000Z",
+      "home": "531",
+      "away": "533",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "182",
+      "round": 19,
+      "date": "2027-01-09T23:00:00.000Z",
+      "home": "9001",
+      "away": "546",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "183",
+      "round": 19,
+      "date": "2027-01-09T23:00:00.000Z",
+      "home": "541",
+      "away": "9002",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "184",
+      "round": 19,
+      "date": "2027-01-09T23:00:00.000Z",
+      "home": "727",
+      "away": "529",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "185",
+      "round": 19,
+      "date": "2027-01-09T23:00:00.000Z",
+      "home": "9004",
+      "away": "728",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "186",
+      "round": 19,
+      "date": "2027-01-09T23:00:00.000Z",
+      "home": "530",
+      "away": "9006",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "187",
+      "round": 19,
+      "date": "2027-01-09T23:00:00.000Z",
+      "home": "542",
+      "away": "548",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "188",
+      "round": 19,
+      "date": "2027-01-09T23:00:00.000Z",
+      "home": "536",
+      "away": "538",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "189",
+      "round": 19,
+      "date": "2027-01-09T23:00:00.000Z",
+      "home": "9005",
+      "away": "543",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "190",
+      "round": 19,
+      "date": "2027-01-09T23:00:00.000Z",
+      "home": "532",
+      "away": "9003",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "191",
+      "round": 20,
+      "date": "2027-01-16T23:00:00.000Z",
+      "home": "9003",
+      "away": "541",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "192",
+      "round": 20,
+      "date": "2027-01-16T23:00:00.000Z",
+      "home": "529",
+      "away": "9001",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "193",
+      "round": 20,
+      "date": "2027-01-16T23:00:00.000Z",
+      "home": "533",
+      "away": "542",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "194",
+      "round": 20,
+      "date": "2027-01-16T23:00:00.000Z",
+      "home": "9006",
+      "away": "727",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "195",
+      "round": 20,
+      "date": "2027-01-16T23:00:00.000Z",
+      "home": "9002",
+      "away": "9005",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "196",
+      "round": 20,
+      "date": "2027-01-16T23:00:00.000Z",
+      "home": "538",
+      "away": "532",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "197",
+      "round": 20,
+      "date": "2027-01-16T23:00:00.000Z",
+      "home": "546",
+      "away": "531",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "198",
+      "round": 20,
+      "date": "2027-01-16T23:00:00.000Z",
+      "home": "728",
+      "away": "536",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "199",
+      "round": 20,
+      "date": "2027-01-16T23:00:00.000Z",
+      "home": "543",
+      "away": "9004",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "200",
+      "round": 20,
+      "date": "2027-01-16T23:00:00.000Z",
+      "home": "530",
+      "away": "548",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "201",
+      "round": 21,
+      "date": "2027-01-23T23:00:00.000Z",
+      "home": "541",
+      "away": "543",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "202",
+      "round": 21,
+      "date": "2027-01-23T23:00:00.000Z",
+      "home": "546",
+      "away": "727",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "203",
+      "round": 21,
+      "date": "2027-01-23T23:00:00.000Z",
+      "home": "532",
+      "away": "536",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "204",
+      "round": 21,
+      "date": "2027-01-23T23:00:00.000Z",
+      "home": "9001",
+      "away": "728",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "205",
+      "round": 21,
+      "date": "2027-01-23T23:00:00.000Z",
+      "home": "542",
+      "away": "529",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "206",
+      "round": 21,
+      "date": "2027-01-23T23:00:00.000Z",
+      "home": "548",
+      "away": "9003",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "207",
+      "round": 21,
+      "date": "2027-01-23T23:00:00.000Z",
+      "home": "9006",
+      "away": "538",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "208",
+      "round": 21,
+      "date": "2027-01-23T23:00:00.000Z",
+      "home": "531",
+      "away": "9002",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "209",
+      "round": 21,
+      "date": "2027-01-23T23:00:00.000Z",
+      "home": "9005",
+      "away": "533",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "210",
+      "round": 21,
+      "date": "2027-01-23T23:00:00.000Z",
+      "home": "9004",
+      "away": "530",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "211",
+      "round": 22,
+      "date": "2027-01-30T23:00:00.000Z",
+      "home": "543",
+      "away": "9001",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "212",
+      "round": 22,
+      "date": "2027-01-30T23:00:00.000Z",
+      "home": "728",
+      "away": "541",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "213",
+      "round": 22,
+      "date": "2027-01-30T23:00:00.000Z",
+      "home": "530",
+      "away": "9005",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "214",
+      "round": 22,
+      "date": "2027-01-30T23:00:00.000Z",
+      "home": "538",
+      "away": "546",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "215",
+      "round": 22,
+      "date": "2027-01-30T23:00:00.000Z",
+      "home": "533",
+      "away": "9006",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "216",
+      "round": 22,
+      "date": "2027-01-30T23:00:00.000Z",
+      "home": "9002",
+      "away": "548",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "217",
+      "round": 22,
+      "date": "2027-01-30T23:00:00.000Z",
+      "home": "529",
+      "away": "532",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "218",
+      "round": 22,
+      "date": "2027-01-30T23:00:00.000Z",
+      "home": "536",
+      "away": "531",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "219",
+      "round": 22,
+      "date": "2027-01-30T23:00:00.000Z",
+      "home": "727",
+      "away": "9004",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "220",
+      "round": 22,
+      "date": "2027-01-30T23:00:00.000Z",
+      "home": "9003",
+      "away": "542",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "221",
+      "round": 23,
+      "date": "2027-02-06T23:00:00.000Z",
+      "home": "531",
+      "away": "727",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "222",
+      "round": 23,
+      "date": "2027-02-06T23:00:00.000Z",
+      "home": "542",
+      "away": "538",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "223",
+      "round": 23,
+      "date": "2027-02-06T23:00:00.000Z",
+      "home": "543",
+      "away": "536",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "224",
+      "round": 23,
+      "date": "2027-02-06T23:00:00.000Z",
+      "home": "9001",
+      "away": "9002",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "225",
+      "round": 23,
+      "date": "2027-02-06T23:00:00.000Z",
+      "home": "9005",
+      "away": "728",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "226",
+      "round": 23,
+      "date": "2027-02-06T23:00:00.000Z",
+      "home": "546",
+      "away": "533",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "227",
+      "round": 23,
+      "date": "2027-02-06T23:00:00.000Z",
+      "home": "9004",
+      "away": "9003",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "228",
+      "round": 23,
+      "date": "2027-02-06T23:00:00.000Z",
+      "home": "548",
+      "away": "541",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "229",
+      "round": 23,
+      "date": "2027-02-06T23:00:00.000Z",
+      "home": "532",
+      "away": "9006",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "230",
+      "round": 23,
+      "date": "2027-02-06T23:00:00.000Z",
+      "home": "529",
+      "away": "530",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "231",
+      "round": 24,
+      "date": "2027-02-13T23:00:00.000Z",
+      "home": "536",
+      "away": "9005",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "232",
+      "round": 24,
+      "date": "2027-02-13T23:00:00.000Z",
+      "home": "727",
+      "away": "530",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "233",
+      "round": 24,
+      "date": "2027-02-13T23:00:00.000Z",
+      "home": "538",
+      "away": "728",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "234",
+      "round": 24,
+      "date": "2027-02-13T23:00:00.000Z",
+      "home": "533",
+      "away": "529",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "235",
+      "round": 24,
+      "date": "2027-02-13T23:00:00.000Z",
+      "home": "548",
+      "away": "543",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "236",
+      "round": 24,
+      "date": "2027-02-13T23:00:00.000Z",
+      "home": "9001",
+      "away": "9004",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "237",
+      "round": 24,
+      "date": "2027-02-13T23:00:00.000Z",
+      "home": "532",
+      "away": "542",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "238",
+      "round": 24,
+      "date": "2027-02-13T23:00:00.000Z",
+      "home": "9002",
+      "away": "9003",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "239",
+      "round": 24,
+      "date": "2027-02-13T23:00:00.000Z",
+      "home": "9006",
+      "away": "546",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "240",
+      "round": 24,
+      "date": "2027-02-13T23:00:00.000Z",
+      "home": "541",
+      "away": "531",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "241",
+      "round": 25,
+      "date": "2027-02-20T23:00:00.000Z",
+      "home": "542",
+      "away": "9006",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "242",
+      "round": 25,
+      "date": "2027-02-20T23:00:00.000Z",
+      "home": "9003",
+      "away": "543",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "243",
+      "round": 25,
+      "date": "2027-02-20T23:00:00.000Z",
+      "home": "533",
+      "away": "532",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "244",
+      "round": 25,
+      "date": "2027-02-20T23:00:00.000Z",
+      "home": "529",
+      "away": "9002",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "245",
+      "round": 25,
+      "date": "2027-02-20T23:00:00.000Z",
+      "home": "531",
+      "away": "538",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "246",
+      "round": 25,
+      "date": "2027-02-20T23:00:00.000Z",
+      "home": "9005",
+      "away": "727",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "247",
+      "round": 25,
+      "date": "2027-02-20T23:00:00.000Z",
+      "home": "536",
+      "away": "541",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "248",
+      "round": 25,
+      "date": "2027-02-20T23:00:00.000Z",
+      "home": "530",
+      "away": "9001",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "249",
+      "round": 25,
+      "date": "2027-02-20T23:00:00.000Z",
+      "home": "9004",
+      "away": "548",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "250",
+      "round": 25,
+      "date": "2027-02-20T23:00:00.000Z",
+      "home": "728",
+      "away": "546",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "251",
+      "round": 26,
+      "date": "2027-02-27T23:00:00.000Z",
+      "home": "538",
+      "away": "9005",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "252",
+      "round": 26,
+      "date": "2027-02-27T23:00:00.000Z",
+      "home": "9002",
+      "away": "9004",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "253",
+      "round": 26,
+      "date": "2027-02-27T23:00:00.000Z",
+      "home": "9003",
+      "away": "530",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "254",
+      "round": 26,
+      "date": "2027-02-27T23:00:00.000Z",
+      "home": "727",
+      "away": "536",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "255",
+      "round": 26,
+      "date": "2027-02-27T23:00:00.000Z",
+      "home": "541",
+      "away": "532",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "256",
+      "round": 26,
+      "date": "2027-02-27T23:00:00.000Z",
+      "home": "546",
+      "away": "542",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "257",
+      "round": 26,
+      "date": "2027-02-27T23:00:00.000Z",
+      "home": "531",
+      "away": "529",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "258",
+      "round": 26,
+      "date": "2027-02-27T23:00:00.000Z",
+      "home": "9006",
+      "away": "728",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "259",
+      "round": 26,
+      "date": "2027-02-27T23:00:00.000Z",
+      "home": "543",
+      "away": "533",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "260",
+      "round": 26,
+      "date": "2027-02-27T23:00:00.000Z",
+      "home": "548",
+      "away": "9001",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "261",
+      "round": 27,
+      "date": "2027-03-06T23:00:00.000Z",
+      "home": "529",
+      "away": "543",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "262",
+      "round": 27,
+      "date": "2027-03-06T23:00:00.000Z",
+      "home": "9001",
+      "away": "9003",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "263",
+      "round": 27,
+      "date": "2027-03-06T23:00:00.000Z",
+      "home": "542",
+      "away": "531",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "264",
+      "round": 27,
+      "date": "2027-03-06T23:00:00.000Z",
+      "home": "728",
+      "away": "727",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "265",
+      "round": 27,
+      "date": "2027-03-06T23:00:00.000Z",
+      "home": "536",
+      "away": "548",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "266",
+      "round": 27,
+      "date": "2027-03-06T23:00:00.000Z",
+      "home": "530",
+      "away": "538",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "267",
+      "round": 27,
+      "date": "2027-03-06T23:00:00.000Z",
+      "home": "533",
+      "away": "541",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "268",
+      "round": 27,
+      "date": "2027-03-06T23:00:00.000Z",
+      "home": "532",
+      "away": "9002",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "269",
+      "round": 27,
+      "date": "2027-03-06T23:00:00.000Z",
+      "home": "9004",
+      "away": "546",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "270",
+      "round": 27,
+      "date": "2027-03-06T23:00:00.000Z",
+      "home": "9005",
+      "away": "9006",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "271",
+      "round": 28,
+      "date": "2027-03-13T23:00:00.000Z",
+      "home": "727",
+      "away": "538",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "272",
+      "round": 28,
+      "date": "2027-03-13T23:00:00.000Z",
+      "home": "9001",
+      "away": "533",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "273",
+      "round": 28,
+      "date": "2027-03-13T23:00:00.000Z",
+      "home": "542",
+      "away": "536",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "274",
+      "round": 28,
+      "date": "2027-03-13T23:00:00.000Z",
+      "home": "531",
+      "away": "532",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "275",
+      "round": 28,
+      "date": "2027-03-13T23:00:00.000Z",
+      "home": "543",
+      "away": "9002",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "276",
+      "round": 28,
+      "date": "2027-03-13T23:00:00.000Z",
+      "home": "9006",
+      "away": "530",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "277",
+      "round": 28,
+      "date": "2027-03-13T23:00:00.000Z",
+      "home": "9003",
+      "away": "728",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "278",
+      "round": 28,
+      "date": "2027-03-13T23:00:00.000Z",
+      "home": "546",
+      "away": "548",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "279",
+      "round": 28,
+      "date": "2027-03-13T23:00:00.000Z",
+      "home": "529",
+      "away": "9004",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "280",
+      "round": 28,
+      "date": "2027-03-13T23:00:00.000Z",
+      "home": "541",
+      "away": "9005",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "281",
+      "round": 29,
+      "date": "2027-03-20T23:00:00.000Z",
+      "home": "533",
+      "away": "9003",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "282",
+      "round": 29,
+      "date": "2027-03-20T23:00:00.000Z",
+      "home": "536",
+      "away": "9001",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "283",
+      "round": 29,
+      "date": "2027-03-20T23:00:00.000Z",
+      "home": "9002",
+      "away": "727",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "284",
+      "round": 29,
+      "date": "2027-03-20T23:00:00.000Z",
+      "home": "538",
+      "away": "541",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "285",
+      "round": 29,
+      "date": "2027-03-20T23:00:00.000Z",
+      "home": "728",
+      "away": "529",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "286",
+      "round": 29,
+      "date": "2027-03-20T23:00:00.000Z",
+      "home": "548",
+      "away": "542",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "287",
+      "round": 29,
+      "date": "2027-03-20T23:00:00.000Z",
+      "home": "9005",
+      "away": "531",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "288",
+      "round": 29,
+      "date": "2027-03-20T23:00:00.000Z",
+      "home": "9006",
+      "away": "543",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "289",
+      "round": 29,
+      "date": "2027-03-20T23:00:00.000Z",
+      "home": "532",
+      "away": "9004",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "290",
+      "round": 29,
+      "date": "2027-03-20T23:00:00.000Z",
+      "home": "530",
+      "away": "546",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "291",
+      "round": 30,
+      "date": "2027-04-03T22:00:00.000Z",
+      "home": "9002",
+      "away": "728",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "292",
+      "round": 30,
+      "date": "2027-04-03T22:00:00.000Z",
+      "home": "529",
+      "away": "536",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "293",
+      "round": 30,
+      "date": "2027-04-03T22:00:00.000Z",
+      "home": "9003",
+      "away": "727",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "294",
+      "round": 30,
+      "date": "2027-04-03T22:00:00.000Z",
+      "home": "531",
+      "away": "9006",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "295",
+      "round": 30,
+      "date": "2027-04-03T22:00:00.000Z",
+      "home": "9004",
+      "away": "533",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "296",
+      "round": 30,
+      "date": "2027-04-03T22:00:00.000Z",
+      "home": "548",
+      "away": "532",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "297",
+      "round": 30,
+      "date": "2027-04-03T22:00:00.000Z",
+      "home": "9001",
+      "away": "542",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "298",
+      "round": 30,
+      "date": "2027-04-03T22:00:00.000Z",
+      "home": "541",
+      "away": "530",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "299",
+      "round": 30,
+      "date": "2027-04-03T22:00:00.000Z",
+      "home": "546",
+      "away": "9005",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "300",
+      "round": 30,
+      "date": "2027-04-03T22:00:00.000Z",
+      "home": "543",
+      "away": "538",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "301",
+      "round": 31,
+      "date": "2027-04-10T22:00:00.000Z",
+      "home": "728",
+      "away": "548",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "302",
+      "round": 31,
+      "date": "2027-04-10T22:00:00.000Z",
+      "home": "9005",
+      "away": "9003",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "303",
+      "round": 31,
+      "date": "2027-04-10T22:00:00.000Z",
+      "home": "533",
+      "away": "531",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "304",
+      "round": 31,
+      "date": "2027-04-10T22:00:00.000Z",
+      "home": "542",
+      "away": "543",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "305",
+      "round": 31,
+      "date": "2027-04-10T22:00:00.000Z",
+      "home": "532",
+      "away": "546",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "306",
+      "round": 31,
+      "date": "2027-04-10T22:00:00.000Z",
+      "home": "536",
+      "away": "9004",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "307",
+      "round": 31,
+      "date": "2027-04-10T22:00:00.000Z",
+      "home": "538",
+      "away": "9001",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "308",
+      "round": 31,
+      "date": "2027-04-10T22:00:00.000Z",
+      "home": "9006",
+      "away": "529",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "309",
+      "round": 31,
+      "date": "2027-04-10T22:00:00.000Z",
+      "home": "727",
+      "away": "541",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "310",
+      "round": 31,
+      "date": "2027-04-10T22:00:00.000Z",
+      "home": "530",
+      "away": "9002",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "311",
+      "round": 32,
+      "date": "2027-04-17T22:00:00.000Z",
+      "home": "530",
+      "away": "536",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "312",
+      "round": 32,
+      "date": "2027-04-17T22:00:00.000Z",
+      "home": "529",
+      "away": "9005",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "313",
+      "round": 32,
+      "date": "2027-04-17T22:00:00.000Z",
+      "home": "9002",
+      "away": "533",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "314",
+      "round": 32,
+      "date": "2027-04-17T22:00:00.000Z",
+      "home": "548",
+      "away": "9006",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "315",
+      "round": 32,
+      "date": "2027-04-17T22:00:00.000Z",
+      "home": "9003",
+      "away": "532",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "316",
+      "round": 32,
+      "date": "2027-04-17T22:00:00.000Z",
+      "home": "9004",
+      "away": "538",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "317",
+      "round": 32,
+      "date": "2027-04-17T22:00:00.000Z",
+      "home": "9001",
+      "away": "727",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "318",
+      "round": 32,
+      "date": "2027-04-17T22:00:00.000Z",
+      "home": "542",
+      "away": "728",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "319",
+      "round": 32,
+      "date": "2027-04-17T22:00:00.000Z",
+      "home": "543",
+      "away": "531",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "320",
+      "round": 32,
+      "date": "2027-04-17T22:00:00.000Z",
+      "home": "546",
+      "away": "541",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "321",
+      "round": 33,
+      "date": "2027-04-20T22:00:00.000Z",
+      "home": "546",
+      "away": "543",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "322",
+      "round": 33,
+      "date": "2027-04-20T22:00:00.000Z",
+      "home": "532",
+      "away": "728",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "323",
+      "round": 33,
+      "date": "2027-04-20T22:00:00.000Z",
+      "home": "538",
+      "away": "529",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "324",
+      "round": 33,
+      "date": "2027-04-20T22:00:00.000Z",
+      "home": "727",
+      "away": "542",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "325",
+      "round": 33,
+      "date": "2027-04-20T22:00:00.000Z",
+      "home": "541",
+      "away": "9001",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "326",
+      "round": 33,
+      "date": "2027-04-20T22:00:00.000Z",
+      "home": "531",
+      "away": "9004",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "327",
+      "round": 33,
+      "date": "2027-04-20T22:00:00.000Z",
+      "home": "9006",
+      "away": "9003",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "328",
+      "round": 33,
+      "date": "2027-04-20T22:00:00.000Z",
+      "home": "533",
+      "away": "530",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "329",
+      "round": 33,
+      "date": "2027-04-20T22:00:00.000Z",
+      "home": "536",
+      "away": "9002",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "330",
+      "round": 33,
+      "date": "2027-04-20T22:00:00.000Z",
+      "home": "9005",
+      "away": "548",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "331",
+      "round": 34,
+      "date": "2027-05-01T22:00:00.000Z",
+      "home": "9004",
+      "away": "9006",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "332",
+      "round": 34,
+      "date": "2027-05-01T22:00:00.000Z",
+      "home": "538",
+      "away": "536",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "333",
+      "round": 34,
+      "date": "2027-05-01T22:00:00.000Z",
+      "home": "548",
+      "away": "531",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "334",
+      "round": 34,
+      "date": "2027-05-01T22:00:00.000Z",
+      "home": "529",
+      "away": "727",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "335",
+      "round": 34,
+      "date": "2027-05-01T22:00:00.000Z",
+      "home": "728",
+      "away": "533",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "336",
+      "round": 34,
+      "date": "2027-05-01T22:00:00.000Z",
+      "home": "9003",
+      "away": "546",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "337",
+      "round": 34,
+      "date": "2027-05-01T22:00:00.000Z",
+      "home": "543",
+      "away": "532",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "338",
+      "round": 34,
+      "date": "2027-05-01T22:00:00.000Z",
+      "home": "9001",
+      "away": "9005",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "339",
+      "round": 34,
+      "date": "2027-05-01T22:00:00.000Z",
+      "home": "9002",
+      "away": "541",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "340",
+      "round": 34,
+      "date": "2027-05-01T22:00:00.000Z",
+      "home": "530",
+      "away": "542",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "341",
+      "round": 35,
+      "date": "2027-05-08T22:00:00.000Z",
+      "home": "532",
+      "away": "530",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "342",
+      "round": 35,
+      "date": "2027-05-08T22:00:00.000Z",
+      "home": "727",
+      "away": "548",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "343",
+      "round": 35,
+      "date": "2027-05-08T22:00:00.000Z",
+      "home": "542",
+      "away": "9002",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "344",
+      "round": 35,
+      "date": "2027-05-08T22:00:00.000Z",
+      "home": "531",
+      "away": "9003",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "345",
+      "round": 35,
+      "date": "2027-05-08T22:00:00.000Z",
+      "home": "9006",
+      "away": "536",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "346",
+      "round": 35,
+      "date": "2027-05-08T22:00:00.000Z",
+      "home": "728",
+      "away": "9004",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "347",
+      "round": 35,
+      "date": "2027-05-08T22:00:00.000Z",
+      "home": "543",
+      "away": "9005",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "348",
+      "round": 35,
+      "date": "2027-05-08T22:00:00.000Z",
+      "home": "541",
+      "away": "529",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "349",
+      "round": 35,
+      "date": "2027-05-08T22:00:00.000Z",
+      "home": "546",
+      "away": "9001",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "350",
+      "round": 35,
+      "date": "2027-05-08T22:00:00.000Z",
+      "home": "533",
+      "away": "538",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "351",
+      "round": 36,
+      "date": "2027-05-15T22:00:00.000Z",
+      "home": "530",
+      "away": "728",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "352",
+      "round": 36,
+      "date": "2027-05-15T22:00:00.000Z",
+      "home": "536",
+      "away": "533",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "353",
+      "round": 36,
+      "date": "2027-05-15T22:00:00.000Z",
+      "home": "548",
+      "away": "529",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "354",
+      "round": 36,
+      "date": "2027-05-15T22:00:00.000Z",
+      "home": "9001",
+      "away": "531",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "355",
+      "round": 36,
+      "date": "2027-05-15T22:00:00.000Z",
+      "home": "9003",
+      "away": "538",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "356",
+      "round": 36,
+      "date": "2027-05-15T22:00:00.000Z",
+      "home": "9004",
+      "away": "542",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "357",
+      "round": 36,
+      "date": "2027-05-15T22:00:00.000Z",
+      "home": "9002",
+      "away": "546",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "358",
+      "round": 36,
+      "date": "2027-05-15T22:00:00.000Z",
+      "home": "9005",
+      "away": "532",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "359",
+      "round": 36,
+      "date": "2027-05-15T22:00:00.000Z",
+      "home": "541",
+      "away": "9006",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "360",
+      "round": 36,
+      "date": "2027-05-15T22:00:00.000Z",
+      "home": "727",
+      "away": "543",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "361",
+      "round": 37,
+      "date": "2027-05-22T22:00:00.000Z",
+      "home": "530",
+      "away": "531",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "362",
+      "round": 37,
+      "date": "2027-05-22T22:00:00.000Z",
+      "home": "542",
+      "away": "541",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "363",
+      "round": 37,
+      "date": "2027-05-22T22:00:00.000Z",
+      "home": "536",
+      "away": "546",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "364",
+      "round": 37,
+      "date": "2027-05-22T22:00:00.000Z",
+      "home": "533",
+      "away": "727",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "365",
+      "round": 37,
+      "date": "2027-05-22T22:00:00.000Z",
+      "home": "9006",
+      "away": "9002",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "366",
+      "round": 37,
+      "date": "2027-05-22T22:00:00.000Z",
+      "home": "9004",
+      "away": "9005",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "367",
+      "round": 37,
+      "date": "2027-05-22T22:00:00.000Z",
+      "home": "728",
+      "away": "543",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "368",
+      "round": 37,
+      "date": "2027-05-22T22:00:00.000Z",
+      "home": "529",
+      "away": "9003",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "369",
+      "round": 37,
+      "date": "2027-05-22T22:00:00.000Z",
+      "home": "532",
+      "away": "9001",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "370",
+      "round": 37,
+      "date": "2027-05-22T22:00:00.000Z",
+      "home": "538",
+      "away": "548",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "371",
+      "round": 38,
+      "date": "2027-05-29T22:00:00.000Z",
+      "home": "9002",
+      "away": "538",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "372",
+      "round": 38,
+      "date": "2027-05-29T22:00:00.000Z",
+      "home": "541",
+      "away": "9004",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "373",
+      "round": 38,
+      "date": "2027-05-29T22:00:00.000Z",
+      "home": "543",
+      "away": "530",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "374",
+      "round": 38,
+      "date": "2027-05-29T22:00:00.000Z",
+      "home": "548",
+      "away": "533",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "375",
+      "round": 38,
+      "date": "2027-05-29T22:00:00.000Z",
+      "home": "9003",
+      "away": "536",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "376",
+      "round": 38,
+      "date": "2027-05-29T22:00:00.000Z",
+      "home": "9001",
+      "away": "9006",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "377",
+      "round": 38,
+      "date": "2027-05-29T22:00:00.000Z",
+      "home": "531",
+      "away": "728",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "378",
+      "round": 38,
+      "date": "2027-05-29T22:00:00.000Z",
+      "home": "9005",
+      "away": "542",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "379",
+      "round": 38,
+      "date": "2027-05-29T22:00:00.000Z",
+      "home": "546",
+      "away": "529",
+      "gh": null,
+      "ga": null
+    },
+    {
+      "id": "380",
+      "round": 38,
+      "date": "2027-05-29T22:00:00.000Z",
+      "home": "727",
+      "away": "532",
+      "gh": null,
+      "ga": null
+    }
+  ]
+}

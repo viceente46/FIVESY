@@ -1,0 +1,36 @@
+{
+  "at": "2026-11-26T08:51:06.315Z",
+  "ok": false,
+  "rounds": [
+    {
+      "round": 14,
+      "error": "Equipos sin reconocer: vs, Dépor, +. Créalos o renómbralos en la pestaña Equipos.",
+      "unmatched": [
+        "vs",
+        "Dépor",
+        "+"
+      ]
+    },
+    {
+      "round": 15,
+      "error": "Equipos sin reconocer: vs, Atl. Madrid, +. Créalos o renómbralos en la pestaña Equipos.",
+      "unmatched": [
+        "vs",
+        "Atl. Madrid",
+        "+"
+      ]
+    },
+    {
+      "round": 16,
+      "error": "Equipos sin reconocer: Atl. Madrid, vs, Dépor, +. Créalos o renómbralos en la pestaña Equipos.",
+      "unmatched": [
+        "Atl. Madrid",
+        "vs",
+        "Dépor",
+        "+"
+      ]
+    }
+  ],
+  "message": "Algunas jornadas no se pudieron leer; solo se usan las que sí.",
+  "applied": null
+}
