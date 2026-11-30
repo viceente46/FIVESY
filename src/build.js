@@ -109,7 +109,7 @@ export function build() {
       next: next.slice(0, 3).map(f => {
         const home = f.home === t.id;
         const rival = home ? f.away : f.home;
-        return [f.date, names[rival] || 'Rival por confirmar', home ? 'Casa' : 'Fuera', difficulty(rank[rival])];
+        return [f.date, names[rival] || 'Rival por confirmar', home ? 'Casa' : 'Fuera', difficulty(rank[rival]), rival];
       }),
       players
     };

@@ -1,0 +1,87 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { DatabaseSync } from 'node:sqlite'; // incluido en Node 22: no hace falta instalar nada
+import { DATA } from './config.js';
+
+// GAME_DB=':memory:' se usa en los tests
+const file = process.env.GAME_DB || path.join(DATA, 'game.db');
+if (file !== ':memory:') fs.mkdirSync(path.dirname(file), { recursive: true });
+
+export const db = new DatabaseSync(file);
+
+db.exec(`
+PRAGMA journal_mode = WAL;
+PRAGMA foreign_keys = ON;
+
+CREATE TABLE IF NOT EXISTS users (
+  id INTEGER PRIMARY KEY, email TEXT NOT NULL UNIQUE, name TEXT NOT NULL,
+  pass_hash TEXT NOT NULL, created_at TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS sessions (
+  token_hash TEXT PRIMARY KEY, expires_at TEXT NOT NULL,
+  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE
+);
+CREATE TABLE IF NOT EXISTS leagues (
+  id INTEGER PRIMARY KEY, name TEXT NOT NULL, code TEXT NOT NULL UNIQUE,
+  owner_id INTEGER NOT NULL REFERENCES users(id), season TEXT NOT NULL, created_at TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS league_members (
+  league_id INTEGER NOT NULL REFERENCES leagues(id) ON DELETE CASCADE,
+  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  joined_at TEXT NOT NULL, PRIMARY KEY (league_id, user_id)
+);
+-- Los cinco clubes de cada participante en cada liga: se fijan al entrar y no cambian en toda la temporada
+CREATE TABLE IF NOT EXISTS league_clubs (
+  league_id INTEGER NOT NULL, user_id INTEGER NOT NULL, team_id TEXT NOT NULL,
+  PRIMARY KEY (league_id, user_id, team_id),
+  FOREIGN KEY (league_id, user_id) REFERENCES league_members(league_id, user_id) ON DELETE CASCADE
+);
+
+-- El id del partido es "local-visitante": estable aunque se reimporte el calendario
+CREATE TABLE IF NOT EXISTS matches (
+  id TEXT PRIMARY KEY, round INTEGER, kickoff TEXT, home TEXT NOT NULL, away TEXT NOT NULL,
+  gh INTEGER, ga INTEGER
+);
+CREATE TABLE IF NOT EXISTS official_lineups (
+  match_id TEXT NOT NULL REFERENCES matches(id) ON DELETE CASCADE, team_id TEXT NOT NULL,
+  players TEXT NOT NULL, PRIMARY KEY (match_id, team_id)
+);
+-- Predicciones por usuario y partido (no por liga): el voto a la comunidad cuenta una sola vez
+CREATE TABLE IF NOT EXISTS result_picks (
+  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  match_id TEXT NOT NULL REFERENCES matches(id) ON DELETE CASCADE,
+  pick TEXT NOT NULL CHECK (pick IN ('1','X','2')), updated_at TEXT NOT NULL,
+  PRIMARY KEY (user_id, match_id)
+);
+CREATE TABLE IF NOT EXISTS lineup_picks (
+  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  match_id TEXT NOT NULL REFERENCES matches(id) ON DELETE CASCADE,
+  team_id TEXT NOT NULL, players TEXT NOT NULL, updated_at TEXT NOT NULL,
+  PRIMARY KEY (user_id, match_id, team_id)
+);
+-- Capitán de cada participante en cada liga y jornada: su puntuación en ese partido cuenta doble (reglas v2)
+CREATE TABLE IF NOT EXISTS captains (
+  league_id INTEGER NOT NULL REFERENCES leagues(id) ON DELETE CASCADE,
+  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  round INTEGER NOT NULL, team_id TEXT NOT NULL,
+  PRIMARY KEY (league_id, user_id, round)
+);
+CREATE INDEX IF NOT EXISTS idx_matches_round ON matches(round);
+`);
+
+// Migración: las ligas creadas antes de las reglas v2 se quedan en v1 (no cambian sus puntos)
+if (!db.prepare('PRAGMA table_info(leagues)').all().some(c => c.name === 'rules')) {
+  db.exec("ALTER TABLE leagues ADD COLUMN rules TEXT NOT NULL DEFAULT 'v1'");
+}
+
+export function tx(fn) {
+  db.exec('BEGIN');
+  try {
+    const r = fn();
+    db.exec('COMMIT');
+    return r;
+  } catch (e) {
+    db.exec('ROLLBACK');
+    throw e;
+  }
+}

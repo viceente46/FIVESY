@@ -4,7 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>Fantasy Liga</title>
+<script src="/theme.js"></script>
+<link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#f3f6f4">
+<link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/icon-192.png">
+<link rel="stylesheet" href="/nav.css">
+
+<title>Fivesy · Alineaciones probables de LaLiga</title>
 <style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
 <style>
@@ -173,23 +178,34 @@ details ul { margin: 8px 0 0; padding-left: 18px; }
 .pinfo b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .pinfo small { display: block; color: var(--muted); font-size: .8rem; }
 .pbig { font-family: var(--font-display); font-weight: 700; font-size: 1.4rem; font-variant-numeric: tabular-nums; }
-.cmp-sel { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
-.cmp-sel label { display: flex; flex-direction: column; gap: 3px; font-size: .78rem; color: var(--muted); min-width: 0; }
-.cmp-sel select { font: inherit; color: var(--fg); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 9px; width: 100%; min-width: 0; }
-.cmp-row { display: grid; grid-template-columns: 1fr 140px 1fr; gap: 10px; align-items: center; padding: 10px 14px; border-top: 1px solid var(--line); font-variant-numeric: tabular-nums; }
-.cmp-row:first-child { border-top: 0; }
-.cmp-row .l { text-align: center; color: var(--muted); font-size: .8rem; }
-.cmp-row .v { display: flex; flex-direction: column; align-items: center; gap: 5px; text-align: center; min-width: 0; }
-.cmp-row .v small { display: block; color: var(--muted); font-size: .76rem; }
-.cmp-row .v .bar { width: 100%; }
-.cmp-row .v.win { color: var(--ok); font-weight: 700; }
-.cmp-row .v.win .bar b { background: var(--ok); }
 .big { font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; }
 .pc { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
 .pc small { color: var(--muted); font-size: .76rem; }
 .verdict { padding: 14px; background: var(--accent-soft); font-size: .9rem; }
-@media (max-width: 620px) { .cmp-row { grid-template-columns: 1fr 78px 1fr; padding: 10px 8px; } .cmp-sel { grid-template-columns: 1fr; } .alert { grid-template-columns: minmax(0, 1fr) auto; } .alert .src { grid-column: 1 / -1; justify-self: start; } }
+@media (max-width: 620px) { .alert { grid-template-columns: minmax(0, 1fr) auto; } .alert .src { grid-column: 1 / -1; justify-self: start; } }
 .panel { overflow: hidden; }
+/* Quiniela */
+.q-bar { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.q-bar .grp { display: flex; align-items: center; gap: 8px; font-size: .85rem; color: var(--muted); }
+.q-sign { display: flex; flex-wrap: wrap; gap: 6px; padding: 12px 14px; border-bottom: 1px solid var(--line); background: var(--accent-soft); align-items: center; }
+.q-sign .sg { min-width: 34px; height: 34px; padding: 0 6px; border-radius: 8px; background: var(--surface); border: 1px solid var(--line); display: grid; place-items: center; font: 700 .95rem var(--font-display); }
+.q-sign .sg small { display: block; font-size: .55rem; color: var(--muted); font-weight: 600; line-height: 1; }
+.q-sign .copy { margin-left: auto; font: inherit; font-weight: 600; font-size: .85rem; padding: 7px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); cursor: pointer; }
+.q-row { display: grid; grid-template-columns: 1fr; gap: 8px; padding: 12px 14px; border-top: 1px solid var(--line); }
+.q-row:first-of-type { border-top: 0; }
+.q-teams { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-weight: 600; font-size: .92rem; }
+.q-teams .t { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; } .q-teams .t.r { justify-content: flex-end; text-align: right; }
+.q-teams .t span.n { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.q-mid { font: 700 .95rem var(--font-display); text-align: center; min-width: 74px; } .q-mid small { display: block; font: 500 .68rem var(--font-body); color: var(--muted); }
+.q-probs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.q-p { position: relative; border: 1px solid var(--line); border-radius: 8px; padding: 6px 4px 7px; text-align: center; overflow: hidden; background: var(--surface); }
+.q-p b { display: block; font: 700 1rem var(--font-display); line-height: 1.1; } .q-p span { font-size: .72rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.q-p i { position: absolute; left: 0; bottom: 0; height: 3px; background: var(--line); }
+.q-p.qon { border-color: var(--accent); background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent); } .q-p.qon i { background: var(--accent); }
+.q-p.real::after { content: "✓ resultado"; position: absolute; top: 2px; right: 4px; font-size: .55rem; font-weight: 700; color: var(--ok); }
+.q-foot { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: .75rem; color: var(--muted); }
+.q-tag { font-weight: 700; padding: 1px 7px; border-radius: 99px; background: var(--warn-soft); color: var(--warn); }
+.q-tag.sure { background: var(--ok-soft); color: var(--ok); }
 .topright { display: flex; align-items: center; gap: 10px; }
 .acct { position: relative; }
 .acct-btn { position: relative; width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--fg); display: grid; place-items: center; cursor: pointer; }
@@ -344,13 +360,16 @@ details ul { margin: 8px 0 0; padding-left: 18px; }
 .tl.top { top: 6px; } .tl.bot { bottom: 6px; }
 @media (max-width: 620px) { .pitch { height: 580px; } .duel { height: 900px; } .pitch .chip, .duel .chip { width: 66px; } }
 </style>
+<link rel="stylesheet" href="/brand.css">
 </head>
 <body>
 <div class="wrap">
   <header class="topbar">
-    <div class="brand"><span class="mark">FL</span><div><h1>Fantasy Liga</h1><small>Primera División · probabilidad de titular</small></div></div>
+    <a class="brand" href="/"><img class="logo" src="/fivesy-mark.svg" alt=""><div><h1 class="wordmark">Fivesy</h1><small>Alineaciones probables · LaLiga</small></div></a>
     <div class="topright">
+      <nav class="sitenav" aria-label="Principal"><a href="/" aria-current="page">Inicio</a><a href="/equipos">Equipos</a><a href="/jornada">Jornada</a><a href="/jugar">Jugar</a></nav>
       <span class="tag" id="updated">Cargando…</span>
+      <button type="button" class="themebtn" data-theme-toggle aria-label="Cambiar entre tema claro y oscuro" aria-pressed="false"><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
       <div class="acct" id="acct">
         <button type="button" class="acct-btn" id="acct-btn" aria-haspopup="true" aria-expanded="false" aria-label="Cuenta y administración">
           <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.2 3.6-7 8-7s8 2.8 8 7"/></svg>
@@ -401,7 +420,7 @@ details ul { margin: 8px 0 0; padding-left: 18px; }
 
   <section id="picks"></section>
 
-  <section id="compare"></section>
+  <section id="quiniela"></section>
 
   <details>
     <summary>Cómo se calcula el porcentaje y el once</summary>
@@ -431,7 +450,7 @@ const FORMATIONS = { '4-3-3': [4, 3, 3], '4-4-2': [4, 4, 2], '3-5-2': [3, 5, 2],
 // Posiciones por defecto en el campo (x, y en %: y 0 ataque arriba, y 100 portería propia)
 const ROWY = { POR: 90, DEF: 70, MED: 45, DEL: 18 };
 const spread = (n, i) => Math.round((i + 1) / (n + 1) * 1000) / 10;
-const state = { team: null, formation: '4-3-3', sel: null, overrides: {}, alertScope: 'team', cmp: [], round: null, match: null };
+const state = { team: null, formation: '4-3-3', sel: null, overrides: {}, alertScope: 'team', round: null, match: null };
 
 function basePct(p) {
   const [, , starts, min, last, rot, status] = p;
@@ -450,9 +469,14 @@ const surname = n => n.split(' ').slice(1).join(' ') || n;
 function hash(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
 const SKIN = [['#f3cfae', '#e2b48f'], ['#e3b189', '#cf9870'], ['#c98f62', '#b47a50'], ['#a6704a', '#8f5d3b'], ['#7d4b2e', '#693c22'], ['#f7dcc6', '#e8c3a6']];
 const HAIR = ['#1c1410', '#3a2416', '#6b4423', '#b07a3a', '#8d8d8d', '#caa45c'];
+// Escudo: la imagen va encima de las iniciales y, si no carga, se quita
+const crestImg = id => `<img src="/img/t/${esc(id)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">`;
 function avatar(x) {
-  // Con datos reales, el 8.º campo del jugador puede traer la URL de su foto con licencia
-  if (x.p[7]) return `<img src="${esc(x.p[7])}" alt="" loading="lazy" style="width:100%;height:100%;border-radius:50%;object-fit:cover">`;
+  const ill = illustrated(x);
+  // La foto (si el jugador la tiene) va encima de la cara ilustrada y, si no carga, se quita
+  return x.p[7] ? ill + `<img class="ph" src="/img/p/${esc(x.p[8])}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ill;
+}
+function illustrated(x) {
   const h = hash(x.p[0]);
   const [skin, shade] = SKIN[h % 6];
   const hair = HAIR[(h >> 3) % 6];
@@ -544,11 +568,6 @@ function renderAlerts(team) {
     <div class="panel">${rows}</div>${alertForm(team)}`;
 }
 
-function compsOf(p) {
-  const [, , st, mi, la, ro] = p;
-  return [['Titularidades', 50 * st / 5, 50], ['Minutos', 25 * mi / 90, 25], ['Última jornada', la ? 15 : 0, 15], ['Rotación', 10 * (1 - ro), 10]];
-}
-const avgDiff = t => t.next.reduce((s, n) => s + n[3], 0) / (t.next.length || 1);
 const everyone = () => TEAMS.flatMap(t => squad(t).map(x => ({ ...x, t })));
 
 function renderPicks() {
@@ -565,38 +584,53 @@ function renderPicks() {
     }).join('')}</div>`;
 }
 
-function renderCompare() {
-  const all = everyone();
-  const [a, b] = state.cmp.map(id => all.find(x => x.id === id));
-  if (!a || !b) { document.getElementById('compare').innerHTML = ''; return; }
-  const opts = sel => TEAMS.map(t => `<optgroup label="${esc(t.name)}">${all.filter(x => x.t.id === t.id).map(x => `<option value="${x.id}"${x.id === sel ? ' selected' : ''}>${esc(x.p[0])} · ${POS[x.p[1]]}</option>`).join('')}</optgroup>`).join('');
-  const bar = (v, m) => `<div class="bar"><b style="width:${v / m * 100}%"></b></div>`;
-  const row = (label, av, bv, wa, wb) => `<div class="cmp-row"><div class="v${wa ? ' win' : ''}">${av}</div><div class="l">${label}</div><div class="v${wb ? ' win' : ''}">${bv}</div></div>`;
-  const head = x => `<div class="pc"><span class="avw l ${x.p[6]}">${avatar(x)}</span><b>${esc(x.p[0])}</b><small>${esc(x.t.name)} · ${POS[x.p[1]]}</small></div>`;
-  const nx = x => { if (!x.t.next[0]) return '—'; const [w, r, wh, d] = x.t.next[0]; return `${esc(r)} (${wh === 'Casa' ? 'local' : 'visitante'})<small>${fmtDate(w)} · dificultad ${d}/5</small>`; };
-  const ca = compsOf(a.p), cb = compsOf(b.p);
-  const da = avgDiff(a.t), db = avgDiff(b.t);
-  let rows = row('VS', head(a), head(b));
-  rows += row('Titularidad', `<span class="big">${a.pct}%</span>${bar(a.pct, 100)}`, `<span class="big">${b.pct}%</span>${bar(b.pct, 100)}`, a.pct > b.pct, b.pct > a.pct);
-  rows += row('Estado', `<span class="pill ${a.p[6]}">${STATUS[a.p[6]]}</span>`, `<span class="pill ${b.p[6]}">${STATUS[b.p[6]]}</span>`);
-  if (a.p[9] == null) ca.forEach((c, i) => { rows += row(c[0], `${c[1].toFixed(0)}/${c[2]}${bar(c[1], c[2])}`, `${cb[i][1].toFixed(0)}/${cb[i][2]}${bar(cb[i][1], cb[i][2])}`, c[1] > cb[i][1], cb[i][1] > c[1]); });
-  rows += row('Próximo partido', nx(a), nx(b));
-  rows += row('Dificultad media, 3 partidos', da.toFixed(1), db.toFixed(1), da < db, db < da);
-  const d = a.pct - b.pct;
-  let verdict = d === 0 ? 'Los dos tienen la misma probabilidad de ser titulares.' : `${esc((d > 0 ? a : b).p[0])} tiene ${Math.abs(d)} puntos más de probabilidad de ser titular.`;
-  if (da !== db) verdict += ` ${esc((da < db ? a : b).t.name)} tiene el calendario más fácil (dificultad media ${Math.min(da, db).toFixed(1)} frente a ${Math.max(da, db).toFixed(1)}).`;
-  document.getElementById('compare').innerHTML = `
-    <h2 class="sec">Comparador de jugadores</h2>
-    <div class="cmp-sel">
-      <label for="cmp-a">Jugador A<select id="cmp-a">${opts(a.id)}</select></label>
-      <label for="cmp-b">Jugador B<select id="cmp-b">${opts(b.id)}</select></label>
-    </div>
-    <div class="panel">${rows}<div class="verdict">${verdict}</div></div>`;
+// ---------- Quiniela ----------
+const Q = { round: null, dobles: 2, data: null, loading: false };
+async function loadQuiniela(round) {
+  Q.loading = true;
+  try {
+    const res = await fetch('/api/quiniela' + (round ? `?round=${round}` : ''), { cache: 'no-store' });
+    Q.data = res.ok ? await res.json() : null;
+    if (Q.data) Q.round = Q.data.round;
+  } catch { Q.data = null; }
+  Q.loading = false;
+  renderQuiniela();
+}
+// Signo(s) de cada partido: el más probable y, en los dobles, también el segundo
+function quinielaSigns(matches, dobles) {
+  const open = matches.filter(m => m.real === null);
+  const shaky = new Set([...open].sort((a, b) => a.margin - b.margin).slice(0, dobles).map(m => m.id));
+  return matches.map(m => (shaky.has(m.id) ? [m.order[0], m.order[1]].sort() : [m.order[0]]));
+}
+const SIGN = ['1', 'X', '2'];
+function renderQuiniela() {
+  const box = document.getElementById('quiniela');
+  if (!Q.data) { if (!Q.loading && !Q.requested) { Q.requested = true; loadQuiniela(null); } box.innerHTML = Q.requested && !Q.loading ? '' : ''; return; }
+  const d = Q.data, i = d.rounds.indexOf(d.round);
+  const signs = quinielaSigns(d.matches, Q.dobles);
+  const openN = d.matches.filter(m => m.real === null).length;
+  const rows = d.matches.map((m, k) => {
+    const sg = signs[k];
+    const dbl = sg.length > 1;
+    const top = m.pct[m.order[0]];
+    const tag = m.real !== null ? '' : dbl ? '<span class="q-tag">Doble: partido abierto</span>' : top >= 55 ? '<span class="q-tag sure">Favorito claro</span>' : '';
+    const mid = m.gh !== null ? `${m.gh} - ${m.ga}<small>Final</small>` : `${fmtDate(m.date)}<small>${fmtHour(m.date, m.tbc)}</small>`;
+    return `<div class="q-row"><div class="q-teams"><span class="t">${cr(m.home)}<span class="n">${esc(m.homeName)}</span></span><span class="q-mid">${mid}</span><span class="t r"><span class="n">${esc(m.awayName)}</span>${cr(m.away)}</span></div>
+      <div class="q-probs">${[0, 1, 2].map(j => `<div class="q-p${sg.includes(j) && m.real === null ? ' qon' : ''}${m.real === j ? ' real' : ''}"><b>${SIGN[j]}</b><span>${m.pct[j]}%</span><i style="width:${m.pct[j]}%"></i></div>`).join('')}</div>
+      <div class="q-foot"><span>Resultado más probable: <b>${m.score[0]}-${m.score[1]}</b></span>${tag}${m.notes.map(n => `<span>${esc(n)}</span>`).join('')}</div></div>`;
+  }).join('');
+  const line = d.matches.map((m, k) => signs[k].map(j => SIGN[j]).join('')).join(' ');
+  box.innerHTML = `<h2 class="sec">Quiniela de la jornada</h2>
+    <div class="q-bar"><div class="cal-bar" style="margin:0;gap:8px;display:flex;align-items:center"><button type="button" class="arrow" data-qround="prev" aria-label="Jornada anterior"${i <= 0 ? ' disabled' : ''}>&larr;</button><b>Jornada ${d.round}</b><button type="button" class="arrow" data-qround="next" aria-label="Jornada siguiente"${i >= d.rounds.length - 1 ? ' disabled' : ''}>&rarr;</button></div>
+      <div class="grp">Dobles<div class="seg" role="group" aria-label="Número de dobles">${[0, 1, 2, 3, 4].map(n => `<button type="button" data-qdobles="${n}" aria-pressed="${Q.dobles === n}"${n > openN ? ' disabled' : ''}>${n}</button>`).join('')}</div></div></div>
+    <div class="panel"><div class="q-sign">${d.matches.map((m, k) => `<span class="sg" title="${esc(m.homeName)} - ${esc(m.awayName)}">${signs[k].map(j => SIGN[j]).join('')}</span>`).join('')}<button type="button" class="copy" data-qcopy="${esc(line)}">Copiar quiniela</button></div>${rows}</div>
+    <p class="note" style="margin:8px 0 0">Calculada con un modelo de goles (Poisson): posición esperada de cada equipo que va cediendo peso al rendimiento real (puntos y goles), ventaja de campo y bajas o dudas. Los dobles se ponen en los partidos más abiertos. Es una estimación, no una garantía${d.matches.some(m => m.real !== null) ? '. En partidos ya jugados se muestra con los datos de hoy, no con los de aquel día' : ''}.</p>`;
 }
 
 function fmtHour(iso, tbc) {
   if (tbc) return 'Por confirmar';
-  return new Intl.DateTimeFormat('es-ES', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Madrid' }).format(new Date(iso));
+  const h = new Intl.DateTimeFormat('es-ES', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Madrid' }).format(new Date(iso));
+  return h === '00:00' ? 'Por confirmar' : h; // las 00:00 son el marcador de «hora sin confirmar»
 }
 
 const dayKey = iso => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid' }).format(new Date(iso));
@@ -607,7 +641,7 @@ const dayLabel = iso => {
   return { txt: txt.charAt(0).toUpperCase() + txt.slice(1), tag };
 };
 const teamById = id => TEAMS.find(t => t.id === id) || {};
-const cr = id => { const t = teamById(id); const c = (t.code || (t.name || '?').slice(0, 3)).toUpperCase(); let h = 0; for (const ch of String(t.name || id)) h = (h * 31 + ch.charCodeAt(0)) % 360; return `<span class="cr" style="background:hsl(${h} 45% 36%)">${esc(c.slice(0, 3))}</span>`; };
+const cr = id => { const t = teamById(id); const c = (t.code || (t.name || '?').slice(0, 3)).toUpperCase(); let h = 0; for (const ch of String(t.name || id)) h = (h * 31 + ch.charCodeAt(0)) % 360; return `<span class="cr lg" style="background:hsl(${h} 45% 36%)">${esc(c.slice(0, 3))}${crestImg(id)}</span>`; };
 const played = m => m[4] !== null && m[4] !== undefined && m[5] !== null && m[5] !== undefined;
 function countdown(iso) {
   const ms = new Date(iso) - Date.now();
@@ -733,7 +767,7 @@ function renderMatch() {
   const H = bestFormation(squad(th));
   const A = bestFormation(squad(ta));
   const avg = b => { const l = Object.values(b.xi).flat(); return l.length ? Math.round(l.reduce((s, x) => s + x.pct, 0) / l.length) : 0; };
-  const crest = tm => { const [ini, col] = brandOf(tm); return `<span class="crest s" style="background:${col}">${esc(ini)}</span>`; };
+  const crest = tm => { const [ini, col] = brandOf(tm); return `<span class="crest s lg" style="background:${col}">${esc(ini)}${crestImg(tm.id)}</span>`; };
   const mid = gh !== null && ga !== null
     ? `<span class="score">${gh} - ${ga}</span>`
     : `<span class="score small">${fmtDate(date)}<br>${fmtHour(date, m[6])}</span>`;
@@ -768,13 +802,13 @@ function renderTabs() {
 function renderFixtures(team) {
   document.getElementById('fx-title').textContent = 'Próximos partidos';
   const lvl = d => d <= 2 ? ['ok', 'Favorable'] : d === 3 ? ['warn', 'Igualado'] : ['bad', 'Exigente'];
-  document.getElementById('fixtures').innerHTML = team.next.map(([when, rival, where, diff]) => {
+  document.getElementById('fixtures').innerHTML = team.next.map(([when, rival, where, diff, rid]) => {
     const [c, t] = lvl(diff);
     const ini = rival.replace(/^(Real|FC|CA|Club)\s+/, '').slice(0, 3).toUpperCase();
     return `
     <div class="fx">
       <div class="fxtop"><span class="when">${fmtDate(when)}</span><span class="ha ${where === 'Casa' ? 'home' : 'away'}">${where === 'Casa' ? 'Local' : 'Visitante'}</span></div>
-      <div class="fxmain"><span class="mini">${ini}</span><span class="rival">${esc(rival)}</span></div>
+      <div class="fxmain"><span class="mini lg">${ini}${crestImg(rid)}</span><span class="rival">${esc(rival)}</span></div>
       <span class="dots ${c}" aria-label="Dificultad ${diff} de 5">${[1, 2, 3, 4, 5].map(i => `<i class="${i <= diff ? 'on' : ''}"></i>`).join('')}<span>${t}</span></span>
     </div>`;
   }).join('');
@@ -791,7 +825,7 @@ function renderTeamHead(team, players, xi) {
   const ajustes = players.filter(x => x.ov).length;
   const kpi = (v, l) => `<div class="kpi"><b>${v}</b><span>${l}</span></div>`;
   document.getElementById('teamhead').innerHTML =
-    `<span class="crest" style="background:${col}">${ini}</span>` +
+    `<span class="crest lg" style="background:${col}">${esc(ini)}${crestImg(team.id)}</span>` +
     `<div class="tname"><h2>${esc(team.name)}</h2><small>Sistema ${team.lineup ? team.lineup.formation : state.formation} · ${players.length} jugadores</small></div>` +
     `<div class="kpis">${kpi(avg + '%', 'Titularidad media del once')}${kpi(bajas, 'Bajas')}${kpi(dudas, 'Dudas')}${kpi(ajustes, 'Ajustes manuales')}</div>`;
 }
@@ -849,7 +883,7 @@ function render() {
   const team = TEAMS.find(t => t.id === state.team);
   const players = squad(team);
   const { xi, spots, bench } = pickEleven(players);
-  renderTabs(); renderTeamHead(team, players, xi); renderCalendar(); renderMatch(); renderAlerts(team); renderFixtures(team); renderPitch(spots); renderBench(bench); renderDetail(players); renderPicks(); renderCompare();
+  renderTabs(); renderTeamHead(team, players, xi); renderCalendar(); renderMatch(); renderAlerts(team); renderFixtures(team); renderPitch(spots); renderBench(bench); renderDetail(players); renderPicks(); renderQuiniela();
 }
 
 document.addEventListener('click', e => {
@@ -868,6 +902,9 @@ document.addEventListener('click', e => {
     document.getElementById('match').scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     return;
   }
+  else if (b.dataset.qround) { const i = Q.data.rounds.indexOf(Q.round) + (b.dataset.qround === 'next' ? 1 : -1); if (Q.data.rounds[i]) loadQuiniela(Q.data.rounds[i]); return; }
+  else if (b.dataset.qdobles) { Q.dobles = Number(b.dataset.qdobles); renderQuiniela(); return; }
+  else if (b.dataset.qcopy !== undefined) { navigator.clipboard?.writeText(`Quiniela jornada ${Q.round}: ${b.dataset.qcopy}`).then(() => { b.textContent = '¡Copiada!'; }, () => {}); return; }
   else if (b.dataset.calview) { state.calView = b.dataset.calview; }
   else if (b.dataset.round) {
     if (/^\d+$/.test(b.dataset.round)) state.round = Number(b.dataset.round);
@@ -896,9 +933,7 @@ document.addEventListener('click', e => {
 });
 
 document.addEventListener('change', e => {
-  if (e.target.id === 'cmp-a') state.cmp[0] = e.target.value;
-  else if (e.target.id === 'cmp-b') state.cmp[1] = e.target.value;
-  else if (e.target.id === 'cal-round') state.round = Number(e.target.value);
+  if (e.target.id === 'cal-round') state.round = Number(e.target.value);
   else return;
   render();
 });
@@ -1002,10 +1037,6 @@ async function load() {
   TEAMS = d.teams; ALERTS = d.alerts; CALENDAR = d.calendar || []; STANDINGS = d.standings || []; state.overrides = d.overrides;
   if (!TEAMS.length) throw new Error('Todavía no hay equipos. Ejecuta npm run sync.');
   if (!TEAMS.some(t => t.id === state.team)) state.team = TEAMS[0].id;
-  const all = everyone();
-  if (state.cmp.length !== 2 || state.cmp.some(id => !all.some(x => x.id === id))) {
-    state.cmp = all.sort((a, b) => b.pct - a.pct).slice(0, 2).map(x => x.id);
-  }
   document.getElementById('updated').textContent = 'Actualizado ' + fmtTime(d.updatedAt);
   render();
 }
@@ -1021,5 +1052,7 @@ setInterval(() => {
   load().catch(() => {});
 }, 5 * 60 * 1000);
 </script>
+<nav class="bn" aria-label="Principal"><a href="/" aria-current="page">Inicio</a><a href="/equipos">Equipos</a><a href="/jornada">Jornada</a><a href="/jugar">Jugar</a></nav>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(function(){});</script>
 </body>
 </html>

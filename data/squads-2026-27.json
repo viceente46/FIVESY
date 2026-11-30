@@ -1,0 +1,1042 @@
+{
+ "season": "2026-27",
+ "fuente": "Plantillas y jerarquía de titulares tomadas de futbolfantasy.com (Espanyol, Levante, Deportivo, Elche; actualizadas el 25/11/2026) y de las guías de comuniate.com (Racing y Málaga; anteriores, de septiembre/octubre). Los porcentajes son una ESTIMACIÓN a partir de esa jerarquía: Clave 90, Importante 75, Rotación 50, Revulsivo 28, Reserva 8. Revísalos en el panel de administración.",
+ "teams": {
+  "9005": {
+   "code": "ESP",
+   "formation": "4-3-3",
+   "players": [
+    {
+     "name": "Leandro Cabrera",
+     "pos": "DEF",
+     "pct": 90,
+     "status": "ok"
+    },
+    {
+     "name": "Omar El Hilali",
+     "pos": "DEF",
+     "pct": 90,
+     "status": "ok"
+    },
+    {
+     "name": "Edu Expósito",
+     "pos": "MED",
+     "pct": 90,
+     "status": "ok"
+    },
+    {
+     "name": "Roberto Fernández",
+     "pos": "DEL",
+     "pct": 90,
+     "status": "ok"
+    },
+    {
+     "name": "Ángel Fortuño",
+     "pos": "POR",
+     "pct": 90,
+     "status": "ok"
+    },
+    {
+     "name": "Javier Hernández",
+     "pos": "MED",
+     "pct": 75,
+     "status": "ok"
+    },
+    {
+     "name": "Roger Hinojo",
+     "pos": "DEF",
+     "pct": 50,
+     "status": "ok"
+    },
+    {
+     "name": "Quilindschy Hartman",
+     "pos": "DEF",
+     "pct": 50,
+     "status": "ok"
+    },
+    {
+     "name": "Álex Calatrava",
+     "pos": "MED",
+     "pct": 0,
+     "status": "baja"
+    },
+    {
+     "name": "Urko González de Zárate",
+     "pos": "MED",
+     "pct": 25,
+     "status": "duda"
+    },
+    {
+     "name": "Pol Lozano",
+     "pos": "MED",
+     "pct": 50,
+     "status": "ok"
+    },
+    {
+     "name": "Bryan Zaragoza",
+     "pos": "DEL",
+     "pct": 50,
+     "status": "ok"
+    },
+    {
+     "name": "Pere Milla",
+     "pos": "DEL",
+     "pct": 50,
+     "status": "ok"
+    },
+    {
+     "name": "Tyrhys Dolan",
+     "pos": "DEL",
+     "pct": 50,
+     "status": "ok"
+    },
+    {
+     "name": "Gabriel Moscardó",
+     "pos": "MED",
+     "pct": 28,
+     "status": "ok"
+    },
+    {
+     "name": "Marcos Fernández",
+     "pos": "DEL",
+     "pct": 28,
+     "status": "ok"
+    },
+    {
+     "name": "Javi Puado",
+     "pos": "DEL",
+     "pct": 28,
+     "status": "ok"
+    },
+    {
+     "name": "Marko Dmitrovic",
+     "pos": "POR",
+     "pct": 8,
+     "status": "ok"
+    },
+    {
+     "name": "Andoni Gorosabel",
+     "pos": "DEF",
+     "pct": 8,
+     "status": "ok"
+    },
+    {
+     "name": "Clemens Riedel",
+     "pos": "DEF",
+     "pct": 8,
+     "status": "ok"
+    },
+    {
+     "name": "Unai Núñez",
+     "pos": "DEF",
+     "pct": 8,
+     "status": "ok"
+    },
+    {
+     "name": "Vanja Drkusic",
+     "pos": "DEF",
+     "pct": 8,
+     "status": "ok"
+    },
+    {
+     "name": "Jofre Carreras",
+     "pos": "DEL",
+     "pct": 8,
+     "status": "ok"
+    },
+    {
+     "name": "Rafel Bauzà",
+     "pos": "MED",
+     "pct": 8,
+     "status": "ok"
+    },
+    {
+     "name": "Kike García",
+     "pos": "DEL",
+     "pct": 0,
+     "status": "baja"
+    }
+   ],
+   "lineup": null
+  },
+  "9002": {
+   "code": "LEV",
+   "formation": "4-3-3",
+   "players": [
+    {
+     "name": "Mathew Ryan",
+     "pos": "POR",
+     "pct": 90,
+     "status": "ok"
+    },
+    {
+     "name": "Manu Sánchez",
+     "pos": "DEF",
+     "pct": 0,
+     "status": "baja"
+    },
+    {
+     "name": "Jon Ander Olasagasti",
+     "pos": "MED",
+     "pct": 90,
+     "status": "ok"
+    },
+    {
+     "name": "Roger Brugué",
+     "pos": "DEL",
+     "pct": 90,
+     "status": "ok"
+    },
+    {
+     "name": "Iván Romero",
+     "pos": "DEL",
+     "pct": 90,
+     "status": "ok"
+    },
+    {
+     "name": "Adrián de la Fuente",
+     "pos": "DEF",
+     "pct": 75,
+     "status": "ok"
+    },
+    {
+     "name": "Dani Requena",
+     "pos": "MED",
+     "pct": 75,
+     "status": "ok"
+    },
+    {
+     "name": "Thiago Fernández",
+     "pos": "DEL",
+     "pct": 75,
+     "status": "ok"
+    },
+    {
+     "name": "Nacho Pérez",
+     "pos": "DEF",
+     "pct": 50,
+     "status": "ok"
+    },
+    {
+     "name": "Aissa Mandi",
+     "pos": "DEF",
+     "pct": 50,
+     "status": "ok"
+    },
+    {
+     "name": "Ifeanyi Ndukwe",
+     "pos": "DEF",
+     "pct": 50,
+     "status": "ok"
+    },
+    {
+     "name": "Jeremy Toljan",
+     "pos": "DEF",
+     "pct": 0,
+     "status": "baja"
+    },
+    {
+     "name": "Enzo Bardelli",
+     "pos": "MED",
+     "pct": 50,
+     "status": "ok"
+    },
+    {
+     "name": "Oriol Rey",
+     "pos": "MED",
+     "pct": 50,
+     "status": "ok"
+    },
+    {
+     "name": "Karl Etta Eyong",
+     "pos": "DEL",
+     "pct": 50,
+     "status": "ok"
+    },
+    {
+     "name": "Víctor García",
+     "pos": "DEF",
+     "pct": 28,
+     "status": "ok"
+    },
+    {
+     "name": "Hugo Sotelo",
+     "pos": "MED",
+     "pct": 28,
+     "status": "ok"
+    },
+    {
+     "name": "Petar Ratkov",
+     "pos": "DEL",
+     "pct": 14,
+     "status": "duda"
+    },
+    {
+     "name": "Alejandro Primo",
+     "pos": "POR",
+     "pct": 8,
+     "status": "ok"
+    },
+    {
+     "name": "Pablo Cuñat",
+     "pos": "POR",
+     "pct": 8,
+     "status": "ok"
+    },
+    {
+     "name": "Marc Santos",
+     "pos": "DEF",
+     "pct": 8,
+     "status": "ok"
+    },
+    {
+     "name": "Jorge Cabello",
+     "pos": "DEF",
+     "pct": 8,
+     "status": "ok"
+    },
+    {
+     "name": "Axel Tape",
+     "pos": "MED",
+     "pct": 8,
+     "status": "ok"
+    },
+    {
+     "name": "Paco Cortés",
+     "pos": "DEL",
+     "pct": 8,
+     "status": "ok"
+    },
+    {
+     "name": "Yanis Musuayi",
+     "pos": "DEL",
+     "pct": 8,
+     "status": "ok"
+    }
+   ],
+   "lineup": null
+  },
+  "9004": {
+   "code": "DEP",
+   "formation": "4-3-3",
+   "players": [
+    {
+     "name": "Leo Román",
+     "pos": "POR",
+     "pct": 90,
+     "status": "ok"
+    },
+    {
+     "name": "José María Giménez",
+     "pos": "DEF",
+     "pct": 90,
+     "status": "ok"
+    },
+    {
+     "name": "Giacomo Quagliata",
+     "pos": "DEF",
+     "pct": 90,
+     "status": "ok"
+    },
+    {
+     "name": "Mario Soriano",
+     "pos": "MED",
+     "pct": 90,
+     "status": "ok"
+    },
+    {
+     "name": "Lorenzo Amatucci",
+     "pos": "MED",
+     "pct": 90,
+     "status": "ok"
+    },
+    {
+     "name": "Pierre-Emerick Aubameyang",
+     "pos": "DEL",
+     "pct": 90,
+     "status": "ok"
+    },
+    {
+     "name": "Yeremay Hernández",
+     "pos": "DEL",
+     "pct": 90,
+     "status": "ok"
+    },
+    {
+     "name": "Miguel Loureiro",
+     "pos": "DEF",
+     "pct": 75,
+     "status": "ok"
+    },
+    {
+     "name": "Adrià Altimira",
+     "pos": "DEF",
+     "pct": 75,
+     "status": "ok"
+    },
+    {
+     "name": "Marc Casadó",
+     "pos": "MED",
+     "pct": 75,
+     "status": "ok"
+    },
+    {
+     "name": "Luismi Cruz",
+     "pos": "DEL",
+     "pct": 75,
+     "status": "ok"
+    },
+    {
+     "name": "Bil Nsongo",
+     "pos": "DEL",
+     "pct": 75,
+     "status": "ok"
+    },
+    {
+     "name": "Ximo Navarro",
+     "pos": "DEF",
+     "pct": 50,
+     "status": "ok"
+    },
+    {
+     "name": "Bright Ede",
+     "pos": "DEF",
+     "pct": 25,
+     "status": "duda"
+    },
+    {
+     "name": "Diego Villares",
+     "pos": "MED",
+     "pct": 50,
+     "status": "ok"
+    },
+    {
+     "name": "David Mella",
+     "pos": "MED",
+     "pct": 50,
+     "status": "ok"
+    },
+    {
+     "name": "Riki Rodríguez",
+     "pos": "MED",
+     "pct": 28,
+     "status": "ok"
+    },
+    {
+     "name": "Jonathan Asp Jensen",
+     "pos": "MED",
+     "pct": 28,
+     "status": "ok"
+    },
+    {
+     "name": "Zakaria Eddahchouri",
+     "pos": "DEL",
+     "pct": 14,
+     "status": "duda"
+    },
+    {
+     "name": "Adama Traoré",
+     "pos": "DEL",
+     "pct": 28,
+     "status": "ok"
+    },
+    {
+     "name": "Germán Parreño",
+     "pos": "POR",
+     "pct": 8,
+     "status": "ok"
+    },
+    {
+     "name": "Álvaro Fernández",
+     "pos": "POR",
+     "pct": 8,
+     "status": "ok"
+    },
+    {
+     "name": "Angeliño",
+     "pos": "DEF",
+     "pct": 8,
+     "status": "ok"
+    },
+    {
+     "name": "Lucas Noubi",
+     "pos": "DEF",
+     "pct": 8,
+     "status": "ok"
+    },
+    {
+     "name": "Dani Barcia",
+     "pos": "DEF",
+     "pct": 8,
+     "status": "ok"
+    },
+    {
+     "name": "Arnau Comas",
+     "pos": "DEF",
+     "pct": 8,
+     "status": "ok"
+    },
+    {
+     "name": "Noé Carrillo",
+     "pos": "MED",
+     "pct": 8,
+     "status": "ok"
+    },
+    {
+     "name": "Yayo González",
+     "pos": "MED",
+     "pct": 3,
+     "status": "ok"
+    }
+   ],
+   "lineup": null
+  },
+  "9001": {
+   "code": "ELC",
+   "formation": "4-3-3",
+   "players": [
+    {
+     "name": "Víctor Chust",
+     "pos": "DEF",
+     "pct": 90,
+     "status": "ok"
+    },
+    {
+     "name": "Roy Revivo",
+     "pos": "DEF",
+     "pct": 90,
+     "status": "ok"
+    },
+    {
+     "name": "Germán Valera",
+     "pos": "DEL",
+     "pct": 90,
+     "status": "ok"
+    },
+    {
+     "name": "Gonzalo Villar",
+     "pos": "MED",
+     "pct": 90,
+     "status": "ok"
+    },
+    {
+     "name": "Fernando Niño",
+     "pos": "DEL",
+     "pct": 90,
+     "status": "ok"
+    },
+    {
+     "name": "Matías Dituro",
+     "pos": "POR",
+     "pct": 90,
+     "status": "ok"
+    },
+    {
+     "name": "Buba Sangaré",
+     "pos": "DEF",
+     "pct": 75,
+     "status": "ok"
+    },
+    {
+     "name": "Thomas Lemar",
+     "pos": "MED",
+     "pct": 75,
+     "status": "ok"
+    },
+    {
+     "name": "Javi Morcillo",
+     "pos": "MED",
+     "pct": 75,
+     "status": "ok"
+    },
+    {
+     "name": "Lucas Cepeda",
+     "pos": "DEL",
+     "pct": 75,
+     "status": "ok"
+    },
+    {
+     "name": "Federico Redondo",
+     "pos": "MED",
+     "pct": 75,
+     "status": "ok"
+    },
+    {
+     "name": "Pedro Bigas",
+     "pos": "DEF",
+     "pct": 50,
+     "status": "ok"
+    },
+    {
+     "name": "Marc Aguado",
+     "pos": "MED",
+     "pct": 0,
+     "status": "baja"
+    },
+    {
+     "name": "Tete Morente",
+     "pos": "DEL",
+     "pct": 50,
+     "status": "ok"
+    },
+    {
+     "name": "Rubén Sánchez",
+     "pos": "DEF",
+     "pct": 28,
+     "status": "ok"
+    },
+    {
+     "name": "Facundo Buonanotte",
+     "pos": "MED",
+     "pct": 28,
+     "status": "ok"
+    },
+    {
+     "name": "Martim Neto",
+     "pos": "MED",
+     "pct": 28,
+     "status": "ok"
+    },
+    {
+     "name": "Abiel Osorio",
+     "pos": "DEL",
+     "pct": 28,
+     "status": "ok"
+    },
+    {
+     "name": "Alejandro Iturbe",
+     "pos": "POR",
+     "pct": 8,
+     "status": "ok"
+    },
+    {
+     "name": "Matia Barzic",
+     "pos": "DEF",
+     "pct": 8,
+     "status": "ok"
+    },
+    {
+     "name": "Kevin Lomónaco",
+     "pos": "DEF",
+     "pct": 8,
+     "status": "ok"
+    },
+    {
+     "name": "Bambo Diaby",
+     "pos": "DEF",
+     "pct": 8,
+     "status": "ok"
+    },
+    {
+     "name": "Adam Boayar",
+     "pos": "MED",
+     "pct": 0,
+     "status": "baja"
+    },
+    {
+     "name": "Josan Ferrández",
+     "pos": "DEL",
+     "pct": 8,
+     "status": "ok"
+    },
+    {
+     "name": "Ali Houary",
+     "pos": "DEL",
+     "pct": 4,
+     "status": "duda"
+    },
+    {
+     "name": "Grady Diangana",
+     "pos": "DEL",
+     "pct": 8,
+     "status": "ok"
+    },
+    {
+     "name": "Yago Santiago",
+     "pos": "DEL",
+     "pct": 0,
+     "status": "baja"
+    },
+    {
+     "name": "Ezequiel Ponce",
+     "pos": "DEL",
+     "pct": 8,
+     "status": "ok"
+    }
+   ],
+   "lineup": null
+  },
+  "9006": {
+   "code": "RAC",
+   "formation": "4-3-3",
+   "players": [
+    {
+     "name": "Agirrezabala",
+     "pos": "POR",
+     "pct": 90,
+     "status": "ok"
+    },
+    {
+     "name": "Eriksson",
+     "pos": "POR",
+     "pct": 8,
+     "status": "ok"
+    },
+    {
+     "name": "Facu González",
+     "pos": "DEF",
+     "pct": 45,
+     "status": "ok"
+    },
+    {
+     "name": "Jorge Salinas",
+     "pos": "DEF",
+     "pct": 85,
+     "status": "ok"
+    },
+    {
+     "name": "Mantilla",
+     "pos": "DEF",
+     "pct": 85,
+     "status": "ok"
+    },
+    {
+     "name": "Manu Hernando",
+     "pos": "DEF",
+     "pct": 15,
+     "status": "ok"
+    },
+    {
+     "name": "Pedro Felipe",
+     "pos": "DEF",
+     "pct": 45,
+     "status": "ok"
+    },
+    {
+     "name": "Pablo Ramón",
+     "pos": "DEF",
+     "pct": 85,
+     "status": "ok"
+    },
+    {
+     "name": "Aarón Martín",
+     "pos": "DEF",
+     "pct": 15,
+     "status": "ok"
+    },
+    {
+     "name": "Belocian",
+     "pos": "DEF",
+     "pct": 85,
+     "status": "ok"
+    },
+    {
+     "name": "Canales",
+     "pos": "DEL",
+     "pct": 85,
+     "status": "ok"
+    },
+    {
+     "name": "Íñigo Vicente",
+     "pos": "DEL",
+     "pct": 85,
+     "status": "ok"
+    },
+    {
+     "name": "Sainz-Maza",
+     "pos": "MED",
+     "pct": 15,
+     "status": "ok"
+    },
+    {
+     "name": "Maguette Gueye",
+     "pos": "MED",
+     "pct": 45,
+     "status": "ok"
+    },
+    {
+     "name": "Iván Martín",
+     "pos": "MED",
+     "pct": 85,
+     "status": "ok"
+    },
+    {
+     "name": "Prati",
+     "pos": "MED",
+     "pct": 85,
+     "status": "ok"
+    },
+    {
+     "name": "André Almeida",
+     "pos": "MED",
+     "pct": 45,
+     "status": "ok"
+    },
+    {
+     "name": "Pablo García",
+     "pos": "MED",
+     "pct": 60,
+     "status": "ok"
+    },
+    {
+     "name": "Villalibre",
+     "pos": "DEL",
+     "pct": 15,
+     "status": "ok"
+    },
+    {
+     "name": "Andrés Martín",
+     "pos": "DEL",
+     "pct": 70,
+     "status": "ok"
+    },
+    {
+     "name": "Guliashvili",
+     "pos": "DEL",
+     "pct": 15,
+     "status": "ok"
+    },
+    {
+     "name": "Juan Carlos Arana",
+     "pos": "DEL",
+     "pct": 10,
+     "status": "ok"
+    },
+    {
+     "name": "Zabiri",
+     "pos": "DEL",
+     "pct": 75,
+     "status": "ok"
+    },
+    {
+     "name": "Iker Luque",
+     "pos": "DEL",
+     "pct": 40,
+     "status": "ok"
+    }
+   ],
+   "lineup": {
+    "POR": [
+     "Agirrezabala"
+    ],
+    "DEF": [
+     "Jorge Salinas",
+     "Belocian",
+     "Pablo Ramón",
+     "Mantilla"
+    ],
+    "MED": [
+     "Pablo García",
+     "Prati",
+     "Iván Martín"
+    ],
+    "DEL": [
+     "Íñigo Vicente",
+     "Zabiri",
+     "Canales"
+    ]
+   }
+  },
+  "9003": {
+   "code": "MÁL",
+   "formation": "4-3-3",
+   "players": [
+    {
+     "name": "Alfonso Herrero",
+     "pos": "POR",
+     "pct": 90,
+     "status": "ok"
+    },
+    {
+     "name": "Carlos López",
+     "pos": "POR",
+     "pct": 8,
+     "status": "ok"
+    },
+    {
+     "name": "Calero",
+     "pos": "DEF",
+     "pct": 40,
+     "status": "duda"
+    },
+    {
+     "name": "Einar Galilea",
+     "pos": "DEF",
+     "pct": 45,
+     "status": "ok"
+    },
+    {
+     "name": "Diego Murillo",
+     "pos": "DEF",
+     "pct": 0,
+     "status": "baja"
+    },
+    {
+     "name": "Álex Pastor",
+     "pos": "DEF",
+     "pct": 8,
+     "status": "duda"
+    },
+    {
+     "name": "Ángel Recio",
+     "pos": "DEF",
+     "pct": 85,
+     "status": "ok"
+    },
+    {
+     "name": "Rafita Garrido",
+     "pos": "DEF",
+     "pct": 85,
+     "status": "ok"
+    },
+    {
+     "name": "José Salinas",
+     "pos": "DEF",
+     "pct": 45,
+     "status": "ok"
+    },
+    {
+     "name": "Carlos Puga",
+     "pos": "DEF",
+     "pct": 70,
+     "status": "ok"
+    },
+    {
+     "name": "Juan Berrocal",
+     "pos": "DEF",
+     "pct": 15,
+     "status": "ok"
+    },
+    {
+     "name": "Moussa Diarra",
+     "pos": "DEF",
+     "pct": 0,
+     "status": "baja"
+    },
+    {
+     "name": "Aznou",
+     "pos": "DEL",
+     "pct": 60,
+     "status": "ok"
+    },
+    {
+     "name": "Juan Cruz",
+     "pos": "MED",
+     "pct": 45,
+     "status": "ok"
+    },
+    {
+     "name": "Joaquín Muñoz",
+     "pos": "MED",
+     "pct": 45,
+     "status": "ok"
+    },
+    {
+     "name": "Dotor",
+     "pos": "MED",
+     "pct": 85,
+     "status": "ok"
+    },
+    {
+     "name": "Izan Merino",
+     "pos": "MED",
+     "pct": 45,
+     "status": "ok"
+    },
+    {
+     "name": "Ramón Enríquez",
+     "pos": "MED",
+     "pct": 15,
+     "status": "ok"
+    },
+    {
+     "name": "Dani Lorenzo",
+     "pos": "MED",
+     "pct": 85,
+     "status": "ok"
+    },
+    {
+     "name": "Rafa Rodríguez",
+     "pos": "MED",
+     "pct": 15,
+     "status": "ok"
+    },
+    {
+     "name": "Aarón Ochoa",
+     "pos": "MED",
+     "pct": 0,
+     "status": "baja"
+    },
+    {
+     "name": "David Larrubia",
+     "pos": "MED",
+     "pct": 85,
+     "status": "ok"
+    },
+    {
+     "name": "Haitam Abaida",
+     "pos": "MED",
+     "pct": 15,
+     "status": "ok"
+    },
+    {
+     "name": "Pablo Martínez",
+     "pos": "MED",
+     "pct": 45,
+     "status": "ok"
+    },
+    {
+     "name": "Cajuste",
+     "pos": "MED",
+     "pct": 20,
+     "status": "duda"
+    },
+    {
+     "name": "Lobete",
+     "pos": "DEL",
+     "pct": 0,
+     "status": "baja"
+    },
+    {
+     "name": "Adrián Niño",
+     "pos": "DEL",
+     "pct": 85,
+     "status": "ok"
+    },
+    {
+     "name": "Chupe",
+     "pos": "DEL",
+     "pct": 85,
+     "status": "ok"
+    },
+    {
+     "name": "Eneko Jauregi",
+     "pos": "DEL",
+     "pct": 15,
+     "status": "ok"
+    }
+   ],
+   "lineup": {
+    "POR": [
+     "Alfonso Herrero"
+    ],
+    "DEF": [
+     "Rafita Garrido",
+     "Ángel Recio",
+     "Calero",
+     "Carlos Puga"
+    ],
+    "MED": [
+     "Dotor",
+     "Dani Lorenzo",
+     "David Larrubia"
+    ],
+    "DEL": [
+     "Aznou",
+     "Adrián Niño",
+     "Chupe"
+    ]
+   }
+  }
+ }
+}

@@ -72,6 +72,7 @@ export function validateManual(input) {
       id,
       name,
       code: str(t.code, 4).toUpperCase() || name.slice(0, 3).toUpperCase(),
+      apiId: /^\d{1,6}$/.test(String(t.apiId ?? '')) ? String(t.apiId) : undefined,
       rank: intIn(t.rank, 1, 60, 10),
       formation: FORMATIONS.includes(t.formation) ? t.formation : '4-3-3',
       lineup: t.lineup && typeof t.lineup === 'object' ? t.lineup : null
@@ -181,7 +182,7 @@ export function manualToLiga(m) {
       .map(x => {
         const home = x.home === t.id;
         const rival = home ? x.away : x.home;
-        return [x.date, name[rival], home ? 'Casa' : 'Fuera', difficulty(strength(rival))];
+        return [x.date, name[rival], home ? 'Casa' : 'Fuera', difficulty(strength(rival)), rival];
       });
     const L = t.lineup;
     return { id: t.id, name: t.name, code: t.code, next, players, lineup: L && L.players.length === 11 ? { formation: t.formation, players: L.players } : null };

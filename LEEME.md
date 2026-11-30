@@ -74,3 +74,24 @@ El plan gratuito permite 100 al día y unas 10 por minuto. El servidor espera en
 - **Fotos:** si el proveedor las ofrece, se muestran; si no, queda una cara ilustrada.
 - **Calendario 2026-27:** comprueba que lo importado coincide con el oficial de LaLiga.
 - **Servidor:** para que otras personas la vean, hay que alojarla en un servidor que esté siempre encendido. Protege el panel con una clave larga y, si lo alojas, usa HTTPS.
+
+## Tema claro / oscuro
+
+La web es **clara por defecto**; el botón de la luna/sol de la cabecera cambia a oscuro y se recuerda en ese navegador (`public/theme.js`).
+Todos los colores están en `public/brand.css`: `--accent` (verde para texto), `--accent-fill` (verde neón de la marca para botones) y el resto de variables, una vez para el tema claro y otra para el oscuro.
+El logo lleva siempre su fondo oscuro para verse bien en ambos temas.
+
+## Cargar plantillas que faltan
+
+`data/squads-2026-27.json` trae las plantillas de Elche, Levante, Málaga, Deportivo, Espanyol y Racing, con un porcentaje de titular **estimado** a partir de la jerarquía de titulares publicada (Clave 90 · Importante 75 · Rotación 50 · Revulsivo 28 · Reserva 8). Para añadirlas a tus datos:
+
+    npm run cargar-plantillas
+
+Solo rellena los equipos que no tienen jugadores, hace copia de seguridad antes y se puede ejecutar más veces sin duplicar nada. Después reinicia el servidor y ajusta los porcentajes y lesionados en el panel. Racing y Málaga se basan en guías anteriores (septiembre/octubre): son los que más conviene revisar.
+
+## Juego: reglas v2 (capitán, rareza, duelos)
+- **Reglas por liga** (`leagues.rules`): las ligas existentes se quedan en `v1` y no cambian de puntos; las nuevas nacen en `v2`. El creador puede pasar su liga a v2 desde la propia pantalla de la liga (`POST /api/game/leagues/:id/rules`).
+- **Once v2:** 1 punto por acierto, +3 con 10 y +5 con 11 (16 máx.). **Resultado:** 10 por club. **Rareza:** +5 si aciertas un resultado que acertó <25% de los votantes (mín. 5 votantes). **Capitán:** un club por jornada, ×2 (`PUT /api/game/leagues/:id/captain`), editable hasta que empiece su partido.
+- **Duelos:** `GET /api/game/leagues/:id/duels`. Emparejamiento round-robin determinista (`src/duels.js`), 3/1/0 y 1 por descanso; solo cuentan jornadas completas.
+- **Simulación:** `node src/simulate.js 300 20` compara v1 y v2 (correlación habilidad–puntos, prob. de que el mejor gane la liga, victorias del mejor en duelos).
+- Tests: `npm test` (29).

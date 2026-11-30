@@ -1,0 +1,351 @@
+import crypto from 'node:crypto';
+import { db, tx } from './db.js';
+import { loadManual } from './manual.js';
+import { scoreClubMatch, coinsFromPoints, maxForRound, maxForRoundV2, actualResult } from './scoring.js';
+import { pairings, duelOutcome, DUEL_BYE } from './duels.js';
+
+export class GameError extends Error {
+  constructor(status, message) { super(message); this.status = status; }
+}
+const fail = (status, msg) => { throw new GameError(status, msg); };
+
+// Los datos de equipos y plantillas salen del panel de admin; en los tests se sustituye
+export const deps = { manual: () => loadManual(), now: () => new Date() };
+const manual = () => deps.manual() || fail(503, 'Todavía no hay datos de la liga');
+const nowIso = () => deps.now().toISOString();
+
+// ---------- Partidos ----------
+// Copia el calendario del panel de admin a la base de datos. Se llama al arrancar y tras cada cambio.
+export function syncMatches(m = deps.manual()) {
+  if (!m) return 0;
+  const up = db.prepare(`INSERT INTO matches (id, round, kickoff, home, away, gh, ga) VALUES (?,?,?,?,?,?,?)
+    ON CONFLICT(id) DO UPDATE SET round=excluded.round, kickoff=excluded.kickoff, gh=excluded.gh, ga=excluded.ga`);
+  let n = 0;
+  tx(() => {
+    for (const x of m.matches || []) {
+      const gh = Number.isInteger(x.gh) && Number.isInteger(x.ga) ? x.gh : null;
+      const ga = gh === null ? null : x.ga;
+      up.run(`${x.home}-${x.away}`, x.round ?? null, x.date ?? null, String(x.home), String(x.away), gh, ga);
+      n++;
+    }
+  });
+  return n;
+}
+
+const matchRow = id => db.prepare('SELECT * FROM matches WHERE id=?').get(id) || fail(404, 'Partido no encontrado');
+// Se bloquea al comenzar el partido. Un aplazado sin fecha o con fecha futura sigue editable.
+const isLocked = m => (m.kickoff ? deps.now() >= new Date(m.kickoff) : false) || m.gh !== null;
+
+function squadOf(teamId) {
+  return manual().players.filter(p => p.team === String(teamId));
+}
+function cleanLineup(ids, teamId) {
+  if (!Array.isArray(ids) || ids.length !== 11) fail(400, 'La alineación debe tener 11 jugadores');
+  const list = ids.map(String);
+  if (new Set(list).size !== 11) fail(400, 'Hay jugadores repetidos');
+  const squad = new Set(squadOf(teamId).map(p => p.id));
+  if (list.some(id => !squad.has(id))) fail(400, 'Hay jugadores que no son de ese equipo');
+  return list;
+}
+
+// Datos públicos que necesita la interfaz: equipos, jornadas y la jornada en curso
+export function meta() {
+  const m = manual();
+  const rounds = db.prepare('SELECT DISTINCT round FROM matches WHERE round IS NOT NULL ORDER BY round').all().map(r => r.round);
+  const next = db.prepare('SELECT round FROM matches WHERE gh IS NULL AND kickoff >= ? ORDER BY kickoff LIMIT 1').get(new Date(deps.now().getTime() - 3 * 36e5).toISOString());
+  return { season: m.season || '', teams: m.teams.map(t => ({ id: t.id, name: t.name, code: t.code })), rounds, currentRound: next?.round || rounds[rounds.length - 1] || 1 };
+}
+
+// ---------- Cuentas ----------
+const hashPass = (pw, salt = crypto.randomBytes(16).toString('hex')) => `${salt}:${crypto.scryptSync(pw, salt, 64).toString('hex')}`;
+function checkPass(pw, stored) {
+  const [salt, hash] = stored.split(':');
+  const a = Buffer.from(hash, 'hex');
+  const b = crypto.scryptSync(pw, salt, 64);
+  return a.length === b.length && crypto.timingSafeEqual(a, b);
+}
+const sha = s => crypto.createHash('sha256').update(s).digest('hex');
+
+function newSession(userId) {
+  const token = crypto.randomBytes(32).toString('base64url');
+  const exp = new Date(deps.now().getTime() + 30 * 864e5).toISOString();
+  db.prepare('INSERT INTO sessions (token_hash, expires_at, user_id) VALUES (?,?,?)').run(sha(token), exp, userId);
+  return token;
+}
+
+export function register({ email, name, password }) {
+  email = String(email || '').trim().toLowerCase();
+  name = String(name || '').trim();
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || email.length > 120) fail(400, 'Email no válido');
+  if (name.length < 2 || name.length > 30) fail(400, 'El nombre debe tener entre 2 y 30 caracteres');
+  if (typeof password !== 'string' || password.length < 8 || password.length > 200) fail(400, 'La contraseña debe tener al menos 8 caracteres');
+  if (db.prepare('SELECT 1 FROM users WHERE email=?').get(email)) fail(409, 'Ya existe una cuenta con ese email');
+  const r = db.prepare('INSERT INTO users (email, name, pass_hash, created_at) VALUES (?,?,?,?)').run(email, name, hashPass(password), nowIso());
+  const id = Number(r.lastInsertRowid);
+  return { token: newSession(id), user: { id, name, email } };
+}
+
+export function login({ email, password }) {
+  const u = db.prepare('SELECT * FROM users WHERE email=?').get(String(email || '').trim().toLowerCase());
+  // Se calcula el hash aunque el usuario no exista, para no revelar qué emails tienen cuenta
+  const ok = checkPass(String(password || ''), u ? u.pass_hash : hashPass('x'));
+  if (!u || !ok) fail(401, 'Email o contraseña incorrectos');
+  return { token: newSession(u.id), user: { id: u.id, name: u.name, email: u.email } };
+}
+
+export function userFromToken(token) {
+  if (!token) return null;
+  const s = db.prepare('SELECT u.id, u.name, u.email, s.expires_at FROM sessions s JOIN users u ON u.id=s.user_id WHERE s.token_hash=?').get(sha(token));
+  if (!s || s.expires_at < nowIso()) return null;
+  return { id: s.id, name: s.name, email: s.email };
+}
+
+export function logout(token) {
+  db.prepare('DELETE FROM sessions WHERE token_hash=?').run(sha(token || ''));
+}
+
+// ---------- Ligas ----------
+const CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; // sin 0/O/1/I para evitar confusiones
+const newCode = () => Array.from(crypto.randomBytes(6), b => CODE_CHARS[b % CODE_CHARS.length]).join('');
+
+function cleanClubs(clubs) {
+  if (!Array.isArray(clubs) || clubs.length !== 5) fail(400, 'Hay que elegir exactamente 5 clubes');
+  const ids = clubs.map(String);
+  if (new Set(ids).size !== 5) fail(400, 'Hay clubes repetidos');
+  const known = new Set(manual().teams.map(t => t.id));
+  if (ids.some(id => !known.has(id))) fail(400, 'Hay clubes que no existen');
+  return ids;
+}
+
+function addMember(leagueId, userId, clubs) {
+  db.prepare('INSERT INTO league_members (league_id, user_id, joined_at) VALUES (?,?,?)').run(leagueId, userId, nowIso());
+  const ins = db.prepare('INSERT INTO league_clubs (league_id, user_id, team_id) VALUES (?,?,?)');
+  for (const c of clubs) ins.run(leagueId, userId, c);
+}
+
+export function createLeague(userId, { name, clubs }, { rules = 'v2' } = {}) {
+  name = String(name || '').trim();
+  if (name.length < 2 || name.length > 40) fail(400, 'El nombre de la liga debe tener entre 2 y 40 caracteres');
+  const ids = cleanClubs(clubs);
+  return tx(() => {
+    let code;
+    do code = newCode(); while (db.prepare('SELECT 1 FROM leagues WHERE code=?').get(code));
+    const r = db.prepare('INSERT INTO leagues (name, code, owner_id, season, created_at, rules) VALUES (?,?,?,?,?,?)').run(name, code, userId, manual().season || '', nowIso(), rules);
+    const id = Number(r.lastInsertRowid);
+    addMember(id, userId, ids);
+    return { id, name, code };
+  });
+}
+
+export function joinLeague(userId, { code, clubs }) {
+  const league = db.prepare('SELECT * FROM leagues WHERE code=?').get(String(code || '').trim().toUpperCase());
+  if (!league) fail(404, 'Código de liga no válido');
+  if (db.prepare('SELECT 1 FROM league_members WHERE league_id=? AND user_id=?').get(league.id, userId)) fail(409, 'Ya estás en esta liga');
+  const ids = cleanClubs(clubs);
+  tx(() => addMember(league.id, userId, ids));
+  return { id: league.id, name: league.name };
+}
+
+export function myLeagues(userId) {
+  return db.prepare(`SELECT l.id, l.name, l.code, l.season, l.rules, (l.owner_id = ?) AS owner,
+      (SELECT COUNT(*) FROM league_members WHERE league_id=l.id) AS members
+    FROM leagues l JOIN league_members m ON m.league_id=l.id WHERE m.user_id=? ORDER BY l.id`).all(userId, userId)
+    .map(l => ({ ...l, owner: !!l.owner, clubs: db.prepare('SELECT team_id FROM league_clubs WHERE league_id=? AND user_id=?').all(l.id, userId).map(c => c.team_id) }));
+}
+
+function requireMember(leagueId, userId) {
+  if (!db.prepare('SELECT 1 FROM league_members WHERE league_id=? AND user_id=?').get(leagueId, userId)) fail(403, 'No perteneces a esta liga');
+}
+
+// ---------- Predicciones ----------
+export function savePrediction(userId, { matchId, teamId, pick, lineup }) {
+  const m = matchRow(matchId);
+  if (isLocked(m)) fail(423, 'El partido ya ha comenzado: las predicciones están bloqueadas');
+  if (pick === undefined && lineup === undefined) fail(400, 'No hay nada que guardar');
+  tx(() => {
+    if (pick !== undefined) {
+      if (!['1', 'X', '2'].includes(pick)) fail(400, 'El resultado debe ser 1, X o 2');
+      db.prepare(`INSERT INTO result_picks (user_id, match_id, pick, updated_at) VALUES (?,?,?,?)
+        ON CONFLICT(user_id, match_id) DO UPDATE SET pick=excluded.pick, updated_at=excluded.updated_at`).run(userId, matchId, pick, nowIso());
+    }
+    if (lineup !== undefined) {
+      if (![m.home, m.away].includes(String(teamId))) fail(400, 'Ese equipo no juega este partido');
+      const ids = cleanLineup(lineup, teamId);
+      db.prepare(`INSERT INTO lineup_picks (user_id, match_id, team_id, players, updated_at) VALUES (?,?,?,?,?)
+        ON CONFLICT(user_id, match_id, team_id) DO UPDATE SET players=excluded.players, updated_at=excluded.updated_at`).run(userId, matchId, String(teamId), JSON.stringify(ids), nowIso());
+    }
+  });
+  return { ok: true };
+}
+
+// Alineación comunitaria: los 11 más votados. Sin votos, parte de la alineación del panel de admin.
+export function communityLineup(matchId, teamId) {
+  matchRow(matchId);
+  const rows = db.prepare('SELECT players FROM lineup_picks WHERE match_id=? AND team_id=?').all(matchId, String(teamId));
+  const squad = squadOf(teamId);
+  const pct = new Map(squad.map(p => [p.id, p.pct || 0]));
+  const votes = new Map();
+  for (const r of rows) for (const id of JSON.parse(r.players)) votes.set(id, (votes.get(id) || 0) + 1);
+  if (!rows.length) {
+    const t = manual().teams.find(t => t.id === String(teamId));
+    const set = t?.lineup?.players?.length === 11 ? t.lineup.players.map(p => p.id) : [...squad].sort((a, b) => (b.pct || 0) - (a.pct || 0)).slice(0, 11).map(p => p.id);
+    return { voters: 0, source: 'suggested', lineup: set, votes: {} };
+  }
+  const top = [...votes.entries()].sort((a, b) => b[1] - a[1] || (pct.get(b[0]) || 0) - (pct.get(a[0]) || 0)).slice(0, 11).map(([id]) => id);
+  return { voters: rows.length, source: 'community', lineup: top, votes: Object.fromEntries(votes) };
+}
+
+// ---------- Alineaciones oficiales (admin) ----------
+export function setOfficialLineup(matchId, teamId, players) {
+  const m = matchRow(matchId);
+  if (![m.home, m.away].includes(String(teamId))) fail(400, 'Ese equipo no juega este partido');
+  const ids = cleanLineup(players, teamId);
+  db.prepare(`INSERT INTO official_lineups (match_id, team_id, players) VALUES (?,?,?)
+    ON CONFLICT(match_id, team_id) DO UPDATE SET players=excluded.players`).run(matchId, String(teamId), JSON.stringify(ids));
+  return { ok: true };
+}
+
+// ---------- Puntuación ----------
+// Los puntos se calculan al consultar, a partir de los datos: nunca quedan desfasados si se corrige un resultado.
+function clubMatches(clubs) {
+  const marks = clubs.map(() => '?').join(',');
+  return db.prepare(`SELECT * FROM matches WHERE home IN (${marks}) OR away IN (${marks}) ORDER BY round, kickoff`).all(...clubs, ...clubs);
+}
+
+const leagueRules = leagueId => db.prepare('SELECT rules FROM leagues WHERE id=?').get(leagueId)?.rules || 'v1';
+const myClubs = (leagueId, userId) => db.prepare('SELECT team_id FROM league_clubs WHERE league_id=? AND user_id=?').all(leagueId, userId).map(c => c.team_id);
+
+// Qué parte de los votantes eligió cada resultado en un partido (para el bonus por acertar lo que pocos aciertan)
+function resultShare(matchId, actual) {
+  const rows = db.prepare('SELECT pick, COUNT(*) AS n FROM result_picks WHERE match_id=? GROUP BY pick').all(matchId);
+  const voters = rows.reduce((a, r) => a + r.n, 0);
+  const hit = rows.find(r => r.pick === actual)?.n || 0;
+  return { voters, share: voters ? hit / voters : 0 };
+}
+
+export function scoreUserInLeague(userId, leagueId, opts = {}) {
+  const clubs = myClubs(leagueId, userId);
+  const rules = leagueRules(leagueId);
+  const caps = new Map(db.prepare('SELECT round, team_id FROM captains WHERE league_id=? AND user_id=?').all(leagueId, userId).map(c => [c.round, c.team_id]));
+  const entries = [];
+  for (const m of clubMatches(clubs)) {
+    if (m.gh === null) continue; // aplazado o sin jugar: no puntúa hasta que se juegue
+    const pick = db.prepare('SELECT pick FROM result_picks WHERE user_id=? AND match_id=?').get(userId, m.id)?.pick || null;
+    const rarity = resultShare(m.id, actualResult(m.gh, m.ga));
+    for (const teamId of [m.home, m.away].filter(t => clubs.includes(t))) {
+      const lp = db.prepare('SELECT players FROM lineup_picks WHERE user_id=? AND match_id=? AND team_id=?').get(userId, m.id, teamId);
+      const off = db.prepare('SELECT players FROM official_lineups WHERE match_id=? AND team_id=?').get(m.id, teamId);
+      const s = scoreClubMatch({ pick, lineup: lp ? JSON.parse(lp.players) : null, official: off ? JSON.parse(off.players) : null, gh: m.gh, ga: m.ga },
+        { ...opts, rules, captain: caps.get(m.round) === teamId, rarity });
+      entries.push({ matchId: m.id, round: m.round, teamId, ...s });
+    }
+  }
+  const points = entries.reduce((a, e) => a + e.total, 0);
+  return { points, coins: coinsFromPoints(points), entries, rules };
+}
+
+export function leagueRanking(userId, leagueId, opts = {}) {
+  requireMember(leagueId, userId);
+  const members = db.prepare('SELECT u.id, u.name FROM league_members m JOIN users u ON u.id=m.user_id WHERE m.league_id=?').all(leagueId);
+  return members
+    .map(u => { const s = scoreUserInLeague(u.id, leagueId, opts); return { userId: u.id, name: u.name, points: s.points, coins: s.coins.earned, rounds: new Set(s.entries.map(e => e.round)).size }; })
+    .sort((a, b) => b.points - a.points || a.name.localeCompare(b.name))
+    .map((r, i) => ({ pos: i + 1, ...r }));
+}
+
+// ---------- Reglas, capitán y duelos ----------
+// El creador puede pasar su liga a las reglas nuevas (o volver a las antiguas). Los puntos se recalculan al consultar.
+export function setLeagueRules(userId, leagueId, rules) {
+  const l = db.prepare('SELECT owner_id FROM leagues WHERE id=?').get(leagueId) || fail(404, 'Liga no encontrada');
+  if (l.owner_id !== userId) fail(403, 'Solo el creador de la liga puede cambiar las reglas');
+  if (!['v1', 'v2'].includes(rules)) fail(400, 'Reglas no válidas');
+  db.prepare('UPDATE leagues SET rules=? WHERE id=?').run(rules, leagueId);
+  return { ok: true, rules };
+}
+
+// Capitán: un club por jornada cuyo partido puntúa doble. Se puede cambiar mientras ni el actual ni el nuevo hayan empezado.
+export function setCaptain(userId, leagueId, round, teamId) {
+  requireMember(leagueId, userId);
+  if (leagueRules(leagueId) !== 'v2') fail(400, 'Esta liga usa las reglas antiguas: no hay capitán');
+  round = Number(round); teamId = String(teamId);
+  if (!myClubs(leagueId, userId).includes(teamId)) fail(400, 'Ese club no es uno de tus 5 en esta liga');
+  const ofRound = t => clubMatches([t]).filter(m => m.round === round && (m.home === t || m.away === t));
+  const ms = ofRound(teamId);
+  if (!ms.length) fail(400, 'Ese club no juega en esta jornada');
+  if (ms.some(isLocked)) fail(423, 'El partido de ese club ya ha comenzado');
+  const cur = db.prepare('SELECT team_id FROM captains WHERE league_id=? AND user_id=? AND round=?').get(leagueId, userId, round);
+  if (cur && cur.team_id !== teamId && ofRound(cur.team_id).some(isLocked)) fail(423, 'Tu capitán actual ya ha empezado a jugar: no se puede cambiar');
+  db.prepare(`INSERT INTO captains (league_id, user_id, round, team_id) VALUES (?,?,?,?)
+    ON CONFLICT(league_id, user_id, round) DO UPDATE SET team_id=excluded.team_id`).run(leagueId, userId, round, teamId);
+  return { ok: true, round, teamId };
+}
+
+// Duelos: en cada jornada empezada, los participantes que ya estaban en la liga se emparejan y gana quien suma más
+// puntos esa jornada (3 por victoria, 1 por empate, 1 si descansa). Cuenta para la tabla solo cuando la jornada
+// está completa; mientras tanto se enseña como provisional.
+export function leagueDuels(userId, leagueId) {
+  requireMember(leagueId, userId);
+  const members = db.prepare('SELECT u.id, u.name, m.joined_at FROM league_members m JOIN users u ON u.id=m.user_id WHERE m.league_id=? ORDER BY u.id').all(leagueId);
+  const scores = new Map(members.map(u => [u.id, scoreUserInLeague(u.id, leagueId)]));
+  const roundPts = (uid, r) => scores.get(uid).entries.filter(e => e.round === r).reduce((a, e) => a + e.total, 0);
+  const allClubs = [...new Set(members.flatMap(u => myClubs(leagueId, u.id)))];
+  const all = allClubs.length ? clubMatches(allClubs) : [];
+  const nowMs = deps.now().getTime();
+  const name = Object.fromEntries(members.map(u => [u.id, u.name]));
+  const table = Object.fromEntries(members.map(u => [u.id, { userId: u.id, name: u.name, duelPts: 0, w: 0, d: 0, l: 0, byes: 0, points: scores.get(u.id).points }]));
+  const rounds = [];
+
+  for (const r of [...new Set(all.map(m => m.round).filter(Boolean))].sort((a, b) => a - b)) {
+    const ms = all.filter(m => m.round === r);
+    const first = ms.map(m => m.kickoff).filter(Boolean).sort()[0];
+    if (!first || new Date(first).getTime() > nowMs) continue; // la jornada aún no ha empezado
+    const eligible = members.filter(u => u.joined_at <= first).map(u => u.id);
+    if (eligible.length < 2) continue;
+    const final = ms.every(m => m.gh !== null);
+    const duels = pairings(eligible, r).map(([a, b]) => {
+      const pa = roundPts(a, r), pb = b === null ? null : roundPts(b, r);
+      if (b === null) {
+        if (final) { table[a].duelPts += DUEL_BYE; table[a].byes++; }
+        return { a: { userId: a, name: name[a], points: pa }, b: null, winner: null };
+      }
+      const o = duelOutcome(pa, pb);
+      if (final) {
+        table[a].duelPts += o.a; table[b].duelPts += o.b;
+        if (o.winner === 'a') { table[a].w++; table[b].l++; } else if (o.winner === 'b') { table[b].w++; table[a].l++; } else { table[a].d++; table[b].d++; }
+      }
+      return { a: { userId: a, name: name[a], points: pa }, b: { userId: b, name: name[b], points: pb }, winner: o.winner === 'a' ? a : o.winner === 'b' ? b : null };
+    });
+    rounds.push({ round: r, final, duels });
+  }
+  const rows = Object.values(table).sort((x, y) => y.duelPts - x.duelPts || y.points - x.points || x.name.localeCompare(y.name)).map((r, i) => ({ pos: i + 1, ...r }));
+  return { table: rows, rounds: rounds.reverse() };
+}
+
+// Jornada del usuario en una liga: sus clubes que juegan, sus predicciones y si siguen abiertas
+export function roundView(userId, leagueId, round) {
+  requireMember(leagueId, userId);
+  const clubs = myClubs(leagueId, userId);
+  const rules = leagueRules(leagueId);
+  const cap = db.prepare('SELECT team_id FROM captains WHERE league_id=? AND user_id=? AND round=?').get(leagueId, userId, Number(round))?.team_id || null;
+  const matches = clubMatches(clubs).filter(m => m.round === Number(round));
+  const names = Object.fromEntries(manual().teams.map(t => [t.id, t.name]));
+  const out = matches.map(m => {
+    const pick = db.prepare('SELECT pick FROM result_picks WHERE user_id=? AND match_id=?').get(userId, m.id)?.pick || null;
+    const rarity = m.gh === null ? null : resultShare(m.id, actualResult(m.gh, m.ga));
+    return {
+      matchId: m.id, kickoff: m.kickoff, locked: isLocked(m), played: m.gh !== null, score: m.gh === null ? null : [m.gh, m.ga], actual: actualResult(m.gh, m.ga),
+      home: { id: m.home, name: names[m.home] }, away: { id: m.away, name: names[m.away] }, pick,
+      clubs: [m.home, m.away].filter(t => clubs.includes(t)).map(t => {
+        const lp = db.prepare('SELECT players FROM lineup_picks WHERE user_id=? AND match_id=? AND team_id=?').get(userId, m.id, t);
+        const lineup = lp ? JSON.parse(lp.players) : null;
+        // La alineación oficial solo se enseña cuando el partido ya está cerrado: antes sería una ventaja injusta
+        const off = isLocked(m) ? db.prepare('SELECT players FROM official_lineups WHERE match_id=? AND team_id=?').get(m.id, t) : null;
+        const official = off ? JSON.parse(off.players) : null;
+        const scored = m.gh === null ? null : scoreClubMatch({ pick, lineup, official, gh: m.gh, ga: m.ga }, { rules, captain: cap === t, rarity });
+        return { teamId: t, lineup, official, scored, captain: cap === t };
+      })
+    };
+  });
+  const clubsPlaying = new Set(out.flatMap(m => m.clubs.map(c => c.teamId))).size;
+  return { round: Number(round), rules, captain: cap, clubsPlaying, maxPoints: rules === 'v2' ? maxForRoundV2(clubsPlaying) : maxForRound(clubsPlaying), matches: out };
+}

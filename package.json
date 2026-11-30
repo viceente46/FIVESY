@@ -6,9 +6,11 @@
   "description": "Probabilidad de titular de cada jugador de Primera División y próximos partidos",
   "scripts": {
     "start": "node src/server.js",
-    "sync": "node src/sync.js"
+    "sync": "node src/sync.js",
+    "cargar-plantillas": "node src/load-squads.js",
+    "test": "node --test test/*.test.js"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=22"
   }
 }

@@ -6,7 +6,12 @@ import { cfg, ROOT, DATA } from './config.js';
 import { readJson, writeJson } from './store.js';
 import { sync } from './sync.js';
 import { syncCalendar, readStatus, writeStatus, autoHours } from './calendar.js';
-import { loadManual, saveManual, validateManual, seedFromApi, manualToLiga, listBackups, makeBackup, restoreBackup } from './manual.js';
+import { handleGame } from './game-api.js';
+import { renderPage } from './pages.js';
+import { serveImage } from './images.js';
+import { quiniela } from './quiniela.js';
+import { syncMatches } from './game.js';
+import { loadManual, saveManual, validateManual, seedFromApi, manualToLiga, listBackups, makeBackup, restoreBackup, MANUAL } from './manual.js';
 
 const PUBLIC = path.join(ROOT, 'public');
 const LIGA = path.join(DATA, 'liga.json');
@@ -19,7 +24,8 @@ const TYPES = {
   '.css': 'text/css; charset=utf-8',
   '.svg': 'image/svg+xml',
   '.png': 'image/png',
-  '.ico': 'image/x-icon'
+  '.ico': 'image/x-icon',
+  '.webmanifest': 'application/manifest+json'
 };
 
 function send(res, code, body, type = 'application/json; charset=utf-8') {
@@ -55,6 +61,23 @@ function readBody(req, limit = 10_000) {
   });
 }
 
+// Identificador real del CDN de cada equipo y jugador de la liga (y así /img no sirve de proxy de cualquier número)
+let idsCache = { mtime: -1, t: new Map(), p: new Map() };
+function resolveImage(kind, id) {
+  try {
+    const mtime = fs.statSync(MANUAL).mtimeMs;
+    if (mtime !== idsCache.mtime) {
+      const m = readJson(MANUAL, { teams: [], players: [] });
+      idsCache = {
+        mtime,
+        t: new Map((m.teams || []).map(t => [t.id, t.apiId || (Number(t.id) < 9000 ? t.id : null)])),
+        p: new Map((m.players || []).map(p => [p.id, (p.photo || '').match(/\/players\/(\d{1,9})\.png/)?.[1] || null]))
+      };
+    }
+    return idsCache[kind].get(id) || null;
+  } catch { return id; } // sin datos manuales (modo API) se usa el identificador tal cual
+}
+
 const text = (v, max) => (typeof v === 'string' && v.trim().length > 0 && v.length <= max ? v.trim() : null);
 
 let syncing = false;
@@ -65,7 +88,7 @@ async function runCalendarSync(apply) {
     const manual = loadManual();
     if (!manual) return { ok: false, message: 'Todavía no hay datos manuales', rounds: [], at: new Date().toISOString() };
     const { report, changed } = await syncCalendar(manual, { apply });
-    if (changed) { makeBackup(true); saveManual(validateManual(manual)); }
+    if (changed) { makeBackup(true); const doc = validateManual(manual); saveManual(doc); syncMatches(doc); }
     if (apply) writeStatus(report);
     return report;
   } catch (e) {
@@ -90,6 +113,14 @@ const server = http.createServer(async (req, res) => {
       return send(res, 200, { updatedAt: liga.updatedAt, teams: liga.teams, calendar: liga.calendar || [], standings: liga.standings || [], alerts, overrides: readJson(OVERRIDES, {}) });
     }
 
+    if (req.method === 'GET' && url.pathname === '/api/quiniela') {
+      const manual = loadManual();
+      if (!manual) return send(res, 503, { error: 'La quiniela necesita los datos del panel de administración' });
+      return send(res, 200, quiniela(manual, Number(url.searchParams.get('round'))));
+    }
+
+    if (url.pathname.startsWith('/api/game/') && await handleGame(req, res, url, { isAdmin })) return;
+
     // ---- Panel de administración ----
     if (url.pathname === '/api/admin/manual' && req.method === 'GET') {
       if (!isAdmin(req)) return send(res, 401, { error: 'No autorizado' });
@@ -110,6 +141,7 @@ const server = http.createServer(async (req, res) => {
       }
       makeBackup();
       saveManual(doc);
+      syncMatches(doc);
       return send(res, 200, { ok: true, updatedAt: doc.updatedAt });
     }
 
@@ -197,8 +229,15 @@ const server = http.createServer(async (req, res) => {
       return send(res, 200, alert);
     }
 
+    if (req.method === 'GET' && url.pathname.startsWith('/img/') && await serveImage(res, url.pathname, resolveImage)) return;
+
     if (req.method === 'GET') {
-      const rel = url.pathname === '/' ? '/index.html' : decodeURIComponent(url.pathname);
+      const page = renderPage(url.pathname, loadManual());
+      if (page) {
+        if (page.location) { res.writeHead(page.status, { Location: page.location }); return res.end(); }
+        return send(res, page.status, page.body, page.type);
+      }
+      const rel = url.pathname === '/' ? '/index.html' : url.pathname === '/jugar' ? '/jugar.html' : decodeURIComponent(url.pathname);
       const file = path.join(PUBLIC, rel);
       if (!file.startsWith(PUBLIC + path.sep)) return send(res, 403, 'Prohibido', 'text/plain; charset=utf-8');
       if (!fs.existsSync(file) || !fs.statSync(file).isFile()) return send(res, 404, 'No encontrado', 'text/plain; charset=utf-8');
@@ -212,8 +251,10 @@ const server = http.createServer(async (req, res) => {
   }
 });
 
+try { syncMatches(); } catch (e) { console.error('[juego] no se pudo sincronizar el calendario', e.message); }
+
 server.listen(cfg.port, () => {
-  console.log(`Fantasy Liga en http://localhost:${cfg.port}`);
+  console.log(`Fivesy en http://localhost:${cfg.port}`);
   if (!cfg.adminToken) console.log('Aviso: sin ADMIN_TOKEN no se pueden hacer ajustes ni publicar novedades.');
 });
 
