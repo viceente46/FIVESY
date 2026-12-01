@@ -95,3 +95,23 @@ Solo rellena los equipos que no tienen jugadores, hace copia de seguridad antes 
 - **Duelos:** `GET /api/game/leagues/:id/duels`. Emparejamiento round-robin determinista (`src/duels.js`), 3/1/0 y 1 por descanso; solo cuentan jornadas completas.
 - **Simulación:** `node src/simulate.js 300 20` compara v1 y v2 (correlación habilidad–puntos, prob. de que el mejor gane la liga, victorias del mejor en duelos).
 - Tests: `npm test` (29).
+
+## Copa del Rey en el juego
+- `data/copa.json` (rondas 2–7, rivales con id 9101+, partidos con fecha en UTC). El juego lo lee solo: al cambiar el archivo se actualiza sin reiniciar.
+- En la pestaña **Jornada** hay un selector **Liga | Copa del Rey**; se abre por defecto la competición del próximo partido. Cada liga sigue con sus 5 clubes: en cada ronda de Copa puntúan solo los que juegan y se avisa de los que descansan. Capitán, duelos y rareza funcionan igual.
+- El 1/X/2 es el resultado a los **90 minutos**.
+- Resultado: `PUT /api/game/admin/copa/ID` con `{"gh":0,"ga":2}` (cabecera de admin; con `{}` lo borra). ID = `copa2-9101-543` (ronda-local-visitante). También puedes escribirlo a mano en `copa.json`.
+- Alineación oficial de un partido de Copa: igual que en Liga, con el ID de arriba.
+
+## Publicar (URL para los amigos)
+La app guarda cuentas y ligas en SQLite: necesita **disco persistente**. Incluye `Dockerfile` y `render.yaml` (Render, plan Starter ≈ 7 $/mes: New → Blueprint → tu repo; rellena `ADMIN_TOKEN` y `SITE_URL`). En Railway o Fly.io usa el `Dockerfile` con un volumen en `/data` y `DATA_DIR=/data`. Con `DATA_DIR`, los archivos de `data/` se copian al disco la primera vez; para cambiar luego `copa.json` en producción, edítalo en el disco (o bórralo para que se vuelva a copiar). Solución rápida desde tu ordenador: `npm start` y `cloudflared tunnel --url http://localhost:3000`.
+
+### Prórroga y penaltis en la Copa
+- **1/X/2:** siempre el resultado a los **90 minutos**. Un 1-1 a los 90 es «X», aunque luego gane uno en la prórroga.
+- **Quién pasa de ronda:** cada jugador lo elige aparte (+5 puntos). Lo decide el resultado final de la eliminatoria, con prórroga y penaltis incluidos.
+- **Cómo introducirlo tú:**
+  - Gana uno a los 90 minutos: solo `{"gh":2,"ga":0}`; pasa el ganador automáticamente.
+  - Empate a los 90: `{"gh":1,"ga":1,"pass":"away"}` (`"home"` si pasa el local, `"away"` si pasa el visitante). Mientras no pongas `pass`, el 1/X/2 y el once ya puntúan y el pase queda pendiente.
+  - Mismo formato a mano en `data/copa.json` (campo `"pass"`).
+- Los clubes que pierden la eliminatoria salen como «(eliminado)» en las rondas siguientes y no puntúan.
+- Hay clasificación **Total / Liga / Copa del Rey** en la pestaña Ranking de cada liga.

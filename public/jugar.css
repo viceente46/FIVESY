@@ -131,3 +131,9 @@ h1.mt { gap: 12px; }
 .pick[aria-pressed="true"] .face { border-color: var(--accent-fill); }
 .pick[aria-pressed="true"]::after { content: none; }
 .pick[aria-pressed="true"] > span:nth-child(2) { font-weight: 700; }
+#tab > .seg { margin-bottom: 10px; }
+
+/* Copa del Rey: competición con identidad propia */
+.mcard.copa { border-left: 4px solid #c9a227; }
+.picks.two { grid-template-columns: 1fr 1fr; }
+.qlabel { margin: 12px 0 6px; font-weight: 600; font-size: .9rem; } .qnote { margin: 6px 0 0; }

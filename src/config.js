@@ -3,8 +3,6 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-export const DATA = path.join(ROOT, 'data');
-export const CACHE = path.join(DATA, 'cache');
 
 // Lee el archivo .env sin necesidad de instalar nada
 function loadEnv() {
@@ -16,6 +14,19 @@ function loadEnv() {
   }
 }
 loadEnv();
+
+// DATA_DIR permite guardar los datos en un disco persistente (hosting). Los archivos iniciales de ./data
+// se copian la primera vez, solo si faltan; la base de datos, las copias y la caché nunca se copian.
+const SEED = path.join(ROOT, 'data');
+export const DATA = process.env.DATA_DIR ? path.resolve(process.env.DATA_DIR) : SEED;
+export const CACHE = path.join(DATA, 'cache');
+if (DATA !== SEED && fs.existsSync(SEED)) {
+  fs.mkdirSync(DATA, { recursive: true });
+  for (const f of fs.readdirSync(SEED)) {
+    const from = path.join(SEED, f), to = path.join(DATA, f);
+    if (fs.statSync(from).isFile() && !/^game\.db/.test(f) && !fs.existsSync(to)) fs.copyFileSync(from, to);
+  }
+}
 
 export const cfg = {
   apiKey: process.env.API_FOOTBALL_KEY || '',

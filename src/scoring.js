@@ -60,7 +60,10 @@ export function rarityPoints(correct, share, voters) {
 // Puntos de un club en un partido para un usuario.
 // pick: '1'|'X'|'2'|null · lineup: ids|null · official: ids|null (aún sin publicar)
 // opts: { rules: 'v1'|'v2', penalty, captain: boolean, rarity: { share, voters } }
-export function scoreClubMatch({ pick, lineup, official, gh, ga }, { rules = 'v1', penalty = false, captain = false, rarity = null } = {}) {
+// Copa: acertar quién pasa de ronda (también con prórroga o penaltis)
+export const QUALIFY_POINTS = 5;
+
+export function scoreClubMatch({ pick, lineup, official, gh, ga }, { rules = 'v1', penalty = false, captain = false, rarity = null, qualify = null } = {}) {
   const actual = actualResult(gh, ga);
   const result = { pick: pick || null, actual, points: resultPoints(pick, actual) };
   const v2 = rules === 'v2';
@@ -71,15 +74,18 @@ export function scoreClubMatch({ pick, lineup, official, gh, ga }, { rules = 'v1
     const pen = !v2 && penalty ? lineupPenalty(errors) : 0;
     lineupPart = { errors, hits: 11 - errors, points: v2 ? lineupPointsV2(errors) : lineupPoints(errors), penalty: pen };
   }
-  const base = result.points + bonus + (lineupPart ? lineupPart.points + lineupPart.penalty : 0);
+  const qual = v2 && qualify && qualify.actual ? { pick: qualify.pick || null, actual: qualify.actual, points: qualify.pick === qualify.actual ? QUALIFY_POINTS : 0 } : null;
+  const base = result.points + bonus + (qual ? qual.points : 0) + (lineupPart ? lineupPart.points + lineupPart.penalty : 0);
   const mult = v2 && captain ? V2.captainMultiplier : 1;
-  return { result, bonus, lineup: lineupPart, captain: v2 && captain, base, total: base * mult, pendingLineup: !official };
+  return { result, bonus, qualify: qual, lineup: lineupPart, captain: v2 && captain, base, total: base * mult, pendingLineup: !official };
 }
 
 // Máximo de puntos de una jornada según cuántos de tus clubes juegan (apartado 4.3): 14 por club.
 export const maxForRound = clubsPlaying => clubsPlaying * (RESULT_POINTS + LINEUP_TABLE[0]);
 
 // Máximo v2 de una jornada (sin contar el bonus por rareza): 10 + 16 por club y un capitán que duplica uno.
+// Copa: como la Liga más 5 por acertar quién pasa
+export const maxForRoundCopa = clubsPlaying => (clubsPlaying ? (RESULT_POINTS + 11 + V2.bonus11 + QUALIFY_POINTS) * (clubsPlaying + 1) : 0);
 export const maxForRoundV2 = clubsPlaying => (clubsPlaying ? (RESULT_POINTS + 11 + V2.bonus11) * (clubsPlaying + 1) : 0);
 
 // Monedas virtuales (apartado 5.1): 1 moneda por cada 10 puntos; el resto se conserva.

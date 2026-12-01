@@ -1,0 +1,7 @@
+node_modules
+.env
+.git
+data/game.db*
+data/backups
+data/cache
+test

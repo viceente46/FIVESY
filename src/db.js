@@ -74,6 +74,15 @@ if (!db.prepare('PRAGMA table_info(leagues)').all().some(c => c.name === 'rules'
   db.exec("ALTER TABLE leagues ADD COLUMN rules TEXT NOT NULL DEFAULT 'v1'");
 }
 
+if (!db.prepare('PRAGMA table_info(matches)').all().some(c => c.name === 'pass')) {
+  db.exec('ALTER TABLE matches ADD COLUMN pass TEXT');
+}
+// Copa: a quién da el pase de ronda cada usuario en cada partido (se elige entre local y visitante)
+db.exec(`CREATE TABLE IF NOT EXISTS qualify_picks (
+  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE, match_id TEXT NOT NULL,
+  side TEXT NOT NULL, updated_at TEXT NOT NULL, PRIMARY KEY (user_id, match_id)
+)`);
+
 export function tx(fn) {
   db.exec('BEGIN');
   try {

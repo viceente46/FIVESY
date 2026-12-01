@@ -14,7 +14,11 @@ const BAD = /\b(women|w|b|ii|juvenil|u\d\d|castilla|reserves?)\b/;
 export function searchTerms(name) {
   const toks = norm(name).split(' ').filter(t => t.length >= 3);
   const key = toks.filter(t => !STOP.has(t));
-  const all = [key.join(' '), ...[...key].sort((a, b) => b.length - a.length), ...toks].filter(Boolean);
+  // Con varias palabras, las ciudades grandes van al final: buscar «barcelona» devolvería antes al FC Barcelona que al Espanyol
+  const CITY = new Set(['barcelona', 'madrid', 'sevilla', 'valencia']);
+  const byLen = [...key].sort((a, b) => b.length - a.length);
+  const ordered = key.length > 1 ? [...byLen.filter(t => !CITY.has(t)), ...byLen.filter(t => CITY.has(t))] : byLen;
+  const all = [key.join(' '), ...ordered, ...toks].filter(Boolean);
   return [...new Set(all)];
 }
 

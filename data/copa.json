@@ -1,16 +1,210 @@
 {
-  "name": "Copa del Rey",
-  "rounds": { "2": "Segunda ronda", "3": "Dieciseisavos", "4": "Octavos", "5": "Cuartos", "6": "Semifinales", "7": "Final" },
-  "teams": [
-    { "id": "9101", "name": "CE Extremadura", "code": "EXT" },
-    { "id": "9102", "name": "CD Atlético Paso", "code": "ATP" },
-    { "id": "9103", "name": "Antequera CF", "code": "ANT" },
-    { "id": "9104", "name": "CD Coria", "code": "COR" }
-  ],
-  "matches": [
-    { "round": 2, "home": "9103", "away": "9002", "date": "2026-12-01T18:00:00Z", "gh": null, "ga": null },
-    { "round": 2, "home": "9101", "away": "543", "date": "2026-12-01T20:00:00Z", "gh": null, "ga": null },
-    { "round": 2, "home": "9102", "away": "536", "date": "2026-12-03T18:00:00Z", "gh": null, "ga": null },
-    { "round": 2, "home": "9104", "away": "9003", "date": "2026-12-03T20:00:00Z", "gh": null, "ga": null }
-  ]
+ "name": "Copa del Rey",
+ "rounds": {
+  "2": "Segunda ronda",
+  "3": "Dieciseisavos",
+  "4": "Octavos",
+  "5": "Cuartos",
+  "6": "Semifinales",
+  "7": "Final"
+ },
+ "teams": [
+  {
+   "id": "9101",
+   "name": "CE Extremadura",
+   "code": "EXT"
+  },
+  {
+   "id": "9102",
+   "name": "CD Atlético Paso",
+   "code": "ATP"
+  },
+  {
+   "id": "9103",
+   "name": "Antequera CF",
+   "code": "ANT"
+  },
+  {
+   "id": "9104",
+   "name": "CD Coria",
+   "code": "COR"
+  },
+  {
+   "id": "9105",
+   "name": "Reus FC Reddis",
+   "code": "REU"
+  },
+  {
+   "id": "9106",
+   "name": "FC Cartagena",
+   "code": "CAR"
+  },
+  {
+   "id": "9107",
+   "name": "CE Europa",
+   "code": "EUR"
+  },
+  {
+   "id": "9108",
+   "name": "Gimnástica de Torrelavega",
+   "code": "GIM"
+  },
+  {
+   "id": "9109",
+   "name": "CD Numancia",
+   "code": "NUM"
+  },
+  {
+   "id": "9110",
+   "name": "Club Portugalete",
+   "code": "POR"
+  },
+  {
+   "id": "9111",
+   "name": "SD Arosa",
+   "code": "ARO"
+  },
+  {
+   "id": "9112",
+   "name": "Sestao River",
+   "code": "SES"
+  },
+  {
+   "id": "9113",
+   "name": "Real Ávila CF",
+   "code": "AVI"
+  },
+  {
+   "id": "9114",
+   "name": "SD Amorebieta",
+   "code": "AMO"
+  },
+  {
+   "id": "9115",
+   "name": "Real Jaén",
+   "code": "JAE"
+  }
+ ],
+ "matches": [
+  {
+   "round": 2,
+   "home": "9103",
+   "away": "9002",
+   "date": "2026-12-01T18:00:00Z",
+   "gh": null,
+   "ga": null
+  },
+  {
+   "round": 2,
+   "home": "9105",
+   "away": "9006",
+   "date": "2026-12-01T18:00:00Z",
+   "gh": null,
+   "ga": null
+  },
+  {
+   "round": 2,
+   "home": "9101",
+   "away": "543",
+   "date": "2026-12-01T20:00:00Z",
+   "gh": null,
+   "ga": null
+  },
+  {
+   "round": 2,
+   "home": "9106",
+   "away": "9001",
+   "date": "2026-12-01T20:00:00Z",
+   "gh": null,
+   "ga": null
+  },
+  {
+   "round": 2,
+   "home": "9107",
+   "away": "728",
+   "date": "2026-12-01T20:00:00Z",
+   "gh": null,
+   "ga": null
+  },
+  {
+   "round": 2,
+   "home": "9108",
+   "away": "542",
+   "date": "2026-12-01T20:00:00Z",
+   "gh": null,
+   "ga": null
+  },
+  {
+   "round": 2,
+   "home": "9109",
+   "away": "531",
+   "date": "2026-12-01T20:00:00Z",
+   "gh": null,
+   "ga": null
+  },
+  {
+   "round": 2,
+   "home": "9110",
+   "away": "9004",
+   "date": "2026-12-02T18:00:00Z",
+   "gh": null,
+   "ga": null
+  },
+  {
+   "round": 2,
+   "home": "9111",
+   "away": "538",
+   "date": "2026-12-02T20:00:00Z",
+   "gh": null,
+   "ga": null
+  },
+  {
+   "round": 2,
+   "home": "9112",
+   "away": "533",
+   "date": "2026-12-02T20:00:00Z",
+   "gh": null,
+   "ga": null
+  },
+  {
+   "round": 2,
+   "home": "9102",
+   "away": "536",
+   "date": "2026-12-03T18:00:00Z",
+   "gh": null,
+   "ga": null
+  },
+  {
+   "round": 2,
+   "home": "9113",
+   "away": "546",
+   "date": "2026-12-03T18:00:00Z",
+   "gh": null,
+   "ga": null
+  },
+  {
+   "round": 2,
+   "home": "9104",
+   "away": "9003",
+   "date": "2026-12-03T20:00:00Z",
+   "gh": null,
+   "ga": null
+  },
+  {
+   "round": 2,
+   "home": "9114",
+   "away": "727",
+   "date": "2026-12-03T20:00:00Z",
+   "gh": null,
+   "ga": null
+  },
+  {
+   "round": 2,
+   "home": "9115",
+   "away": "532",
+   "date": "2026-12-03T20:00:00Z",
+   "gh": null,
+   "ga": null
+  }
+ ]
 }

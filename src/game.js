@@ -1,8 +1,10 @@
 import crypto from 'node:crypto';
 import { db, tx } from './db.js';
 import { loadManual } from './manual.js';
-import { scoreClubMatch, coinsFromPoints, maxForRound, maxForRoundV2, actualResult } from './scoring.js';
+import { scoreClubMatch, coinsFromPoints, maxForRound, maxForRoundV2, maxForRoundCopa, actualResult } from './scoring.js';
 import { pairings, duelOutcome, DUEL_BYE } from './duels.js';
+import { loadCopa, copaMatchId, COPA_BASE, isCopaRound, copaFile, passOf } from './copa.js';
+import { readJson, writeJson } from './store.js';
 
 export class GameError extends Error {
   constructor(status, message) { super(message); this.status = status; }
@@ -10,7 +12,9 @@ export class GameError extends Error {
 const fail = (status, msg) => { throw new GameError(status, msg); };
 
 // Los datos de equipos y plantillas salen del panel de admin; en los tests se sustituye
-export const deps = { manual: () => loadManual(), now: () => new Date() };
+// deps.copa devuelve la Copa ya validada (o null si no hay data/copa.json o está mal escrito)
+export const deps = { manual: () => loadManual(), now: () => new Date(), copa: () => { try { return loadCopa(); } catch (e) { console.error('[copa] copa.json no válido:', e.message); return null; } },
+  copaRaw: () => readJson(copaFile(), null), saveCopaRaw: raw => writeJson(copaFile(), raw, true) };
 const manual = () => deps.manual() || fail(503, 'Todavía no hay datos de la liga');
 const nowIso = () => deps.now().toISOString();
 
@@ -18,14 +22,19 @@ const nowIso = () => deps.now().toISOString();
 // Copia el calendario del panel de admin a la base de datos. Se llama al arrancar y tras cada cambio.
 export function syncMatches(m = deps.manual()) {
   if (!m) return 0;
-  const up = db.prepare(`INSERT INTO matches (id, round, kickoff, home, away, gh, ga) VALUES (?,?,?,?,?,?,?)
-    ON CONFLICT(id) DO UPDATE SET round=excluded.round, kickoff=excluded.kickoff, gh=excluded.gh, ga=excluded.ga`);
+  const up = db.prepare(`INSERT INTO matches (id, round, kickoff, home, away, gh, ga, pass) VALUES (?,?,?,?,?,?,?,?)
+    ON CONFLICT(id) DO UPDATE SET round=excluded.round, kickoff=excluded.kickoff, gh=excluded.gh, ga=excluded.ga, pass=excluded.pass`);
   let n = 0;
   tx(() => {
     for (const x of m.matches || []) {
       const gh = Number.isInteger(x.gh) && Number.isInteger(x.ga) ? x.gh : null;
       const ga = gh === null ? null : x.ga;
-      up.run(`${x.home}-${x.away}`, x.round ?? null, x.date ?? null, String(x.home), String(x.away), gh, ga);
+      up.run(`${x.home}-${x.away}`, x.round ?? null, x.date ?? null, String(x.home), String(x.away), gh, ga, null);
+      n++;
+    }
+    // Copa del Rey: id propio y ronda +100, así no se mezcla con un Madrid–Barça de Liga
+    for (const x of deps.copa()?.matches || []) {
+      up.run(copaMatchId(x), COPA_BASE + x.round, x.date, x.home, x.away, x.gh, x.ga, x.pass);
       n++;
     }
   });
@@ -49,11 +58,31 @@ function cleanLineup(ids, teamId) {
 }
 
 // Datos públicos que necesita la interfaz: equipos, jornadas y la jornada en curso
+// Mantiene la base de datos al día con data/copa.json (se edita a mano o con el endpoint de admin) sin reiniciar el servidor
+let copaSig = null;
+function syncCopaIfChanged() {
+  const sig = JSON.stringify(deps.copa()?.matches || []);
+  if (sig !== copaSig) { copaSig = sig; try { syncMatches(); } catch { /* sin datos de liga todavía */ } }
+}
+
 export function meta() {
   const m = manual();
-  const rounds = db.prepare('SELECT DISTINCT round FROM matches WHERE round IS NOT NULL ORDER BY round').all().map(r => r.round);
-  const next = db.prepare('SELECT round FROM matches WHERE gh IS NULL AND kickoff >= ? ORDER BY kickoff LIMIT 1').get(new Date(deps.now().getTime() - 3 * 36e5).toISOString());
-  return { season: m.season || '', teams: m.teams.map(t => ({ id: t.id, name: t.name, code: t.code })), rounds, currentRound: next?.round || rounds[rounds.length - 1] || 1 };
+  syncCopaIfChanged();
+  const copa = deps.copa();
+  const all = db.prepare('SELECT DISTINCT round FROM matches WHERE round IS NOT NULL ORDER BY round').all().map(r => r.round);
+  const rounds = all.filter(r => !isCopaRound(r));
+  const copaRounds = all.filter(isCopaRound).map(r => ({ round: r, label: copa?.rounds?.[String(r - COPA_BASE)] || `Ronda ${r - COPA_BASE}` }));
+  const since = new Date(deps.now().getTime() - 3 * 36e5).toISOString();
+  const next = db.prepare('SELECT round FROM matches WHERE gh IS NULL AND kickoff >= ? ORDER BY kickoff LIMIT 1').get(since);
+  const nextLiga = db.prepare('SELECT round FROM matches WHERE gh IS NULL AND round < ? AND kickoff >= ? ORDER BY kickoff LIMIT 1').get(COPA_BASE, since);
+  const nextCopa = db.prepare('SELECT round FROM matches WHERE gh IS NULL AND round >= ? AND kickoff >= ? ORDER BY kickoff LIMIT 1').get(COPA_BASE, since);
+  return {
+    season: m.season || '', teams: m.teams.map(t => ({ id: t.id, name: t.name, code: t.code })), rounds,
+    currentRound: nextLiga?.round || rounds[rounds.length - 1] || 1,
+    copa: { name: copa?.name || 'Copa del Rey', rounds: copaRounds, currentRound: nextCopa?.round || copaRounds[copaRounds.length - 1]?.round || null },
+    currentComp: next && isCopaRound(next.round) ? 'copa' : 'liga',
+    extraTeams: (copa?.teams || []).map(t => ({ id: t.id, name: t.name, code: t.code }))
+  };
 }
 
 // ---------- Cuentas ----------
@@ -158,15 +187,21 @@ function requireMember(leagueId, userId) {
 }
 
 // ---------- Predicciones ----------
-export function savePrediction(userId, { matchId, teamId, pick, lineup }) {
+export function savePrediction(userId, { matchId, teamId, pick, lineup, qualify }) {
   const m = matchRow(matchId);
   if (isLocked(m)) fail(423, 'El partido ya ha comenzado: las predicciones están bloqueadas');
-  if (pick === undefined && lineup === undefined) fail(400, 'No hay nada que guardar');
+  if (pick === undefined && lineup === undefined && qualify === undefined) fail(400, 'No hay nada que guardar');
   tx(() => {
     if (pick !== undefined) {
       if (!['1', 'X', '2'].includes(pick)) fail(400, 'El resultado debe ser 1, X o 2');
       db.prepare(`INSERT INTO result_picks (user_id, match_id, pick, updated_at) VALUES (?,?,?,?)
         ON CONFLICT(user_id, match_id) DO UPDATE SET pick=excluded.pick, updated_at=excluded.updated_at`).run(userId, matchId, pick, nowIso());
+    }
+    if (qualify !== undefined) {
+      if (!isCopaRound(m.round)) fail(400, 'Solo en la Copa se elige quién pasa de ronda');
+      if (!['home', 'away'].includes(qualify)) fail(400, 'Quién pasa debe ser «home» o «away»');
+      db.prepare(`INSERT INTO qualify_picks (user_id, match_id, side, updated_at) VALUES (?,?,?,?)
+        ON CONFLICT(user_id, match_id) DO UPDATE SET side=excluded.side, updated_at=excluded.updated_at`).run(userId, matchId, qualify, nowIso());
     }
     if (lineup !== undefined) {
       if (![m.home, m.away].includes(String(teamId))) fail(400, 'Ese equipo no juega este partido');
@@ -232,23 +267,30 @@ export function scoreUserInLeague(userId, leagueId, opts = {}) {
     if (m.gh === null) continue; // aplazado o sin jugar: no puntúa hasta que se juegue
     const pick = db.prepare('SELECT pick FROM result_picks WHERE user_id=? AND match_id=?').get(userId, m.id)?.pick || null;
     const rarity = resultShare(m.id, actualResult(m.gh, m.ga));
+    const qualify = isCopaRound(m.round) ? { pick: db.prepare('SELECT side FROM qualify_picks WHERE user_id=? AND match_id=?').get(userId, m.id)?.side || null, actual: passOf(m) } : null;
     for (const teamId of [m.home, m.away].filter(t => clubs.includes(t))) {
       const lp = db.prepare('SELECT players FROM lineup_picks WHERE user_id=? AND match_id=? AND team_id=?').get(userId, m.id, teamId);
       const off = db.prepare('SELECT players FROM official_lineups WHERE match_id=? AND team_id=?').get(m.id, teamId);
       const s = scoreClubMatch({ pick, lineup: lp ? JSON.parse(lp.players) : null, official: off ? JSON.parse(off.players) : null, gh: m.gh, ga: m.ga },
-        { ...opts, rules, captain: caps.get(m.round) === teamId, rarity });
-      entries.push({ matchId: m.id, round: m.round, teamId, ...s });
+        { ...opts, rules, captain: caps.get(m.round) === teamId, rarity, qualify });
+      entries.push({ matchId: m.id, round: m.round, teamId, home: m.home, away: m.away, ...s });
     }
   }
   const points = entries.reduce((a, e) => a + e.total, 0);
   return { points, coins: coinsFromPoints(points), entries, rules };
 }
 
-export function leagueRanking(userId, leagueId, opts = {}) {
+// comp: 'all' (total), 'liga' o 'copa'
+export function leagueRanking(userId, leagueId, opts = {}, comp = 'all') {
   requireMember(leagueId, userId);
   const members = db.prepare('SELECT u.id, u.name FROM league_members m JOIN users u ON u.id=m.user_id WHERE m.league_id=?').all(leagueId);
   return members
-    .map(u => { const s = scoreUserInLeague(u.id, leagueId, opts); return { userId: u.id, name: u.name, points: s.points, coins: s.coins.earned, rounds: new Set(s.entries.map(e => e.round)).size }; })
+    .map(u => {
+      const s = scoreUserInLeague(u.id, leagueId, opts);
+      const es = s.entries.filter(e => comp === 'all' || (comp === 'copa') === isCopaRound(e.round));
+      const points = es.reduce((a, e) => a + e.total, 0);
+      return { userId: u.id, name: u.name, points, coins: coinsFromPoints(points).earned, rounds: new Set(es.map(e => e.round)).size };
+    })
     .sort((a, b) => b.points - a.points || a.name.localeCompare(b.name))
     .map((r, i) => ({ pos: i + 1, ...r }));
 }
@@ -328,24 +370,55 @@ export function roundView(userId, leagueId, round) {
   const rules = leagueRules(leagueId);
   const cap = db.prepare('SELECT team_id FROM captains WHERE league_id=? AND user_id=? AND round=?').get(leagueId, userId, Number(round))?.team_id || null;
   const matches = clubMatches(clubs).filter(m => m.round === Number(round));
-  const names = Object.fromEntries(manual().teams.map(t => [t.id, t.name]));
+  syncCopaIfChanged();
+  const names = Object.fromEntries([...(deps.copa()?.teams || []), ...manual().teams].map(t => [t.id, t.name]));
   const out = matches.map(m => {
     const pick = db.prepare('SELECT pick FROM result_picks WHERE user_id=? AND match_id=?').get(userId, m.id)?.pick || null;
     const rarity = m.gh === null ? null : resultShare(m.id, actualResult(m.gh, m.ga));
+    const copaM = isCopaRound(m.round);
+    const pass = copaM ? passOf(m) : null;
+    const qpick = copaM ? db.prepare('SELECT side FROM qualify_picks WHERE user_id=? AND match_id=?').get(userId, m.id)?.side || null : null;
     return {
-      matchId: m.id, kickoff: m.kickoff, locked: isLocked(m), played: m.gh !== null, score: m.gh === null ? null : [m.gh, m.ga], actual: actualResult(m.gh, m.ga),
-      home: { id: m.home, name: names[m.home] }, away: { id: m.away, name: names[m.away] }, pick,
+      copa: copaM, pass, qualifyPick: qpick, matchId: m.id, kickoff: m.kickoff, locked: isLocked(m), played: m.gh !== null, score: m.gh === null ? null : [m.gh, m.ga], actual: actualResult(m.gh, m.ga),
+      home: { id: m.home, name: names[m.home] || 'Equipo' }, away: { id: m.away, name: names[m.away] || 'Equipo' }, pick,
       clubs: [m.home, m.away].filter(t => clubs.includes(t)).map(t => {
         const lp = db.prepare('SELECT players FROM lineup_picks WHERE user_id=? AND match_id=? AND team_id=?').get(userId, m.id, t);
         const lineup = lp ? JSON.parse(lp.players) : null;
         // La alineación oficial solo se enseña cuando el partido ya está cerrado: antes sería una ventaja injusta
         const off = isLocked(m) ? db.prepare('SELECT players FROM official_lineups WHERE match_id=? AND team_id=?').get(m.id, t) : null;
         const official = off ? JSON.parse(off.players) : null;
-        const scored = m.gh === null ? null : scoreClubMatch({ pick, lineup, official, gh: m.gh, ga: m.ga }, { rules, captain: cap === t, rarity });
+        const scored = m.gh === null ? null : scoreClubMatch({ pick, lineup, official, gh: m.gh, ga: m.ga }, { rules, captain: cap === t, rarity, qualify: copaM ? { pick: qpick, actual: pass } : null });
         return { teamId: t, lineup, official, scored, captain: cap === t };
       })
     };
   });
   const clubsPlaying = new Set(out.flatMap(m => m.clubs.map(c => c.teamId))).size;
-  return { round: Number(round), rules, captain: cap, clubsPlaying, maxPoints: rules === 'v2' ? maxForRoundV2(clubsPlaying) : maxForRound(clubsPlaying), matches: out };
+  // Clubes tuyos que no juegan esta ronda (en Copa: los que aún no han entrado o ya han caído)
+  const playing = new Set(out.flatMap(m => m.clubs.map(c => c.teamId)));
+  const resting = clubs.filter(c => !playing.has(c)).map(id => ({ id, name: names[id] || 'Equipo', status: isCopaRound(round) ? (copaEliminated(id) ? 'eliminado' : 'espera') : 'descansa' }));
+  return { round: Number(round), comp: isCopaRound(round) ? 'copa' : 'liga', label: isCopaRound(round) ? (deps.copa()?.rounds?.[String(Number(round) - COPA_BASE)] || null) : null, rules, captain: cap, resting, clubsPlaying, maxPoints: rules === 'v2' ? (isCopaRound(round) ? maxForRoundCopa(clubsPlaying) : maxForRoundV2(clubsPlaying)) : maxForRound(clubsPlaying), matches: out };
+}
+
+// Un club está eliminado si ha perdido una eliminatoria de Copa (a los 90, en la prórroga o en los penaltis)
+function copaEliminated(clubId) {
+  return db.prepare('SELECT * FROM matches WHERE round >= ? AND (home=? OR away=?)').all(COPA_BASE, clubId, clubId).some(m => {
+    const side = passOf(m);
+    return side && (side === 'home' ? m.away : m.home) === clubId;
+  });
+}
+
+// Resultado de un partido de Copa a los 90 minutos (sin prórroga ni penaltis). Si hay empate, «pass» dice quién pasa. Se guarda en data/copa.json.
+export function setCopaResult(matchId, gh, ga, pass = null) {
+  const m = matchRow(matchId);
+  if (!isCopaRound(m.round)) fail(400, 'Solo se puede fijar aquí el resultado de partidos de Copa');
+  const clear = gh === null || gh === undefined;
+  if (!clear && !([gh, ga].every(n => Number.isInteger(n) && n >= 0 && n <= 30))) fail(400, 'Resultado no válido');
+  const raw = deps.copaRaw() || fail(503, 'No hay data/copa.json');
+  const x = (raw.matches || []).find(y => copaMatchId({ round: y.round, home: String(y.home), away: String(y.away) }) === matchId) || fail(404, 'Partido no encontrado');
+  if (!clear && gh !== ga && pass) fail(400, 'Solo se indica quién pasa cuando hay empate a los 90 minutos');
+  if (pass && !['home', 'away'].includes(pass)) fail(400, 'Quién pasa debe ser «home» o «away»');
+  x.gh = clear ? null : gh; x.ga = clear ? null : ga; x.pass = !clear && gh === ga && pass ? pass : null;
+  deps.saveCopaRaw(raw);
+  syncMatches();
+  return { ok: true };
 }

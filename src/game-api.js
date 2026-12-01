@@ -48,6 +48,12 @@ export async function handleGame(req, res, url, { isAdmin }) {
       return json(res, 200, game.setOfficialLineup(r[1], r[2], b.players)), true;
     }
 
+    if (m === 'PUT' && (r = p.match(/^\/api\/game\/admin\/copa\/([\w-]+)$/))) {
+      if (!isAdmin(req)) return json(res, 401, { error: 'No autorizado' }), true;
+      const b = await readBody(req);
+      return json(res, 200, game.setCopaResult(r[1], b.gh ?? null, b.ga ?? null, b.pass ?? null)), true;
+    }
+
     // --- con sesión ---
     const user = game.userFromToken(bearer(req));
     if (!user) return json(res, 401, { error: 'Inicia sesión para continuar' }), true;
@@ -56,7 +62,7 @@ export async function handleGame(req, res, url, { isAdmin }) {
     if (m === 'POST' && p === '/api/game/logout') { game.logout(bearer(req)); return json(res, 200, { ok: true }), true; }
     if (m === 'POST' && p === '/api/game/leagues') return json(res, 201, game.createLeague(user.id, await readBody(req))), true;
     if (m === 'POST' && p === '/api/game/leagues/join') return json(res, 200, game.joinLeague(user.id, await readBody(req))), true;
-    if (m === 'GET' && (r = p.match(/^\/api\/game\/leagues\/(\d+)\/ranking$/))) return json(res, 200, { ranking: game.leagueRanking(user.id, Number(r[1])) }), true;
+    if (m === 'GET' && (r = p.match(/^\/api\/game\/leagues\/(\d+)\/ranking$/))) return json(res, 200, { ranking: game.leagueRanking(user.id, Number(r[1]), {}, ['liga', 'copa'].includes(url.searchParams.get('comp')) ? url.searchParams.get('comp') : 'all') }), true;
     if (m === 'GET' && (r = p.match(/^\/api\/game\/leagues\/(\d+)\/rounds\/(\d+)$/))) return json(res, 200, game.roundView(user.id, Number(r[1]), Number(r[2]))), true;
     if (m === 'GET' && (r = p.match(/^\/api\/game\/leagues\/(\d+)\/history$/))) {
       game.leagueRanking(user.id, Number(r[1])); // comprueba que es miembro

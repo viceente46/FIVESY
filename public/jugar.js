@@ -42,7 +42,13 @@ function when(iso, played) {
   if (played) return dayFmt.format(d);
   return `${dayFmt.format(d)} · ${t === '00:00' ? 'hora por confirmar' : t}`; // 00:00 = hora sin confirmar en el calendario
 }
-const teamName = id => meta?.teams.find(t => t.id === String(id))?.name || 'Equipo';
+const teamName = id => meta?.teams.find(t => t.id === String(id))?.name || meta?.extraTeams?.find(t => t.id === String(id))?.name || 'Equipo';
+// Liga y Copa comparten pantalla: las rondas de Copa son ≥100 y llevan nombre propio («Segunda ronda»…)
+const isCopaRound = r => Number(r) >= 100;
+const compNow = () => st.round != null ? (isCopaRound(st.round) ? 'copa' : 'liga') : (st.comp || meta.currentComp || 'liga');
+const roundList = () => compNow() === 'copa' ? meta.copa.rounds.map(r => r.round) : meta.rounds;
+const curRound = () => st.round ?? (compNow() === 'copa' ? meta.copa.currentRound : meta.currentRound);
+const roundLabel = r => isCopaRound(r) ? `${meta.copa.name} · ${meta.copa.rounds.find(x => x.round === Number(r))?.label || 'ronda ' + (r - 100)}` : `Jornada ${r}`;
 // Escudo y cara: la imagen va encima de las iniciales y, si no carga, se quita
 const crest = (id, size = 'xs') => `<span class="crest lg ${size}">${esc(codes[id] || teamName(id).slice(0, 3).toUpperCase())}<img src="/img/t/${esc(id)}" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>`;
 const initials = n => String(n).trim().split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase();
@@ -63,6 +69,7 @@ async function loadPublic() {
   if (!squads) {
     const liga = await (await fetch('/api/liga', { cache: 'no-store' })).json();
     squads = {};
+    for (const t of meta.extraTeams || []) codes[t.id] = t.code;
     for (const t of liga.teams) {
       codes[t.id] = t.code;
       squads[t.id] = t.players.map(p => ({ name: p[0], pos: p[1], status: p[6], id: p[8], pct: p[9] ?? 0, photo: !!p[7] }));
@@ -189,6 +196,7 @@ const RULES_V2 = `<ul><li><b>Resultado 1/X/2:</b> 10 puntos si aciertas (se cuen
 <li><b>Rareza:</b> +5 si aciertas un resultado que acertó menos del 25% de los votantes (mínimo 5 votantes).</li>
 <li><b>Capitán:</b> eliges un club por jornada y todo lo que puntúa en su partido cuenta ×2. Se puede cambiar hasta que empiece su partido.</li>
 <li><b>Duelos:</b> cada jornada te enfrentas a otro miembro de la liga. Gana quien sume más puntos: 3 por victoria, 1 por empate, 1 si descansas.</li>
+<li><b>Copa del Rey:</b> competición aparte, con su ranking. Solo puntúan tus clubes que juegan esa ronda; los que aún no entran o han caído descansan. El 1/X/2 es el resultado a los <b>90 minutos</b>: si hay empate es «X». Además eliges <b>quién pasa de ronda</b> (+5): cuenta lo que pase en la prórroga y los penaltis.</li>
 <li><b>Monedas:</b> 1 por cada 10 puntos (virtuales, sin valor real).</li></ul>`;
 const RULES_V1 = `<ul><li>Resultado acertado: 10 puntos por club. Once: hasta 4 puntos por club según los fallos.</li><li>Monedas: 1 por cada 10 puntos.</li></ul>`;
 
@@ -200,23 +208,28 @@ async function getRound(leagueId, round) {
 }
 
 async function tabJornada(id) {
-  const round = st.round ?? meta.currentRound;
+  const round = curRound();
   roundCache = null; // siempre datos frescos al entrar
   renderJornada(await getRound(id, round), round);
 }
 
 function renderJornada(d, round) {
-  const idx = meta.rounds.indexOf(round);
+  const list = roundList(), idx = list.indexOf(round), copa = isCopaRound(round);
+  const switcher = meta.copa.rounds.length ? `<div class="seg" role="group" aria-label="Competición"><button type="button" data-act="comp" data-comp="liga" aria-pressed="${!copa}">Liga</button><button type="button" data-act="comp" data-comp="copa" aria-pressed="${copa}">Copa del Rey</button></div>` : '';
+  const resting = d.resting?.length ? `<p class="sub">${copa ? 'No juegan en esta ronda' : 'Sin partido esta jornada'}: ${d.resting.map(c => esc(c.name) + (c.status === 'eliminado' ? ' (eliminado)' : '')).join(', ')}.</p>` : '';
   const cards = d.matches.map(m => matchCard(m, d.rules)).join('');
   $('#tab').innerHTML = `
+${switcher}
 <div class="roundnav"><button class="btn" type="button" data-act="round" data-d="-1" aria-label="Jornada anterior" ${idx <= 0 ? 'disabled' : ''}>‹</button>
-<b>Jornada ${round}</b><button class="btn" type="button" data-act="round" data-d="1" aria-label="Jornada siguiente" ${idx >= meta.rounds.length - 1 ? 'disabled' : ''}>›</button></div>
+<b>${esc(roundLabel(round))}</b><button class="btn" type="button" data-act="round" data-d="1" aria-label="Jornada siguiente" ${idx >= list.length - 1 ? 'disabled' : ''}>›</button></div>
 <p class="summary"><span>Juegan <b>${d.clubsPlaying}</b> de tus 5 clubes</span><span>Máximo <b>${d.maxPoints}</b> puntos${d.rules === 'v2' ? ' (sin rareza)' : ''}</span></p>
 ${d.rules === 'v2' && d.clubsPlaying ? `<p class="sub capnote">${d.captain ? `Capitán: <b>${esc(teamName(d.captain))}</b> (puntos ×2)` : 'Elige un capitán con el botón «C»: sus puntos valen doble.'}</p>` : ''}
-${cards || '<div class="panel"><p class="sub" style="margin:0">Ninguno de tus clubes juega en esta jornada.</p></div>'}`;
+${copa ? '<p class="sub capnote">Partido único. El 1/X/2 cuenta a los 90 minutos; si hay prórroga o penaltis, no cambia el 1/X/2 pero sí quién pasa (+5 si lo aciertas).</p>' : ''}
+${cards || '<div class="panel"><p class="sub" style="margin:0">Ninguno de tus clubes juega en esta ronda.</p></div>'}
+${cards ? resting : ''}`;
 }
 
-const breakdown = s => [`Resultado ${s.result.points}`, s.bonus ? `Rareza +${s.bonus}` : '', s.lineup ? `Once ${s.lineup.points} (${s.lineup.hits}/11)` : '', s.captain ? 'Capitán ×2' : ''].filter(Boolean).join(' · ');
+const breakdown = s => [`Resultado ${s.result.points}`, s.bonus ? `Rareza +${s.bonus}` : '', s.qualify ? `Pase de ronda +${s.qualify.points}` : '', s.lineup ? `Once ${s.lineup.points} (${s.lineup.hits}/11)` : '', s.captain ? 'Capitán ×2' : ''].filter(Boolean).join(' · ');
 
 function matchCard(m, rules) {
   const state = m.locked ? (m.played ? '' : '<span class="lock on">En juego o cerrado</span>') : '<span class="lock">Abierto hasta el inicio</span>';
@@ -239,14 +252,28 @@ function matchCard(m, rules) {
     return `<div class="lrow"><span class="st ${c.lineup ? 'ok' : ''}">${esc(teamName(c.teamId))}: ${label}${bd ? `<small class="bd">${bd}</small>` : ''}</span>
 <span style="display:flex;gap:8px;align-items:center">${right}${capBtn}<a class="btn small ${m.locked || c.lineup ? '' : 'primary'}" href="#/liga/${roundCache.leagueId}/alineacion/${encodeURIComponent(m.matchId)}/${esc(c.teamId)}">${m.locked ? 'Ver' : c.lineup ? 'Editar' : 'Hacer once'}</a></span></div>`;
   }).join('');
-  return `<article class="mcard"><div class="mtop"><span class="mtitle mt">${crest(m.home.id)}${esc(m.home.name)} – ${crest(m.away.id)}${esc(m.away.name)}</span>${state}</div>
+  // Copa: además del 1/X/2 a los 90 minutos, se elige quién pasa de ronda (cuenta la prórroga y los penaltis)
+  let qrow = '';
+  if (m.copa) {
+    const qbtn = (side, team) => {
+      const sel = m.qualifyPick === side;
+      let cls = 'pbtn';
+      if (m.pass) { if (m.pass === side) cls += ' right'; else if (sel) cls += ' wrong'; }
+      return `<button type="button" class="${cls}" data-act="qualify" data-match="${esc(m.matchId)}" data-side="${side}" aria-pressed="${sel}" ${m.locked ? 'disabled' : ''}><b>${esc(team.name)}</b><small>pasa de ronda</small></button>`;
+    };
+    const note = m.pass ? `Pasa: <b>${esc((m.pass === 'home' ? m.home : m.away).name)}</b>` : (m.played ? 'Empate a los 90: pasará el que gane la prórroga o los penaltis' : '');
+    qrow = `<div class="qlabel">¿Quién pasa de ronda? <span class="sub">+5 puntos</span></div><div class="picks two" role="group" aria-label="Quién pasa">${qbtn('home', m.home)}${qbtn('away', m.away)}</div>${note ? `<p class="sub qnote">${note}</p>` : ''}`;
+  }
+  return `<article class="mcard${m.copa ? ' copa' : ''}"><div class="mtop"><span class="mtitle mt">${crest(m.home.id)}${esc(m.home.name)} – ${crest(m.away.id)}${esc(m.away.name)}</span>${state}</div>
 <div class="mwhen">${m.played ? `<span class="final">${m.score[0]}–${m.score[1]}</span> · ` : ''}${esc(when(m.kickoff, m.played))}</div>
-<div class="picks" role="group" aria-label="Resultado">${btn('1', m.home.name)}${btn('X', 'Empate')}${btn('2', m.away.name)}</div>${clubs}</article>`;
+<div class="picks" role="group" aria-label="Resultado">${btn('1', m.home.name)}${btn('X', m.copa ? 'Empate a los 90' : 'Empate')}${btn('2', m.away.name)}</div>${qrow}${clubs}</article>`;
 }
 
 async function tabRanking(id) {
-  const { ranking } = await api(`/leagues/${id}/ranking`);
-  $('#tab').innerHTML = `<table class="tbl"><thead><tr><th>#</th><th>Jugador</th><th>Puntos</th><th>Monedas</th></tr></thead><tbody>
+  const comp = st.rank || 'all';
+  const { ranking } = await api(`/leagues/${id}/ranking${comp === 'all' ? '' : '?comp=' + comp}`);
+  const seg = `<div class="seg" role="group" aria-label="Clasificación">${[['all', 'Total'], ['liga', 'Liga'], ['copa', 'Copa del Rey']].map(([k, l]) => `<button type="button" data-act="rank-comp" data-comp="${k}" aria-pressed="${comp === k}">${l}</button>`).join('')}</div>`;
+  $('#tab').innerHTML = `${seg}<table class="tbl"><thead><tr><th>#</th><th>Jugador</th><th>Puntos</th><th>Monedas</th></tr></thead><tbody>
 ${ranking.map(r => `<tr class="${r.userId === me.id ? 'me' : ''}"><td>${r.pos}</td><td>${esc(r.name)}</td><td>${r.points}</td><td>${r.coins}</td></tr>`).join('')}</tbody></table>
 <p class="sub">Las monedas son virtuales: 1 por cada 10 puntos. No tienen valor real.</p>`;
 }
@@ -258,7 +285,7 @@ async function tabDuelos(id) {
   $('#tab').innerHTML = `<table class="tbl"><thead><tr><th>#</th><th>Jugador</th><th>G-E-P</th><th>Duelos</th></tr></thead><tbody>
 ${table.map(r => `<tr class="${r.userId === me.id ? 'me' : ''}"><td>${r.pos}</td><td>${esc(r.name)}</td><td>${r.w}-${r.d}-${r.l}</td><td>${r.duelPts}</td></tr>`).join('')}</tbody></table>
 <p class="sub">Victoria 3, empate 1, descanso 1. Solo cuentan las jornadas completas.</p>
-${rounds.map(r => `<h3>Jornada ${r.round}${r.final ? '' : ' · provisional'}</h3><ul class="hist">${r.duels.map(d => {
+${rounds.map(r => `<h3>${esc(roundLabel(r.round))}${r.final ? '' : ' · provisional'}</h3><ul class="hist">${r.duels.map(d => {
     const mine = (d.a.userId === me.id) || (d.b && d.b.userId === me.id);
     if (!d.b) return `<li class="${mine ? 'mine' : ''}"><span><b>${nm(d.a)}</b><small>Descansa esta jornada</small></span><span class="pts">${d.a.points} pts</span></li>`;
     const w = x => d.winner === x.userId ? ' class="win"' : '';
@@ -274,8 +301,8 @@ async function tabPuntos(id) {
   const home = id => teamName(id);
   const list = rounds.map(r => {
     const es = byRound[r], total = es.reduce((a, e) => a + e.total, 0);
-    return `<h3>Jornada ${r} · ${total} pts</h3><ul class="hist">${es.map(e => {
-      const [hId, aId] = e.matchId.split('-');
+    return `<h3>${esc(roundLabel(r))} · ${total} pts</h3><ul class="hist">${es.map(e => {
+      const hId = e.home ?? e.matchId.split('-')[0], aId = e.away ?? e.matchId.split('-')[1];
       const bits = [`Resultado ${e.result.points}`, e.bonus ? `Rareza +${e.bonus}` : '', e.lineup ? `Once ${e.lineup.points}${e.lineup.penalty ? ` (${e.lineup.penalty})` : ''} · ${e.lineup.errors} fallos` : 'Once pendiente', e.captain ? 'Capitán ×2' : ''].filter(Boolean);
       return `<li><span><b>${esc(home(e.teamId))}</b><small>${esc(home(hId))} – ${esc(home(aId))} · ${bits.join(' · ')}</small></span><span class="pts ${e.total ? '' : 'zero'}">${e.total} pts</span></li>`;
     }).join('')}</ul>`;
@@ -291,7 +318,7 @@ const ROW_Y = { POR: 88, DEF: 67, MED: 43, DEL: 17 };
 let ed = null; // { leagueId, match, club, comm, squad, locked, form, slots:{POR:[id|null]...}, active:{pos,i}|null }
 async function viewEditor(leagueId, matchId, teamId) {
   matchId = decodeURIComponent(matchId);
-  const round = st.round ?? meta.currentRound;
+  const round = curRound();
   let d = await getRound(leagueId, round);
   let match = d.matches.find(m => m.matchId === matchId);
   if (!match) { location.hash = '#/liga/' + leagueId; return; }
@@ -411,10 +438,21 @@ app.addEventListener('click', async e => {
     }
     if (act === 'tab') { st.tab = el.dataset.tab; return route(); }
     if (act === 'round') {
-      const cur = st.round ?? meta.currentRound, i = meta.rounds.indexOf(cur) + Number(el.dataset.d);
-      if (meta.rounds[i] !== undefined) { st.round = meta.rounds[i]; route(); }
+      const list = roundList(), i = list.indexOf(curRound()) + Number(el.dataset.d);
+      if (list[i] !== undefined) { st.round = list[i]; route(); }
       return;
     }
+    if (act === 'comp') {
+      st.comp = el.dataset.comp; st.round = null; return route();
+    }
+    if (act === 'qualify') {
+      await api('/predictions', { method: 'PUT', body: { matchId: el.dataset.match, qualify: el.dataset.side } });
+      const mm = roundCache.data.matches.find(x => x.matchId === el.dataset.match);
+      if (mm) mm.qualifyPick = el.dataset.side;
+      const y = window.scrollY; renderJornada(roundCache.data, roundCache.round); window.scrollTo(0, y);
+      toast('Guardado'); return;
+    }
+    if (act === 'rank-comp') { st.rank = el.dataset.comp; return route(); }
     if (act === 'pick') {
       await api('/predictions', { method: 'PUT', body: { matchId: el.dataset.match, pick: el.dataset.pick } });
       // Se actualiza en pantalla sin recargar, para no perder la posición del scroll

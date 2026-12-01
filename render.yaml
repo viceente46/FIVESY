@@ -1,0 +1,18 @@
+# Despliegue en Render: sube el repo y elige «Blueprint». El disco persistente guarda cuentas, ligas y ajustes.
+services:
+  - type: web
+    name: fivesy
+    runtime: docker
+    plan: starter
+    healthCheckPath: /
+    disk:
+      name: fivesy-data
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: ADMIN_TOKEN
+        sync: false
+      - key: SITE_URL
+        sync: false
+      - key: DATA_DIR
+        value: /data

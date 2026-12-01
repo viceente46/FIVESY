@@ -8,6 +8,8 @@ export const COPA_BASE = 100;
 export const copaFile = () => path.join(DATA, 'copa.json');
 export const isCopaRound = r => Number(r) >= COPA_BASE;
 export const copaMatchId = x => `copa${x.round}-${x.home}-${x.away}`;
+// Quién pasa de ronda: gana a los 90 → ese; empate a los 90 → el que se indique en «pass» (prórroga o penaltis). Sin dato: null.
+export const passOf = m => (m.gh === null || m.gh === undefined ? null : m.gh > m.ga ? 'home' : m.ga > m.gh ? 'away' : (m.pass === 'home' || m.pass === 'away' ? m.pass : null));
 
 const isInt = v => Number.isInteger(v);
 
@@ -30,7 +32,9 @@ export function validateCopa(d) {
     if (!x.home || !x.away || String(x.home) === String(x.away)) throw new Error('Cada partido necesita local y visitante distintos');
     if (!x.date || Number.isNaN(new Date(x.date).getTime())) throw new Error(`Partido ${x.home}-${x.away}: la fecha no es válida (usa 2026-12-01T20:00:00Z)`);
     const done = isInt(x.gh) && isInt(x.ga);
-    const m = { round: x.round, home: String(x.home), away: String(x.away), date: new Date(x.date).toISOString(), gh: done ? x.gh : null, ga: done ? x.ga : null };
+    if (x.pass != null && x.pass !== 'home' && x.pass !== 'away') throw new Error(`Partido ${x.home}-${x.away}: «pass» debe ser "home" o "away"`);
+    if (done && x.gh !== x.ga && x.pass != null && x.pass !== (x.gh > x.ga ? 'home' : 'away')) throw new Error(`Partido ${x.home}-${x.away}: no puede pasar el que pierde a los 90 minutos`);
+    const m = { round: x.round, home: String(x.home), away: String(x.away), date: new Date(x.date).toISOString(), gh: done ? x.gh : null, ga: done ? x.ga : null, pass: done && x.gh === x.ga && x.pass ? x.pass : null };
     const id = copaMatchId(m);
     if (seen.has(id)) throw new Error(`Partido repetido: ${id}`);
     seen.add(id);
