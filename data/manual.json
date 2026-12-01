@@ -1,7 +1,7 @@
 {
   "version": 1,
   "season": "2026-27",
-  "updatedAt": "2026-11-30T10:09:44.253Z",
+  "updatedAt": "2026-11-30T12:23:58.782Z",
   "teams": [
     {
       "id": "529",
@@ -18,38 +18,33 @@
           },
           {
             "id": "181701",
-            "x": 12,
-            "y": 70
-          },
-          {
-            "id": "619",
             "x": 37.3,
             "y": 70
           },
           {
-            "id": "900001",
-            "x": 62.7,
+            "id": "619",
+            "x": 88,
             "y": 70
           },
           {
-            "id": "1257",
-            "x": 88,
+            "id": "855",
+            "x": 12,
             "y": 70
           },
           {
             "id": "133609",
-            "x": 12,
-            "y": 45
+            "x": 30.1,
+            "y": 44.9
           },
           {
-            "id": "538",
-            "x": 50,
-            "y": 45
+            "id": "44",
+            "x": 69.3,
+            "y": 44.8
           },
           {
-            "id": "340626",
-            "x": 88,
-            "y": 45
+            "id": "1323",
+            "x": 50.1,
+            "y": 37
           },
           {
             "id": "7334",
@@ -58,13 +53,18 @@
           },
           {
             "id": "1496",
-            "x": 50,
-            "y": 18
+            "x": 48.6,
+            "y": 11.9
           },
           {
             "id": "386828",
             "x": 90,
             "y": 17
+          },
+          {
+            "id": "396623",
+            "x": 63.6,
+            "y": 69.2
           }
         ]
       }
@@ -93,7 +93,7 @@
             "y": 70
           },
           {
-            "id": "295793",
+            "id": "47301",
             "x": 62.7,
             "y": 70
           },
@@ -105,27 +105,27 @@
           {
             "id": "182219",
             "x": 12,
-            "y": 45
+            "y": 18
           },
           {
-            "id": "7712",
-            "x": 50,
-            "y": 45
+            "id": "133185",
+            "x": 32,
+            "y": 45.2
           },
           {
             "id": "336594",
-            "x": 88,
-            "y": 45
+            "x": 67.9,
+            "y": 43.8
           },
           {
             "id": "927",
-            "x": 12,
-            "y": 18
+            "x": 50.9,
+            "y": 34.8
           },
           {
             "id": "6009",
-            "x": 50,
-            "y": 18
+            "x": 50.1,
+            "y": 11.9
           },
           {
             "id": "323935",
@@ -141,15 +141,131 @@
       "code": "BIL",
       "rank": 4,
       "formation": "4-3-3",
-      "lineup": null
+      "lineup": {
+        "players": [
+          {
+            "id": "47270",
+            "x": 50,
+            "y": 90
+          },
+          {
+            "id": "622",
+            "x": 40,
+            "y": 70
+          },
+          {
+            "id": "183849",
+            "x": 60,
+            "y": 70
+          },
+          {
+            "id": "313025",
+            "x": 80,
+            "y": 70
+          },
+          {
+            "id": "47273",
+            "x": 20,
+            "y": 70
+          },
+          {
+            "id": "332307",
+            "x": 29.8,
+            "y": 45.1
+          },
+          {
+            "id": "437643",
+            "x": 68.5,
+            "y": 45
+          },
+          {
+            "id": "128398",
+            "x": 51.4,
+            "y": 32.9
+          },
+          {
+            "id": "183799",
+            "x": 18.8,
+            "y": 20.7
+          },
+          {
+            "id": "30510",
+            "x": 83.8,
+            "y": 19.8
+          },
+          {
+            "id": "47294",
+            "x": 49.6,
+            "y": 10.4
+          }
+        ]
+      }
     },
     {
       "id": "532",
       "name": "Valencia",
       "code": "VAL",
       "rank": 12,
-      "formation": "4-3-3",
-      "lineup": null
+      "formation": "4-4-2",
+      "lineup": {
+        "players": [
+          {
+            "id": "401983",
+            "x": 50,
+            "y": 90
+          },
+          {
+            "id": "181582",
+            "x": 40,
+            "y": 70
+          },
+          {
+            "id": "333672",
+            "x": 60,
+            "y": 70
+          },
+          {
+            "id": "918",
+            "x": 20,
+            "y": 70
+          },
+          {
+            "id": "26302",
+            "x": 80,
+            "y": 70
+          },
+          {
+            "id": "46933",
+            "x": 20,
+            "y": 45
+          },
+          {
+            "id": "31406",
+            "x": 66.7,
+            "y": 18
+          },
+          {
+            "id": "47463",
+            "x": 60,
+            "y": 45
+          },
+          {
+            "id": "439578",
+            "x": 80,
+            "y": 45
+          },
+          {
+            "id": "47264",
+            "x": 33.3,
+            "y": 18
+          },
+          {
+            "id": "315699",
+            "x": 40,
+            "y": 45
+          }
+        ]
+      }
     },
     {
       "id": "533",
@@ -157,14 +273,72 @@
       "code": "VIL",
       "rank": 5,
       "formation": "4-3-3",
-      "lineup": null
+      "lineup": {
+        "players": [
+          {
+            "id": "1139",
+            "x": 50,
+            "y": 90
+          },
+          {
+            "id": "21997",
+            "x": 60,
+            "y": 70
+          },
+          {
+            "id": "435552",
+            "x": 40,
+            "y": 70
+          },
+          {
+            "id": "184420",
+            "x": 20,
+            "y": 70
+          },
+          {
+            "id": "355994",
+            "x": 80,
+            "y": 70
+          },
+          {
+            "id": "20696",
+            "x": 25,
+            "y": 45
+          },
+          {
+            "id": "47541",
+            "x": 50,
+            "y": 45
+          },
+          {
+            "id": "51016",
+            "x": 75,
+            "y": 18
+          },
+          {
+            "id": "351587",
+            "x": 25,
+            "y": 18
+          },
+          {
+            "id": "180496",
+            "x": 50,
+            "y": 18
+          },
+          {
+            "id": "548734",
+            "x": 75,
+            "y": 45
+          }
+        ]
+      }
     },
     {
       "id": "536",
       "name": "Sevilla",
       "code": "SEV",
       "rank": 17,
-      "formation": "4-4-2",
+      "formation": "4-3-3",
       "lineup": {
         "players": [
           {
@@ -174,53 +348,53 @@
           },
           {
             "id": "11421",
-            "x": 12,
+            "x": 20,
             "y": 70
           },
           {
             "id": "338902",
-            "x": 37.3,
+            "x": 60,
             "y": 70
           },
           {
             "id": "297311",
-            "x": 62.7,
+            "x": 40,
             "y": 70
           },
           {
             "id": "119742",
-            "x": 88,
+            "x": 80,
             "y": 70
           },
           {
             "id": "135749",
-            "x": 12,
-            "y": 45
+            "x": 25,
+            "y": 18
           },
           {
             "id": "22254",
-            "x": 37.3,
+            "x": 50,
             "y": 45
           },
           {
             "id": "21004",
-            "x": 62.7,
+            "x": 75,
             "y": 45
           },
           {
             "id": "48471",
-            "x": 88,
-            "y": 45
+            "x": 75,
+            "y": 18
           },
           {
             "id": "322560",
-            "x": 12,
+            "x": 50,
             "y": 18
           },
           {
-            "id": "185398",
-            "x": 88,
-            "y": 18
+            "id": "104821",
+            "x": 25,
+            "y": 45
           }
         ]
       }
@@ -230,8 +404,66 @@
       "name": "Celta Vigo",
       "code": "CEL",
       "rank": 7,
-      "formation": "4-3-3",
-      "lineup": null
+      "formation": "5-3-2",
+      "lineup": {
+        "players": [
+          {
+            "id": "30765",
+            "x": 50,
+            "y": 90
+          },
+          {
+            "id": "384135",
+            "x": 66.7,
+            "y": 70
+          },
+          {
+            "id": "2278",
+            "x": 33.3,
+            "y": 70
+          },
+          {
+            "id": "329722",
+            "x": 50,
+            "y": 70
+          },
+          {
+            "id": "46711",
+            "x": 35.2,
+            "y": 46.4
+          },
+          {
+            "id": "162123",
+            "x": 64.9,
+            "y": 46.6
+          },
+          {
+            "id": "320517",
+            "x": 48.6,
+            "y": 15.8
+          },
+          {
+            "id": "47566",
+            "x": 13.2,
+            "y": 54.9
+          },
+          {
+            "id": "179955",
+            "x": 88.8,
+            "y": 54.2
+          },
+          {
+            "id": "269163",
+            "x": 16.6,
+            "y": 26.7
+          },
+          {
+            "id": "329720",
+            "x": 80.9,
+            "y": 22.4
+          }
+        ]
+      }
     },
     {
       "id": "541",
@@ -253,12 +485,12 @@
           },
           {
             "id": "1145",
-            "x": 37.3,
+            "x": 62.7,
             "y": 70
           },
           {
             "id": "361497",
-            "x": 62.7,
+            "x": 37.3,
             "y": 70
           },
           {
@@ -268,32 +500,32 @@
           },
           {
             "id": "1271",
-            "x": 12,
-            "y": 45
+            "x": 28.5,
+            "y": 45.4
           },
           {
-            "id": "129718",
-            "x": 50,
-            "y": 45
+            "id": "636",
+            "x": 71.8,
+            "y": 42.7
           },
           {
             "id": "291964",
-            "x": 88,
-            "y": 45
+            "x": 49.6,
+            "y": 31.3
           },
           {
             "id": "513776",
-            "x": 12,
+            "x": 88,
             "y": 18
           },
           {
             "id": "278",
-            "x": 50,
-            "y": 18
+            "x": 50.2,
+            "y": 10.4
           },
           {
             "id": "762",
-            "x": 88,
+            "x": 12,
             "y": 18
           }
         ]
@@ -304,8 +536,66 @@
       "name": "Alaves",
       "code": "ALA",
       "rank": 15,
-      "formation": "4-3-3",
-      "lineup": null
+      "formation": "3-5-2",
+      "lineup": {
+        "players": [
+          {
+            "id": "47353",
+            "x": 50,
+            "y": 90
+          },
+          {
+            "id": "6233",
+            "x": 25,
+            "y": 70
+          },
+          {
+            "id": "18740",
+            "x": 50,
+            "y": 70
+          },
+          {
+            "id": "106759",
+            "x": 75,
+            "y": 70
+          },
+          {
+            "id": "183751",
+            "x": 16.7,
+            "y": 45
+          },
+          {
+            "id": "162686",
+            "x": 33.3,
+            "y": 45
+          },
+          {
+            "id": "1461",
+            "x": 50,
+            "y": 45
+          },
+          {
+            "id": "139001",
+            "x": 66.7,
+            "y": 45
+          },
+          {
+            "id": "47181",
+            "x": 66.7,
+            "y": 18
+          },
+          {
+            "id": "760",
+            "x": 33.3,
+            "y": 18
+          },
+          {
+            "id": "331369",
+            "x": 83.3,
+            "y": 45
+          }
+        ]
+      }
     },
     {
       "id": "543",
@@ -378,8 +668,66 @@
       "name": "Getafe",
       "code": "GET",
       "rank": 13,
-      "formation": "4-3-3",
-      "lineup": null
+      "formation": "3-5-2",
+      "lineup": {
+        "players": [
+          {
+            "id": "47247",
+            "x": 50,
+            "y": 90
+          },
+          {
+            "id": "484474",
+            "x": 25,
+            "y": 70
+          },
+          {
+            "id": "180927",
+            "x": 50,
+            "y": 70
+          },
+          {
+            "id": "1489",
+            "x": 75,
+            "y": 70
+          },
+          {
+            "id": "64268",
+            "x": 16.7,
+            "y": 45
+          },
+          {
+            "id": "187987",
+            "x": 50,
+            "y": 45
+          },
+          {
+            "id": "24882",
+            "x": 33.3,
+            "y": 45
+          },
+          {
+            "id": "343205",
+            "x": 66.7,
+            "y": 45
+          },
+          {
+            "id": "388013",
+            "x": 83.3,
+            "y": 45
+          },
+          {
+            "id": "195512",
+            "x": 33.3,
+            "y": 18
+          },
+          {
+            "id": "47499",
+            "x": 66.7,
+            "y": 18
+          }
+        ]
+      }
     },
     {
       "id": "548",
@@ -387,7 +735,65 @@
       "code": "RSO",
       "rank": 11,
       "formation": "4-3-3",
-      "lineup": null
+      "lineup": {
+        "players": [
+          {
+            "id": "47269",
+            "x": 50,
+            "y": 90
+          },
+          {
+            "id": "405073",
+            "x": 40,
+            "y": 70
+          },
+          {
+            "id": "23",
+            "x": 20,
+            "y": 70
+          },
+          {
+            "id": "276184",
+            "x": 60,
+            "y": 70
+          },
+          {
+            "id": "386859",
+            "x": 80,
+            "y": 70
+          },
+          {
+            "id": "287654",
+            "x": 25,
+            "y": 45
+          },
+          {
+            "id": "7332",
+            "x": 75,
+            "y": 18
+          },
+          {
+            "id": "183744",
+            "x": 75,
+            "y": 45
+          },
+          {
+            "id": "925",
+            "x": 25,
+            "y": 18
+          },
+          {
+            "id": "47323",
+            "x": 50,
+            "y": 18
+          },
+          {
+            "id": "930",
+            "x": 50,
+            "y": 45
+          }
+        ]
+      }
     },
     {
       "id": "727",
@@ -395,7 +801,65 @@
       "code": "OSA",
       "rank": 9,
       "formation": "4-3-3",
-      "lineup": null
+      "lineup": {
+        "players": [
+          {
+            "id": "46646",
+            "x": 50,
+            "y": 90
+          },
+          {
+            "id": "279822",
+            "x": 60,
+            "y": 70
+          },
+          {
+            "id": "47533",
+            "x": 40,
+            "y": 70
+          },
+          {
+            "id": "18867",
+            "x": 20,
+            "y": 70
+          },
+          {
+            "id": "21701",
+            "x": 80,
+            "y": 70
+          },
+          {
+            "id": "67939",
+            "x": 50.1,
+            "y": 30.4
+          },
+          {
+            "id": "46662",
+            "x": 25,
+            "y": 45
+          },
+          {
+            "id": "46658",
+            "x": 75,
+            "y": 18
+          },
+          {
+            "id": "46746",
+            "x": 50.2,
+            "y": 10.7
+          },
+          {
+            "id": "264470",
+            "x": 25,
+            "y": 18
+          },
+          {
+            "id": "47574",
+            "x": 72.8,
+            "y": 44.9
+          }
+        ]
+      }
     },
     {
       "id": "728",
@@ -403,7 +867,65 @@
       "code": "RAY",
       "rank": 8,
       "formation": "4-3-3",
-      "lineup": null
+      "lineup": {
+        "players": [
+          {
+            "id": "30441",
+            "x": 50,
+            "y": 90
+          },
+          {
+            "id": "18895",
+            "x": 60,
+            "y": 70
+          },
+          {
+            "id": "41552",
+            "x": 40,
+            "y": 70
+          },
+          {
+            "id": "1703",
+            "x": 80,
+            "y": 70
+          },
+          {
+            "id": "47329",
+            "x": 20,
+            "y": 70
+          },
+          {
+            "id": "131546",
+            "x": 50,
+            "y": 45
+          },
+          {
+            "id": "47543",
+            "x": 25,
+            "y": 18
+          },
+          {
+            "id": "128582",
+            "x": 75,
+            "y": 18
+          },
+          {
+            "id": "548809",
+            "x": 25,
+            "y": 45
+          },
+          {
+            "id": "122657",
+            "x": 50,
+            "y": 18
+          },
+          {
+            "id": "47285",
+            "x": 75,
+            "y": 45
+          }
+        ]
+      }
     },
     {
       "id": "9001",
@@ -412,7 +934,65 @@
       "apiId": "797",
       "rank": 10,
       "formation": "4-3-3",
-      "lineup": null
+      "lineup": {
+        "players": [
+          {
+            "id": "910006",
+            "x": 50,
+            "y": 90
+          },
+          {
+            "id": "910001",
+            "x": 60,
+            "y": 70
+          },
+          {
+            "id": "910002",
+            "x": 20,
+            "y": 70
+          },
+          {
+            "id": "910007",
+            "x": 80,
+            "y": 70
+          },
+          {
+            "id": "910011",
+            "x": 40,
+            "y": 70
+          },
+          {
+            "id": "910004",
+            "x": 25,
+            "y": 45
+          },
+          {
+            "id": "910008",
+            "x": 50,
+            "y": 45
+          },
+          {
+            "id": "910009",
+            "x": 75,
+            "y": 45
+          },
+          {
+            "id": "910003",
+            "x": 25,
+            "y": 18
+          },
+          {
+            "id": "910005",
+            "x": 50,
+            "y": 18
+          },
+          {
+            "id": "910010",
+            "x": 75,
+            "y": 18
+          }
+        ]
+      }
     },
     {
       "id": "9002",
@@ -421,7 +1001,65 @@
       "apiId": "539",
       "rank": 10,
       "formation": "4-3-3",
-      "lineup": null
+      "lineup": {
+        "players": [
+          {
+            "id": "910029",
+            "x": 50,
+            "y": 90
+          },
+          {
+            "id": "910034",
+            "x": 40,
+            "y": 70
+          },
+          {
+            "id": "910049",
+            "x": 20,
+            "y": 70
+          },
+          {
+            "id": "910038",
+            "x": 60,
+            "y": 70
+          },
+          {
+            "id": "910037",
+            "x": 80,
+            "y": 70
+          },
+          {
+            "id": "910031",
+            "x": 25,
+            "y": 45
+          },
+          {
+            "id": "910035",
+            "x": 50,
+            "y": 45
+          },
+          {
+            "id": "910041",
+            "x": 75,
+            "y": 45
+          },
+          {
+            "id": "910032",
+            "x": 75,
+            "y": 18
+          },
+          {
+            "id": "910033",
+            "x": 50,
+            "y": 18
+          },
+          {
+            "id": "910036",
+            "x": 25,
+            "y": 18
+          }
+        ]
+      }
     },
     {
       "id": "9003",
@@ -429,7 +1067,7 @@
       "code": "MÁL",
       "apiId": "535",
       "rank": 10,
-      "formation": "4-3-3",
+      "formation": "3-5-2",
       "lineup": {
         "players": [
           {
@@ -438,28 +1076,28 @@
             "y": 90
           },
           {
-            "id": "910061",
-            "x": 12,
+            "id": "910058",
+            "x": 25,
             "y": 70
           },
           {
             "id": "910060",
-            "x": 37.3,
-            "y": 70
-          },
-          {
-            "id": "910056",
-            "x": 62.7,
+            "x": 50,
             "y": 70
           },
           {
             "id": "910063",
-            "x": 88,
+            "x": 75,
             "y": 70
           },
           {
+            "id": "910068",
+            "x": 16.7,
+            "y": 45
+          },
+          {
             "id": "910069",
-            "x": 12,
+            "x": 33.3,
             "y": 45
           },
           {
@@ -469,22 +1107,22 @@
           },
           {
             "id": "910075",
-            "x": 88,
+            "x": 83.3,
             "y": 45
           },
           {
-            "id": "910066",
-            "x": 12,
-            "y": 18
+            "id": "910070",
+            "x": 66.7,
+            "y": 45
           },
           {
             "id": "910080",
-            "x": 50,
+            "x": 33.3,
             "y": 18
           },
           {
             "id": "910081",
-            "x": 88,
+            "x": 66.7,
             "y": 18
           }
         ]
@@ -496,8 +1134,66 @@
       "code": "DEP",
       "apiId": "544",
       "rank": 10,
-      "formation": "4-3-3",
-      "lineup": null
+      "formation": "4-4-2",
+      "lineup": {
+        "players": [
+          {
+            "id": "910083",
+            "x": 50,
+            "y": 90
+          },
+          {
+            "id": "910084",
+            "x": 40,
+            "y": 70
+          },
+          {
+            "id": "910085",
+            "x": 20,
+            "y": 70
+          },
+          {
+            "id": "910090",
+            "x": 60,
+            "y": 70
+          },
+          {
+            "id": "910091",
+            "x": 80,
+            "y": 70
+          },
+          {
+            "id": "910098",
+            "x": 80,
+            "y": 45
+          },
+          {
+            "id": "910087",
+            "x": 40,
+            "y": 45
+          },
+          {
+            "id": "910092",
+            "x": 60,
+            "y": 45
+          },
+          {
+            "id": "910088",
+            "x": 33.3,
+            "y": 18
+          },
+          {
+            "id": "910089",
+            "x": 20,
+            "y": 45
+          },
+          {
+            "id": "910094",
+            "x": 66.7,
+            "y": 18
+          }
+        ]
+      }
     },
     {
       "id": "9005",
@@ -505,8 +1201,66 @@
       "code": "ESP",
       "apiId": "540",
       "rank": 10,
-      "formation": "4-3-3",
-      "lineup": null
+      "formation": "5-3-2",
+      "lineup": {
+        "players": [
+          {
+            "id": "910115",
+            "x": 50,
+            "y": 90
+          },
+          {
+            "id": "910111",
+            "x": 50,
+            "y": 70
+          },
+          {
+            "id": "910112",
+            "x": 66.7,
+            "y": 70
+          },
+          {
+            "id": "910117",
+            "x": 16.7,
+            "y": 70
+          },
+          {
+            "id": "910118",
+            "x": 33.3,
+            "y": 70
+          },
+          {
+            "id": "910113",
+            "x": 25,
+            "y": 45
+          },
+          {
+            "id": "910124",
+            "x": 83.3,
+            "y": 70
+          },
+          {
+            "id": "910121",
+            "x": 50,
+            "y": 45
+          },
+          {
+            "id": "910114",
+            "x": 33.3,
+            "y": 18
+          },
+          {
+            "id": "910116",
+            "x": 75,
+            "y": 45
+          },
+          {
+            "id": "910123",
+            "x": 66.7,
+            "y": 18
+          }
+        ]
+      }
     },
     {
       "id": "9006",
@@ -534,21 +1288,21 @@
           },
           {
             "id": "910143",
-            "x": 62.7,
-            "y": 70
-          },
-          {
-            "id": "910140",
             "x": 88,
             "y": 70
           },
           {
-            "id": "910153",
+            "id": "910142",
+            "x": 62.7,
+            "y": 70
+          },
+          {
+            "id": "910151",
             "x": 12,
             "y": 45
           },
           {
-            "id": "910151",
+            "id": "910146",
             "x": 50,
             "y": 45
           },
@@ -568,7 +1322,7 @@
             "y": 18
           },
           {
-            "id": "910146",
+            "id": "910159",
             "x": 88,
             "y": 18
           }
@@ -727,7 +1481,7 @@
       "name": "Marc Bernal",
       "pos": "MED",
       "pct": 6,
-      "status": "ok",
+      "status": "duda",
       "photo": "https://media.api-sports.io/football/players/433396.png"
     },
     {
@@ -753,8 +1507,8 @@
       "team": "529",
       "name": "Fermín",
       "pos": "MED",
-      "pct": 70,
-      "status": "ok",
+      "pct": 0,
+      "status": "baja",
       "photo": "https://media.api-sports.io/football/players/340626.png"
     },
     {
@@ -780,7 +1534,7 @@
       "team": "529",
       "name": "Dani Olmo",
       "pos": "MED",
-      "pct": 40,
+      "pct": 70,
       "status": "ok",
       "photo": "https://media.api-sports.io/football/players/1323.png"
     },
@@ -798,7 +1552,7 @@
       "team": "529",
       "name": "Rodri",
       "pos": "MED",
-      "pct": 6,
+      "pct": 60,
       "status": "ok",
       "photo": "https://media.api-sports.io/football/players/44.png"
     },
@@ -815,9 +1569,9 @@
       "id": "538",
       "team": "529",
       "name": "F. de Jong",
-      "pos": "DEF",
-      "pct": 75,
-      "status": "ok",
+      "pos": "MED",
+      "pct": 0,
+      "status": "baja",
       "photo": "https://media.api-sports.io/football/players/538.png"
     },
     {
@@ -826,7 +1580,7 @@
       "name": "H. Abdelkarim",
       "pos": "DEL",
       "pct": 6,
-      "status": "ok",
+      "status": "duda",
       "photo": "https://media.api-sports.io/football/players/550547.png"
     },
     {
@@ -843,8 +1597,8 @@
       "team": "529",
       "name": "R. Bardghji",
       "pos": "DEL",
-      "pct": 6,
-      "status": "ok",
+      "pct": 0,
+      "status": "baja",
       "photo": "https://media.api-sports.io/football/players/338958.png"
     },
     {
@@ -888,7 +1642,7 @@
       "team": "529",
       "name": "Raphinha",
       "pos": "DEL",
-      "pct": 85,
+      "pct": 98,
       "status": "ok",
       "photo": "https://media.api-sports.io/football/players/1496.png"
     },
@@ -969,7 +1723,7 @@
       "team": "530",
       "name": "Alejandro Grimaldo",
       "pos": "DEF",
-      "pct": 60,
+      "pct": 99,
       "status": "ok",
       "photo": "https://media.api-sports.io/football/players/563.png"
     },
@@ -979,7 +1733,7 @@
       "name": "Cristian Romero",
       "pos": "DEF",
       "pct": 6,
-      "status": "ok",
+      "status": "duda",
       "photo": "https://media.api-sports.io/football/players/30776.png"
     },
     {
@@ -996,7 +1750,7 @@
       "team": "530",
       "name": "Dávid Hancko",
       "pos": "DEF",
-      "pct": 75,
+      "pct": 80,
       "status": "ok",
       "photo": "https://media.api-sports.io/football/players/30399.png"
     },
@@ -1014,8 +1768,8 @@
       "team": "530",
       "name": "Marc Pubill",
       "pos": "DEF",
-      "pct": 80,
-      "status": "ok",
+      "pct": 0,
+      "status": "baja",
       "photo": "https://media.api-sports.io/football/players/295793.png"
     },
     {
@@ -1023,7 +1777,7 @@
       "team": "530",
       "name": "Robin Le Normand",
       "pos": "DEF",
-      "pct": 69,
+      "pct": 60,
       "status": "ok",
       "photo": "https://media.api-sports.io/football/players/47301.png"
     },
@@ -1032,7 +1786,7 @@
       "team": "530",
       "name": "Johnny Cardoso",
       "pos": "MED",
-      "pct": 6,
+      "pct": 60,
       "status": "ok",
       "photo": "https://media.api-sports.io/football/players/133185.png"
     },
@@ -1104,8 +1858,8 @@
       "team": "530",
       "name": "Ademola Lookman",
       "pos": "DEL",
-      "pct": 6,
-      "status": "ok",
+      "pct": 0,
+      "status": "baja",
       "photo": "https://media.api-sports.io/football/players/18767.png"
     },
     {
@@ -1122,8 +1876,8 @@
       "team": "530",
       "name": "Alexander Sørloth",
       "pos": "DEL",
-      "pct": 53,
-      "status": "ok",
+      "pct": 0,
+      "status": "baja",
       "photo": "https://media.api-sports.io/football/players/8492.png"
     },
     {
@@ -1203,8 +1957,8 @@
       "team": "531",
       "name": "Unai Eguíluz",
       "pos": "DEF",
-      "pct": 6,
-      "status": "ok",
+      "pct": 0,
+      "status": "baja",
       "photo": "https://media.api-sports.io/football/players/332305.png"
     },
     {
@@ -1212,7 +1966,7 @@
       "team": "531",
       "name": "Aymeric Laporte",
       "pos": "DEF",
-      "pct": 6,
+      "pct": 70,
       "status": "ok",
       "photo": "https://media.api-sports.io/football/players/622.png"
     },
@@ -1257,7 +2011,7 @@
       "team": "531",
       "name": "Hugo Rincón",
       "pos": "DEF",
-      "pct": 6,
+      "pct": 80,
       "status": "ok",
       "photo": "https://media.api-sports.io/football/players/313025.png"
     },
@@ -1267,7 +2021,7 @@
       "name": "Dani Vivian",
       "pos": "DEF",
       "pct": 71,
-      "status": "ok",
+      "status": "duda",
       "photo": "https://media.api-sports.io/football/players/47278.png"
     },
     {
@@ -1275,7 +2029,7 @@
       "team": "531",
       "name": "Peio Canales",
       "pos": "MED",
-      "pct": 20,
+      "pct": 65,
       "status": "ok",
       "photo": "https://media.api-sports.io/football/players/437643.png"
     },
@@ -1284,7 +2038,7 @@
       "team": "531",
       "name": "Beñat Gerenabarrena",
       "pos": "MED",
-      "pct": 6,
+      "pct": 70,
       "status": "ok",
       "photo": "https://media.api-sports.io/football/players/332307.png"
     },
@@ -1320,8 +2074,8 @@
       "team": "531",
       "name": "Ruíz de Galarreta",
       "pos": "MED",
-      "pct": 81,
-      "status": "ok",
+      "pct": 0,
+      "status": "baja",
       "photo": "https://media.api-sports.io/football/players/47007.png"
     },
     {
@@ -1329,7 +2083,7 @@
       "team": "531",
       "name": "Oihan Sancet",
       "pos": "MED",
-      "pct": 24,
+      "pct": 80,
       "status": "ok",
       "photo": "https://media.api-sports.io/football/players/128398.png"
     },
@@ -1365,8 +2119,8 @@
       "team": "531",
       "name": "Gorka Guruzeta",
       "pos": "DEL",
-      "pct": 53,
-      "status": "ok",
+      "pct": 0,
+      "status": "baja",
       "photo": "https://media.api-sports.io/football/players/47291.png"
     },
     {
@@ -1393,7 +2147,7 @@
       "name": "Maroan Sannadi",
       "pos": "DEL",
       "pct": 68,
-      "status": "ok",
+      "status": "duda",
       "photo": "https://media.api-sports.io/football/players/287680.png"
     },
     {
@@ -1419,7 +2173,7 @@
       "team": "531",
       "name": "I. Williams",
       "pos": "DEL",
-      "pct": 22,
+      "pct": 85,
       "status": "ok",
       "photo": "https://media.api-sports.io/football/players/47294.png"
     },
@@ -1428,7 +2182,7 @@
       "team": "531",
       "name": "Nico Williams",
       "pos": "MED",
-      "pct": 35,
+      "pct": 90,
       "status": "ok",
       "photo": "https://media.api-sports.io/football/players/183799.png"
     },
@@ -1464,7 +2218,7 @@
       "team": "532",
       "name": "Copete",
       "pos": "DEF",
-      "pct": 6,
+      "pct": 70,
       "status": "ok",
       "photo": "https://media.api-sports.io/football/players/181582.png"
     },
@@ -1555,7 +2309,7 @@
       "name": "Jesús Vázquez",
       "pos": "DEF",
       "pct": 37,
-      "status": "ok",
+      "status": "duda",
       "photo": "https://media.api-sports.io/football/players/162175.png"
     },
     {
@@ -1599,7 +2353,7 @@
       "team": "532",
       "name": "Pepelu",
       "pos": "MED",
-      "pct": 53,
+      "pct": 90,
       "status": "ok",
       "photo": "https://media.api-sports.io/football/players/47463.png"
     },
@@ -1653,7 +2407,7 @@
       "team": "532",
       "name": "Hugo Duro",
       "pos": "DEL",
-      "pct": 54,
+      "pct": 75,
       "status": "ok",
       "photo": "https://media.api-sports.io/football/players/47264.png"
     },
@@ -1671,7 +2425,7 @@
       "team": "532",
       "name": "David Otorbi",
       "pos": "MED",
-      "pct": 6,
+      "pct": 60,
       "status": "ok",
       "photo": "https://media.api-sports.io/football/players/439578.png"
     },
@@ -1698,7 +2452,7 @@
       "team": "532",
       "name": "U. Sadiq",
       "pos": "DEL",
-      "pct": 52,
+      "pct": 85,
       "status": "ok",
       "photo": "https://media.api-sports.io/football/players/31406.png"
     },
@@ -1707,7 +2461,7 @@
       "team": "532",
       "name": "Pablo Carmine Maffeo Becerra",
       "pos": "DEF",
-      "pct": 6,
+      "pct": 55,
       "status": "ok",
       "photo": "https://media.api-sports.io/football/players/26302.png"
     },
@@ -1761,7 +2515,7 @@
       "team": "533",
       "name": "P. Gulácsi",
       "pos": "POR",
-      "pct": 6,
+      "pct": 90,
       "status": "ok",
       "photo": "https://media.api-sports.io/football/players/1139.png"
     },
@@ -1815,7 +2569,7 @@
       "team": "533",
       "name": "Logan Costa",
       "pos": "DEF",
-      "pct": 99,
+      "pct": 85,
       "status": "ok",
       "photo": "https://media.api-sports.io/football/players/21997.png"
     },
@@ -1825,7 +2579,7 @@
       "name": "J. Foyth",
       "pos": "DEF",
       "pct": 68,
-      "status": "ok",
+      "status": "duda",
       "photo": "https://media.api-sports.io/football/players/166.png"
     },
     {
@@ -1833,7 +2587,7 @@
       "team": "533",
       "name": "A. Freeman",
       "pos": "DEF",
-      "pct": 6,
+      "pct": 75,
       "status": "ok",
       "photo": "https://media.api-sports.io/football/players/355994.png"
     },
@@ -1851,7 +2605,7 @@
       "team": "533",
       "name": "Pau Navarro",
       "pos": "DEF",
-      "pct": 82,
+      "pct": 65,
       "status": "ok",
       "photo": "https://media.api-sports.io/football/players/435552.png"
     },
@@ -1869,7 +2623,7 @@
       "team": "533",
       "name": "Carlos Romero",
       "pos": "DEF",
-      "pct": 6,
+      "pct": 70,
       "status": "ok",
       "photo": "https://media.api-sports.io/football/players/184420.png"
     },
@@ -1879,7 +2633,7 @@
       "name": "Renato Veiga",
       "pos": "DEF",
       "pct": 6,
-      "status": "ok",
+      "status": "duda",
       "photo": "https://media.api-sports.io/football/players/336671.png"
     },
     {
@@ -1896,7 +2650,7 @@
       "team": "533",
       "name": "T. Buchanan",
       "pos": "MED",
-      "pct": 38,
+      "pct": 75,
       "status": "ok",
       "photo": "https://media.api-sports.io/football/players/51016.png"
     },
@@ -1914,8 +2668,8 @@
       "team": "533",
       "name": "A. Diatta",
       "pos": "MED",
-      "pct": 6,
-      "status": "ok",
+      "pct": 0,
+      "status": "baja",
       "photo": "https://media.api-sports.io/football/players/463280.png"
     },
     {
@@ -1932,7 +2686,7 @@
       "team": "533",
       "name": "C. Macia",
       "pos": "MED",
-      "pct": 6,
+      "pct": 58,
       "status": "ok",
       "photo": "https://media.api-sports.io/football/players/548734.png"
     },
@@ -1959,8 +2713,8 @@
       "team": "533",
       "name": "N. Saliba",
       "pos": "MED",
-      "pct": 6,
-      "status": "ok",
+      "pct": 0,
+      "status": "baja",
       "photo": "https://media.api-sports.io/football/players/294824.png"
     },
     {
@@ -1978,7 +2732,7 @@
       "name": "Ilias Akhomach",
       "pos": "DEL",
       "pct": 6,
-      "status": "ok",
+      "status": "duda",
       "photo": "https://media.api-sports.io/football/players/290740.png"
     },
     {
@@ -2004,7 +2758,7 @@
       "team": "533",
       "name": "G. Mikautadze",
       "pos": "DEL",
-      "pct": 6,
+      "pct": 80,
       "status": "ok",
       "photo": "https://media.api-sports.io/football/players/180496.png"
     },
@@ -2022,7 +2776,7 @@
       "team": "533",
       "name": "T. Oluwaseyi",
       "pos": "MED",
-      "pct": 6,
+      "pct": 70,
       "status": "ok",
       "photo": "https://media.api-sports.io/football/players/351587.png"
     },
@@ -2094,8 +2848,8 @@
       "team": "536",
       "name": "José Ángel Carmona",
       "pos": "DEF",
-      "pct": 80,
-      "status": "ok",
+      "pct": 0,
+      "status": "baja",
       "photo": "https://media.api-sports.io/football/players/195923.png"
     },
     {
@@ -2121,8 +2875,8 @@
       "team": "536",
       "name": "Marcão",
       "pos": "DEF",
-      "pct": 36,
-      "status": "ok",
+      "pct": 0,
+      "status": "baja",
       "photo": "https://media.api-sports.io/football/players/433.png"
     },
     {
@@ -2283,8 +3037,8 @@
       "team": "536",
       "name": "Alfon González",
       "pos": "DEL",
-      "pct": 6,
-      "status": "ok",
+      "pct": 0,
+      "status": "baja",
       "photo": "https://media.api-sports.io/football/players/119213.png"
     },
     {
@@ -2310,8 +3064,8 @@
       "team": "536",
       "name": "Miguel Ángel",
       "pos": "DEL",
-      "pct": 6,
-      "status": "ok",
+      "pct": 0,
+      "status": "baja",
       "photo": "https://media.api-sports.io/football/players/438263.png"
     },
     {
@@ -2364,7 +3118,7 @@
       "team": "538",
       "name": "I. Radu",
       "pos": "POR",
-      "pct": 6,
+      "pct": 95,
       "status": "ok",
       "photo": "https://media.api-sports.io/football/players/30765.png"
     },
@@ -2409,8 +3163,8 @@
       "team": "538",
       "name": "A. Faye",
       "pos": "DEF",
-      "pct": 6,
-      "status": "ok",
+      "pct": 0,
+      "status": "baja",
       "photo": "https://media.api-sports.io/football/players/437776.png"
     },
     {
@@ -2418,7 +3172,7 @@
       "team": "538",
       "name": "Javi Galán",
       "pos": "MED",
-      "pct": 6,
+      "pct": 55,
       "status": "ok",
       "photo": "https://media.api-sports.io/football/players/47566.png"
     },
@@ -2427,7 +3181,7 @@
       "team": "538",
       "name": "Yoel Lago",
       "pos": "DEF",
-      "pct": 54,
+      "pct": 80,
       "status": "ok",
       "photo": "https://media.api-sports.io/football/players/329722.png"
     },
@@ -2463,7 +3217,7 @@
       "team": "538",
       "name": "Javi Rodríguez",
       "pos": "DEF",
-      "pct": 87,
+      "pct": 65,
       "status": "ok",
       "photo": "https://media.api-sports.io/football/players/384135.png"
     },
@@ -2472,7 +3226,7 @@
       "team": "538",
       "name": "Javi Rueda",
       "pos": "DEF",
-      "pct": 6,
+      "pct": 70,
       "status": "ok",
       "photo": "https://media.api-sports.io/football/players/179955.png"
     },
@@ -2508,7 +3262,7 @@
       "team": "538",
       "name": "Aleix Febas",
       "pos": "MED",
-      "pct": 6,
+      "pct": 75,
       "status": "ok",
       "photo": "https://media.api-sports.io/football/players/46711.png"
     },
@@ -2526,8 +3280,8 @@
       "team": "538",
       "name": "Miguel Román",
       "pos": "MED",
-      "pct": 6,
-      "status": "ok",
+      "pct": 0,
+      "status": "baja",
       "photo": "https://media.api-sports.io/football/players/333502.png"
     },
     {
@@ -2535,7 +3289,7 @@
       "team": "538",
       "name": "Hugo Álvarez",
       "pos": "DEL",
-      "pct": 23,
+      "pct": 65,
       "status": "ok",
       "photo": "https://media.api-sports.io/football/players/329720.png"
     },
@@ -2571,7 +3325,7 @@
       "team": "538",
       "name": "Pablo Durán",
       "pos": "DEL",
-      "pct": 41,
+      "pct": 68,
       "status": "ok",
       "photo": "https://media.api-sports.io/football/players/320517.png"
     },
@@ -2589,8 +3343,8 @@
       "team": "538",
       "name": "Hugo González",
       "pos": "DEL",
-      "pct": 6,
-      "status": "ok",
+      "pct": 0,
+      "status": "baja",
       "photo": "https://media.api-sports.io/football/players/161875.png"
     },
     {
@@ -2625,7 +3379,7 @@
       "team": "538",
       "name": "W. Swedberg",
       "pos": "DEL",
-      "pct": 39,
+      "pct": 70,
       "status": "ok",
       "photo": "https://media.api-sports.io/football/players/269163.png"
     },
@@ -2688,8 +3442,8 @@
       "team": "541",
       "name": "Raúl Asencio",
       "pos": "DEF",
-      "pct": 81,
-      "status": "ok",
+      "pct": 0,
+      "status": "baja",
       "photo": "https://media.api-sports.io/football/players/341640.png"
     },
     {
@@ -2796,8 +3550,8 @@
       "team": "541",
       "name": "J. Bellingham",
       "pos": "MED",
-      "pct": 90,
-      "status": "ok",
+      "pct": 0,
+      "status": "baja",
       "photo": "https://media.api-sports.io/football/players/129718.png"
     },
     {
@@ -2859,7 +3613,7 @@
       "team": "541",
       "name": "Bernardo Silva",
       "pos": "MED",
-      "pct": 6,
+      "pct": 70,
       "status": "ok",
       "photo": "https://media.api-sports.io/football/players/636.png"
     },
@@ -2904,8 +3658,8 @@
       "team": "541",
       "name": "Endrick",
       "pos": "DEL",
-      "pct": 36,
-      "status": "ok",
+      "pct": 0,
+      "status": "baja",
       "photo": "https://media.api-sports.io/football/players/377122.png"
     },
     {
@@ -2994,7 +3748,7 @@
       "team": "542",
       "name": "Jonny",
       "pos": "DEF",
-      "pct": 6,
+      "pct": 75,
       "status": "ok",
       "photo": "https://media.api-sports.io/football/players/18740.png"
     },
@@ -3003,7 +3757,7 @@
       "team": "542",
       "name": "V. Koski",
       "pos": "DEF",
-      "pct": 6,
+      "pct": 85,
       "status": "ok",
       "photo": "https://media.api-sports.io/football/players/106759.png"
     },
@@ -3013,7 +3767,7 @@
       "name": "Hugo Novoa",
       "pos": "DEL",
       "pct": 6,
-      "status": "ok",
+      "status": "duda",
       "photo": "https://media.api-sports.io/football/players/162170.png"
     },
     {
@@ -3084,7 +3838,7 @@
       "team": "542",
       "name": "Pablo Ibáñez",
       "pos": "MED",
-      "pct": 6,
+      "pct": 85,
       "status": "ok",
       "photo": "https://media.api-sports.io/football/players/139001.png"
     },
@@ -3094,7 +3848,7 @@
       "name": "C. Benavídez",
       "pos": "MED",
       "pct": 38,
-      "status": "ok",
+      "status": "duda",
       "photo": "https://media.api-sports.io/football/players/6085.png"
     },
     {
@@ -3102,8 +3856,8 @@
       "team": "542",
       "name": "Mikel Rodríguez",
       "pos": "MED",
-      "pct": 6,
-      "status": "ok",
+      "pct": 0,
+      "status": "baja",
       "photo": "https://media.api-sports.io/football/players/332645.png"
     },
     {
@@ -3111,7 +3865,7 @@
       "team": "542",
       "name": "Denis Suárez",
       "pos": "MED",
-      "pct": 6,
+      "pct": 70,
       "status": "ok",
       "photo": "https://media.api-sports.io/football/players/1461.png"
     },
@@ -3120,7 +3874,7 @@
       "team": "542",
       "name": "L. Boyé",
       "pos": "DEL",
-      "pct": 6,
+      "pct": 95,
       "status": "ok",
       "photo": "https://media.api-sports.io/football/players/608.png"
     },
@@ -3129,7 +3883,7 @@
       "team": "542",
       "name": "M. Díaz",
       "pos": "DEL",
-      "pct": 6,
+      "pct": 65,
       "status": "ok",
       "photo": "https://media.api-sports.io/football/players/760.png"
     },
@@ -3147,7 +3901,7 @@
       "team": "542",
       "name": "Toni Martínez",
       "pos": "DEL",
-      "pct": 22,
+      "pct": 90,
       "status": "ok",
       "photo": "https://media.api-sports.io/football/players/47181.png"
     },
@@ -3156,7 +3910,7 @@
       "team": "542",
       "name": "Angel Pérez",
       "pos": "MED",
-      "pct": 6,
+      "pct": 88,
       "status": "ok",
       "photo": "https://media.api-sports.io/football/players/331369.png"
     },
@@ -3165,7 +3919,7 @@
       "team": "542",
       "name": "A. Rebbach",
       "pos": "MED",
-      "pct": 6,
+      "pct": 65,
       "status": "ok",
       "photo": "https://media.api-sports.io/football/players/183751.png"
     },
@@ -3310,7 +4064,7 @@
       "name": "Dani Ceballos",
       "pos": "MED",
       "pct": 6,
-      "status": "ok",
+      "status": "duda",
       "photo": "https://media.api-sports.io/football/players/748.png"
     },
     {
@@ -3363,8 +4117,8 @@
       "team": "543",
       "name": "G. Lo Celso",
       "pos": "MED",
-      "pct": 51,
-      "status": "ok",
+      "pct": 0,
+      "status": "baja",
       "photo": "https://media.api-sports.io/football/players/1578.png"
     },
     {
@@ -3507,8 +4261,8 @@
       "team": "546",
       "name": "Dani Carvajal",
       "pos": "DEF",
-      "pct": 6,
-      "status": "ok",
+      "pct": 0,
+      "status": "baja",
       "photo": "https://media.api-sports.io/football/players/733.png"
     },
     {
@@ -3525,8 +4279,8 @@
       "team": "546",
       "name": "D. Dakonam",
       "pos": "DEF",
-      "pct": 52,
-      "status": "ok",
+      "pct": 0,
+      "status": "baja",
       "photo": "https://media.api-sports.io/football/players/47250.png"
     },
     {
@@ -3534,7 +4288,7 @@
       "team": "546",
       "name": "Andrés García",
       "pos": "DEF",
-      "pct": 6,
+      "pct": 70,
       "status": "ok",
       "photo": "https://media.api-sports.io/football/players/388013.png"
     },
@@ -3570,7 +4324,7 @@
       "team": "546",
       "name": "J. Mojica",
       "pos": "DEF",
-      "pct": 6,
+      "pct": 88,
       "status": "ok",
       "photo": "https://media.api-sports.io/football/players/64268.png"
     },
@@ -3588,7 +4342,7 @@
       "team": "546",
       "name": "Z. Romero",
       "pos": "DEF",
-      "pct": 6,
+      "pct": 97,
       "status": "ok",
       "photo": "https://media.api-sports.io/football/players/180927.png"
     },
@@ -3606,7 +4360,7 @@
       "team": "546",
       "name": "J. Valou",
       "pos": "DEF",
-      "pct": 6,
+      "pct": 58,
       "status": "ok",
       "photo": "https://media.api-sports.io/football/players/484474.png"
     },
@@ -3633,7 +4387,7 @@
       "team": "546",
       "name": "N. Gudelj",
       "pos": "MED",
-      "pct": 6,
+      "pct": 78,
       "status": "ok",
       "photo": "https://media.api-sports.io/football/players/1489.png"
     },
@@ -3669,7 +4423,7 @@
       "team": "546",
       "name": "O. Mangala",
       "pos": "MED",
-      "pct": 6,
+      "pct": 65,
       "status": "ok",
       "photo": "https://media.api-sports.io/football/players/24882.png"
     },
@@ -3678,7 +4432,7 @@
       "team": "546",
       "name": "Mario Martín",
       "pos": "MED",
-      "pct": 6,
+      "pct": 55,
       "status": "ok",
       "photo": "https://media.api-sports.io/football/players/343205.png"
     },
@@ -3714,8 +4468,8 @@
       "team": "546",
       "name": "Christantus Uche",
       "pos": "MED",
-      "pct": 67,
-      "status": "ok",
+      "pct": 0,
+      "status": "baja",
       "photo": "https://media.api-sports.io/football/players/403554.png"
     },
     {
@@ -3777,7 +4531,7 @@
       "team": "546",
       "name": "M. Satriano",
       "pos": "DEL",
-      "pct": 6,
+      "pct": 70,
       "status": "ok",
       "photo": "https://media.api-sports.io/football/players/195512.png"
     },
@@ -3786,7 +4540,7 @@
       "team": "546",
       "name": "E. Ünal",
       "pos": "DEL",
-      "pct": 6,
+      "pct": 90,
       "status": "ok",
       "photo": "https://media.api-sports.io/football/players/47499.png"
     },
@@ -3796,7 +4550,7 @@
       "name": "T. Folgado",
       "pos": "POR",
       "pct": 6,
-      "status": "ok",
+      "status": "duda",
       "photo": "https://media.api-sports.io/football/players/431160.png"
     },
     {
@@ -3822,7 +4576,7 @@
       "team": "548",
       "name": "Álex Remiro",
       "pos": "POR",
-      "pct": 69,
+      "pct": 90,
       "status": "ok",
       "photo": "https://media.api-sports.io/football/players/47269.png"
     },
@@ -3849,7 +4603,7 @@
       "team": "548",
       "name": "Héctor Fort",
       "pos": "DEF",
-      "pct": 6,
+      "pct": 75,
       "status": "ok",
       "photo": "https://media.api-sports.io/football/players/386859.png"
     },
@@ -3912,7 +4666,7 @@
       "team": "548",
       "name": "M. Sarr",
       "pos": "DEF",
-      "pct": 6,
+      "pct": 65,
       "status": "ok",
       "photo": "https://media.api-sports.io/football/players/276184.png"
     },
@@ -3939,7 +4693,7 @@
       "team": "548",
       "name": "Jon Gorrotxategi",
       "pos": "MED",
-      "pct": 6,
+      "pct": 80,
       "status": "ok",
       "photo": "https://media.api-sports.io/football/players/287654.png"
     },
@@ -3948,8 +4702,8 @@
       "team": "548",
       "name": "Y. Herrera",
       "pos": "MED",
-      "pct": 6,
-      "status": "ok",
+      "pct": 0,
+      "status": "baja",
       "photo": "https://media.api-sports.io/football/players/2449.png"
     },
     {
@@ -3975,7 +4729,7 @@
       "team": "548",
       "name": "Carlos Soler",
       "pos": "MED",
-      "pct": 6,
+      "pct": 60,
       "status": "ok",
       "photo": "https://media.api-sports.io/football/players/930.png"
     },
@@ -3984,7 +4738,7 @@
       "team": "548",
       "name": "L. Sučić",
       "pos": "MED",
-      "pct": 55,
+      "pct": 65,
       "status": "ok",
       "photo": "https://media.api-sports.io/football/players/7332.png"
     },
@@ -3993,7 +4747,7 @@
       "team": "548",
       "name": "Beñat Turrientes",
       "pos": "MED",
-      "pct": 38,
+      "pct": 55,
       "status": "ok",
       "photo": "https://media.api-sports.io/football/players/183744.png"
     },
@@ -4110,8 +4864,8 @@
       "team": "727",
       "name": "Aitor Fernández",
       "pos": "POR",
-      "pct": 6,
-      "status": "ok",
+      "pct": 0,
+      "status": "baja",
       "photo": "https://media.api-sports.io/football/players/47448.png"
     },
     {
@@ -4119,7 +4873,7 @@
       "team": "727",
       "name": "Sergio Herrera",
       "pos": "POR",
-      "pct": 99,
+      "pct": 90,
       "status": "ok",
       "photo": "https://media.api-sports.io/football/players/46646.png"
     },
@@ -4137,7 +4891,7 @@
       "team": "727",
       "name": "F. Boyomo",
       "pos": "DEF",
-      "pct": 99,
+      "pct": 76,
       "status": "ok",
       "photo": "https://media.api-sports.io/football/players/279822.png"
     },
@@ -4147,7 +4901,7 @@
       "name": "Abel Bretones",
       "pos": "DEF",
       "pct": 24,
-      "status": "ok",
+      "status": "duda",
       "photo": "https://media.api-sports.io/football/players/181259.png"
     },
     {
@@ -4155,7 +4909,7 @@
       "team": "727",
       "name": "Catena",
       "pos": "DEF",
-      "pct": 84,
+      "pct": 55,
       "status": "ok",
       "photo": "https://media.api-sports.io/football/players/47533.png"
     },
@@ -4173,7 +4927,7 @@
       "team": "727",
       "name": "Diego Rico",
       "pos": "DEF",
-      "pct": 6,
+      "pct": 66,
       "status": "ok",
       "photo": "https://media.api-sports.io/football/players/18867.png"
     },
@@ -4182,7 +4936,7 @@
       "team": "727",
       "name": "V. Rosier",
       "pos": "DEF",
-      "pct": 6,
+      "pct": 88,
       "status": "ok",
       "photo": "https://media.api-sports.io/football/players/21701.png"
     },
@@ -4201,7 +4955,7 @@
       "name": "R. Yeboah",
       "pos": "DEF",
       "pct": 6,
-      "status": "ok",
+      "status": "duda",
       "photo": "https://media.api-sports.io/football/players/428586.png"
     },
     {
@@ -4218,7 +4972,7 @@
       "team": "727",
       "name": "Moncayola",
       "pos": "MED",
-      "pct": 8,
+      "pct": 80,
       "status": "ok",
       "photo": "https://media.api-sports.io/football/players/46662.png"
     },
@@ -4335,7 +5089,7 @@
       "team": "727",
       "name": "Moi Gómez",
       "pos": "MED",
-      "pct": 19,
+      "pct": 67,
       "status": "ok",
       "photo": "https://media.api-sports.io/football/players/47574.png"
     },
@@ -4344,7 +5098,7 @@
       "team": "727",
       "name": "Raul Moro",
       "pos": "DEL",
-      "pct": 6,
+      "pct": 60,
       "status": "ok",
       "photo": "https://media.api-sports.io/football/players/264470.png"
     },
@@ -4353,7 +5107,7 @@
       "team": "728",
       "name": "E. Audero",
       "pos": "POR",
-      "pct": 6,
+      "pct": 90,
       "status": "ok",
       "photo": "https://media.api-sports.io/football/players/30441.png"
     },
@@ -4362,8 +5116,8 @@
       "team": "728",
       "name": "A. Batalla",
       "pos": "POR",
-      "pct": 84,
-      "status": "ok",
+      "pct": 0,
+      "status": "baja",
       "photo": "https://media.api-sports.io/football/players/11379.png"
     },
     {
@@ -4425,7 +5179,7 @@
       "team": "728",
       "name": "F. Lejeune",
       "pos": "DEF",
-      "pct": 99,
+      "pct": 85,
       "status": "ok",
       "photo": "https://media.api-sports.io/football/players/18895.png"
     },
@@ -4443,8 +5197,8 @@
       "team": "728",
       "name": "Luiz Felipe",
       "pos": "DEF",
-      "pct": 6,
-      "status": "ok",
+      "pct": 0,
+      "status": "baja",
       "photo": "https://media.api-sports.io/football/players/1847.png"
     },
     {
@@ -4452,7 +5206,7 @@
       "team": "728",
       "name": "Adrià Pedrosa",
       "pos": "DEF",
-      "pct": 6,
+      "pct": 80,
       "status": "ok",
       "photo": "https://media.api-sports.io/football/players/47329.png"
     },
@@ -4461,7 +5215,7 @@
       "team": "728",
       "name": "A. Rațiu",
       "pos": "DEF",
-      "pct": 83,
+      "pct": 95,
       "status": "ok",
       "photo": "https://media.api-sports.io/football/players/1703.png"
     },
@@ -4524,7 +5278,7 @@
       "team": "728",
       "name": "G. Bouare",
       "pos": "MED",
-      "pct": 6,
+      "pct": 80,
       "status": "ok",
       "photo": "https://media.api-sports.io/football/players/548809.png"
     },
@@ -4569,7 +5323,7 @@
       "team": "728",
       "name": "R. Nteka",
       "pos": "DEL",
-      "pct": 6,
+      "pct": 75,
       "status": "ok",
       "photo": "https://media.api-sports.io/football/players/122657.png"
     },
@@ -4605,8 +5359,8 @@
       "team": "728",
       "name": "Sergio Camello",
       "pos": "MED",
-      "pct": 6,
-      "status": "ok",
+      "pct": 0,
+      "status": "baja",
       "photo": "https://media.api-sports.io/football/players/52.png"
     },
     {
@@ -4614,7 +5368,7 @@
       "team": "728",
       "name": "Isi Palazón",
       "pos": "MED",
-      "pct": 99,
+      "pct": 85,
       "status": "ok",
       "photo": "https://media.api-sports.io/football/players/131546.png"
     },
@@ -4641,18 +5395,9 @@
       "team": "728",
       "name": "Jorge de Frutos",
       "pos": "MED",
-      "pct": 83,
+      "pct": 90,
       "status": "ok",
       "photo": "https://media.api-sports.io/football/players/128582.png"
-    },
-    {
-      "id": "900001",
-      "team": "529",
-      "name": "Cubarsi",
-      "pos": "DEF",
-      "pct": 80,
-      "status": "ok",
-      "photo": null
     },
     {
       "id": "910001",
@@ -4723,7 +5468,7 @@
       "name": "Thomas Lemar",
       "pos": "MED",
       "pct": 75,
-      "status": "ok",
+      "status": "duda",
       "photo": "https://media.api-sports.io/football/players/45.png"
     },
     {
@@ -4785,8 +5530,8 @@
       "team": "9001",
       "name": "Rubén Sánchez",
       "pos": "DEF",
-      "pct": 28,
-      "status": "ok",
+      "pct": 0,
+      "status": "baja",
       "photo": "https://media.api-sports.io/football/players/199824.png"
     },
     {
@@ -4894,7 +5639,7 @@
       "name": "Yago Santiago",
       "pos": "DEL",
       "pct": 0,
-      "status": "baja",
+      "status": "duda",
       "photo": null
     },
     {
@@ -4948,7 +5693,7 @@
       "name": "Iván Romero",
       "pos": "DEL",
       "pct": 90,
-      "status": "ok",
+      "status": "duda",
       "photo": "https://media.api-sports.io/football/players/192032.png"
     },
     {
@@ -4983,7 +5728,7 @@
       "team": "9002",
       "name": "Nacho Pérez",
       "pos": "DEF",
-      "pct": 50,
+      "pct": 80,
       "status": "ok",
       "photo": "https://media.api-sports.io/football/players/504605.png"
     },
@@ -5029,7 +5774,7 @@
       "name": "Oriol Rey",
       "pos": "MED",
       "pct": 50,
-      "status": "ok",
+      "status": "duda",
       "photo": "https://media.api-sports.io/football/players/106727.png"
     },
     {
@@ -5091,7 +5836,7 @@
       "team": "9002",
       "name": "Marc Santos",
       "pos": "DEF",
-      "pct": 8,
+      "pct": 80,
       "status": "ok",
       "photo": null
     },
@@ -5172,7 +5917,7 @@
       "team": "9003",
       "name": "Diego Murillo",
       "pos": "DEF",
-      "pct": 0,
+      "pct": 70,
       "status": "baja",
       "photo": "https://media.api-sports.io/football/players/185234.png"
     },
@@ -5262,7 +6007,7 @@
       "team": "9003",
       "name": "Joaquín Muñoz",
       "pos": "MED",
-      "pct": 45,
+      "pct": 66,
       "status": "ok",
       "photo": "https://media.api-sports.io/football/players/60.png"
     },
@@ -5271,7 +6016,7 @@
       "team": "9003",
       "name": "Dotor",
       "pos": "MED",
-      "pct": 85,
+      "pct": 60,
       "status": "ok",
       "photo": "https://media.api-sports.io/football/players/162034.png"
     },
@@ -5280,7 +6025,7 @@
       "team": "9003",
       "name": "Izan Merino",
       "pos": "MED",
-      "pct": 45,
+      "pct": 55,
       "status": "ok",
       "photo": "https://media.api-sports.io/football/players/394372.png"
     },
@@ -5298,7 +6043,7 @@
       "team": "9003",
       "name": "Dani Lorenzo",
       "pos": "MED",
-      "pct": 85,
+      "pct": 60,
       "status": "ok",
       "photo": "https://media.api-sports.io/football/players/337523.png"
     },
@@ -5694,7 +6439,7 @@
       "team": "9005",
       "name": "Javier Hernández",
       "pos": "MED",
-      "pct": 75,
+      "pct": 60,
       "status": "ok",
       "photo": "https://media.api-sports.io/football/players/388495.png"
     },
@@ -5730,8 +6475,8 @@
       "team": "9005",
       "name": "Urko González de Zárate",
       "pos": "MED",
-      "pct": 25,
-      "status": "duda",
+      "pct": 0,
+      "status": "baja",
       "photo": null
     },
     {
@@ -5757,7 +6502,7 @@
       "team": "9005",
       "name": "Pere Milla",
       "pos": "DEL",
-      "pct": 50,
+      "pct": 65,
       "status": "ok",
       "photo": "https://media.api-sports.io/football/players/47398.png"
     },
@@ -5766,7 +6511,7 @@
       "team": "9005",
       "name": "Tyrhys Dolan",
       "pos": "DEL",
-      "pct": 50,
+      "pct": 80,
       "status": "ok",
       "photo": "https://media.api-sports.io/football/players/273732.png"
     },
@@ -5820,8 +6565,8 @@
       "team": "9005",
       "name": "Clemens Riedel",
       "pos": "DEF",
-      "pct": 8,
-      "status": "ok",
+      "pct": 0,
+      "status": "baja",
       "photo": "https://media.api-sports.io/football/players/282054.png"
     },
     {
@@ -5910,8 +6655,8 @@
       "team": "9006",
       "name": "Mantilla",
       "pos": "DEF",
-      "pct": 85,
-      "status": "ok",
+      "pct": 0,
+      "status": "baja",
       "photo": "https://media.api-sports.io/football/players/181685.png"
     },
     {
@@ -5928,7 +6673,7 @@
       "team": "9006",
       "name": "Pedro Felipe",
       "pos": "DEF",
-      "pct": 45,
+      "pct": 85,
       "status": "ok",
       "photo": "https://media.api-sports.io/football/players/415064.png"
     },
@@ -6009,7 +6754,7 @@
       "team": "9006",
       "name": "Prati",
       "pos": "MED",
-      "pct": 85,
+      "pct": 65,
       "status": "ok",
       "photo": "https://media.api-sports.io/football/players/309388.png"
     },
@@ -6019,7 +6764,7 @@
       "name": "André Almeida",
       "pos": "MED",
       "pct": 45,
-      "status": "ok",
+      "status": "duda",
       "photo": "https://media.api-sports.io/football/players/41157.png"
     },
     {
@@ -6081,9 +6826,45 @@
       "team": "9006",
       "name": "Iker Luque",
       "pos": "DEL",
-      "pct": 40,
+      "pct": 85,
       "status": "ok",
       "photo": "https://media.api-sports.io/football/players/441223.png"
+    },
+    {
+      "id": "910160",
+      "team": "532",
+      "name": "Dimitri Foulquier",
+      "pos": "DEF",
+      "pct": 20,
+      "status": "duda",
+      "photo": null
+    },
+    {
+      "id": "910161",
+      "team": "538",
+      "name": "Stefan Bajcetic",
+      "pos": "MED",
+      "pct": 20,
+      "status": "duda",
+      "photo": null
+    },
+    {
+      "id": "910162",
+      "team": "541",
+      "name": "Rodrygo Goes",
+      "pos": "DEL",
+      "pct": 0,
+      "status": "baja",
+      "photo": null
+    },
+    {
+      "id": "910163",
+      "team": "9005",
+      "name": "Álex Santiago",
+      "pos": "DEF",
+      "pct": 70,
+      "status": "ok",
+      "photo": null
     }
   ],
   "matches": [
@@ -7490,7 +8271,7 @@
     {
       "id": "141",
       "round": 15,
-      "date": "2026-12-05T23:00:00.000Z",
+      "date": "2026-12-06T13:00:00.000Z",
       "tbc": false,
       "home": "727",
       "away": "9001",
@@ -7500,7 +8281,7 @@
     {
       "id": "142",
       "round": 15,
-      "date": "2026-12-05T23:00:00.000Z",
+      "date": "2026-12-07T20:00:00.000Z",
       "tbc": false,
       "home": "536",
       "away": "9003",
@@ -7510,7 +8291,7 @@
     {
       "id": "143",
       "round": 15,
-      "date": "2026-12-05T23:00:00.000Z",
+      "date": "2026-12-04T20:00:00.000Z",
       "tbc": false,
       "home": "542",
       "away": "9005",
@@ -7520,7 +8301,7 @@
     {
       "id": "144",
       "round": 15,
-      "date": "2026-12-05T23:00:00.000Z",
+      "date": "2026-12-06T20:00:00.000Z",
       "tbc": false,
       "home": "530",
       "away": "543",
@@ -7530,7 +8311,7 @@
     {
       "id": "145",
       "round": 15,
-      "date": "2026-12-05T23:00:00.000Z",
+      "date": "2026-12-05T13:00:00.000Z",
       "tbc": false,
       "home": "9006",
       "away": "9004",
@@ -7540,7 +8321,7 @@
     {
       "id": "146",
       "round": 15,
-      "date": "2026-12-05T23:00:00.000Z",
+      "date": "2026-12-05T20:00:00.000Z",
       "tbc": false,
       "home": "529",
       "away": "538",
@@ -7550,7 +8331,7 @@
     {
       "id": "147",
       "round": 15,
-      "date": "2026-12-05T23:00:00.000Z",
+      "date": "2026-12-06T17:30:00.000Z",
       "tbc": false,
       "home": "546",
       "away": "532",
@@ -7560,7 +8341,7 @@
     {
       "id": "148",
       "round": 15,
-      "date": "2026-12-05T23:00:00.000Z",
+      "date": "2026-12-06T15:15:00.000Z",
       "tbc": false,
       "home": "531",
       "away": "541",
@@ -7570,7 +8351,7 @@
     {
       "id": "149",
       "round": 15,
-      "date": "2026-12-05T23:00:00.000Z",
+      "date": "2026-12-05T17:30:00.000Z",
       "tbc": false,
       "home": "533",
       "away": "548",
@@ -7580,7 +8361,7 @@
     {
       "id": "150",
       "round": 15,
-      "date": "2026-12-05T23:00:00.000Z",
+      "date": "2026-12-05T15:15:00.000Z",
       "tbc": false,
       "home": "728",
       "away": "9002",

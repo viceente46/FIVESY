@@ -1,0 +1,16 @@
+{
+  "name": "Copa del Rey",
+  "rounds": { "2": "Segunda ronda", "3": "Dieciseisavos", "4": "Octavos", "5": "Cuartos", "6": "Semifinales", "7": "Final" },
+  "teams": [
+    { "id": "9101", "name": "CE Extremadura", "code": "EXT" },
+    { "id": "9102", "name": "CD Atlético Paso", "code": "ATP" },
+    { "id": "9103", "name": "Antequera CF", "code": "ANT" },
+    { "id": "9104", "name": "CD Coria", "code": "COR" }
+  ],
+  "matches": [
+    { "round": 2, "home": "9103", "away": "9002", "date": "2026-12-01T18:00:00Z", "gh": null, "ga": null },
+    { "round": 2, "home": "9101", "away": "543", "date": "2026-12-01T20:00:00Z", "gh": null, "ga": null },
+    { "round": 2, "home": "9102", "away": "536", "date": "2026-12-03T18:00:00Z", "gh": null, "ga": null },
+    { "round": 2, "home": "9104", "away": "9003", "date": "2026-12-03T20:00:00Z", "gh": null, "ga": null }
+  ]
+}

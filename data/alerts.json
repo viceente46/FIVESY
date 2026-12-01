@@ -1,1 +1,29 @@
-[]
+[
+  {
+    "team": "531",
+    "pid": "47278",
+    "who": "Dani Vivian",
+    "kind": "🦁 Dani Vivian duda ante el Real Madrid",
+    "src": "Oficial",
+    "text": "El central del Athletic Club, Dani Vivian, tiene opciones de volver a la dinámica del equipo durante la semana. Su posible regreso sería una gran noticia para Ernesto Valverde.",
+    "at": "2026-11-30T12:10:00.051Z"
+  },
+  {
+    "team": "541",
+    "pid": "129718",
+    "who": "J. Bellingham",
+    "kind": "⚠️ Jude Bellingham, baja por sanción",
+    "src": "Oficial",
+    "text": "El Real Madrid no podrá contar con Jude Bellingham para visitar San Mamés. Una ausencia importante para el equipo blanco de cara al enfrentamiento contra el Athletic Club.",
+    "at": "2026-11-30T12:08:14.995Z"
+  },
+  {
+    "team": "543",
+    "pid": "602558",
+    "who": "A. de Pablo",
+    "kind": "🚨 Dani Ceballos y Lo Celso",
+    "src": "Oficial",
+    "text": "El Real Betis sigue muy atento a la situación física de Dani Ceballos y Giovani Lo Celso. Ambos aparecen entre las dudas para la visita al Atlético de Madrid.",
+    "at": "2026-11-30T12:07:32.963Z"
+  }
+]
