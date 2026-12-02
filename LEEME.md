@@ -115,3 +115,6 @@ La app guarda cuentas y ligas en SQLite: necesita **disco persistente**. Incluye
   - Mismo formato a mano en `data/copa.json` (campo `"pass"`).
 - Los clubes que pierden la eliminatoria salen como «(eliminado)» en las rondas siguientes y no puntúan.
 - Hay clasificación **Total / Liga / Copa del Rey** en la pestaña Ranking de cada liga.
+
+## Render gratis sin perder datos
+La base de datos se copia cifrada a un repo privado de GitHub y se recupera al arrancar. Guía paso a paso en `DESPLIEGUE-RENDER-GRATIS.md`. Variables: `BACKUP_REPO`, `BACKUP_TOKEN`, `BACKUP_SECRET`. Estado: `GET /api/game/admin/backup` (admin); `POST` fuerza una copia ahora.

@@ -34,7 +34,9 @@ export function syncMatches(m = deps.manual()) {
     }
     // Copa del Rey: id propio y ronda +100, así no se mezcla con un Madrid–Barça de Liga
     for (const x of deps.copa()?.matches || []) {
-      up.run(copaMatchId(x), COPA_BASE + x.round, x.date, x.home, x.away, x.gh, x.ga, x.pass);
+      // Si copa.json no trae resultado pero se fijó uno desde el panel (y sobrevive en la base de datos), se mantiene
+      const id = copaMatchId(x), ov = x.gh === null ? db.prepare('SELECT gh, ga, pass FROM copa_results WHERE match_id=?').get(id) : null;
+      up.run(id, COPA_BASE + x.round, x.date, x.home, x.away, ov ? ov.gh : x.gh, ov ? ov.ga : x.ga, ov ? ov.pass : x.pass);
       n++;
     }
   });
@@ -419,6 +421,8 @@ export function setCopaResult(matchId, gh, ga, pass = null) {
   if (pass && !['home', 'away'].includes(pass)) fail(400, 'Quién pasa debe ser «home» o «away»');
   x.gh = clear ? null : gh; x.ga = clear ? null : ga; x.pass = !clear && gh === ga && pass ? pass : null;
   deps.saveCopaRaw(raw);
+  if (clear) db.prepare('DELETE FROM copa_results WHERE match_id=?').run(matchId);
+  else db.prepare('INSERT INTO copa_results (match_id, gh, ga, pass) VALUES (?,?,?,?) ON CONFLICT(match_id) DO UPDATE SET gh=excluded.gh, ga=excluded.ga, pass=excluded.pass').run(matchId, gh, ga, x.pass);
   syncMatches();
   return { ok: true };
 }

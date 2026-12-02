@@ -2,11 +2,14 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { DatabaseSync } from 'node:sqlite'; // incluido en Node 22: no hace falta instalar nada
 import { DATA } from './config.js';
+import { restore, startBackups } from './persist.js';
 
 // GAME_DB=':memory:' se usa en los tests
 const file = process.env.GAME_DB || path.join(DATA, 'game.db');
 if (file !== ':memory:') fs.mkdirSync(path.dirname(file), { recursive: true });
 
+// Si hay copia de seguridad en GitHub y no hay base de datos local (Render gratis), se recupera antes de abrirla
+await restore(file);
 export const db = new DatabaseSync(file);
 
 db.exec(`
@@ -82,6 +85,11 @@ db.exec(`CREATE TABLE IF NOT EXISTS qualify_picks (
   user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE, match_id TEXT NOT NULL,
   side TEXT NOT NULL, updated_at TEXT NOT NULL, PRIMARY KEY (user_id, match_id)
 )`);
+
+// Resultados de Copa fijados desde el endpoint de admin: viven también en la base de datos para sobrevivir a reinicios
+db.exec(`CREATE TABLE IF NOT EXISTS copa_results (match_id TEXT PRIMARY KEY, gh INTEGER NOT NULL, ga INTEGER NOT NULL, pass TEXT)`);
+
+if (file !== ':memory:') startBackups(db);
 
 export function tx(fn) {
   db.exec('BEGIN');

@@ -1,3 +1,5 @@
+import { db } from './db.js';
+import { status as persistStatus, backupNow } from './persist.js';
 import * as game from './game.js';
 
 const json = (res, code, body) => {
@@ -52,6 +54,12 @@ export async function handleGame(req, res, url, { isAdmin }) {
       if (!isAdmin(req)) return json(res, 401, { error: 'No autorizado' }), true;
       const b = await readBody(req);
       return json(res, 200, game.setCopaResult(r[1], b.gh ?? null, b.ga ?? null, b.pass ?? null)), true;
+    }
+
+    if (p === '/api/game/admin/backup' && (m === 'GET' || m === 'POST')) {
+      if (!isAdmin(req)) return json(res, 401, { error: 'No autorizado' }), true;
+      const result = m === 'POST' ? await backupNow(db, { force: true }) : undefined;
+      return json(res, 200, { ...persistStatus(), ...(result ? { result } : {}) }), true;
     }
 
     // --- con sesión ---

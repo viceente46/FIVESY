@@ -1,18 +1,21 @@
-# Despliegue en Render: sube el repo y elige «Blueprint». El disco persistente guarda cuentas, ligas y ajustes.
+# Render GRATIS (plan free). No hay disco persistente: la base de datos se guarda cifrada en un repo privado de GitHub
+# (ver DESPLIEGUE-RENDER-GRATIS.md). Las variables marcadas sync:false se escriben a mano en el panel de Render.
 services:
   - type: web
     name: fivesy
     runtime: docker
-    plan: starter
+    plan: free
     healthCheckPath: /
-    disk:
-      name: fivesy-data
-      mountPath: /data
-      sizeGB: 1
     envVars:
       - key: ADMIN_TOKEN
         sync: false
       - key: SITE_URL
+        sync: false
+      - key: BACKUP_REPO
+        sync: false
+      - key: BACKUP_TOKEN
+        sync: false
+      - key: BACKUP_SECRET
         sync: false
       - key: DATA_DIR
         value: /data
