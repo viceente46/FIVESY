@@ -83,6 +83,16 @@
    "id": "9115",
    "name": "Real Jaén",
    "code": "JAE"
+  },
+  {
+   "id": "9116",
+   "name": "Real Zaragoza",
+   "code": "ZAR"
+  },
+  {
+   "id": "9117",
+   "name": "Zamora CF",
+   "code": "ZAM"
   }
  ],
  "matches": [
@@ -203,6 +213,46 @@
    "home": "9115",
    "away": "532",
    "date": "2026-12-03T20:00:00Z",
+   "gh": null,
+   "ga": null
+  },
+  {
+   "round": 3,
+   "home": "9117",
+   "away": "543",
+   "date": "2026-12-15T18:00:00Z",
+   "gh": null,
+   "ga": null
+  },
+  {
+   "round": 3,
+   "home": "9107",
+   "away": "9003",
+   "date": "2026-12-15T18:00:00Z",
+   "gh": null,
+   "ga": null
+  },
+  {
+   "round": 3,
+   "home": "9103",
+   "away": "533",
+   "date": "2026-12-15T20:00:00Z",
+   "gh": null,
+   "ga": null
+  },
+  {
+   "round": 3,
+   "home": "9116",
+   "away": "529",
+   "date": "2026-12-15T20:00:00Z",
+   "gh": null,
+   "ga": null
+  },
+  {
+   "round": 3,
+   "home": "9106",
+   "away": "536",
+   "date": "2026-12-15T20:00:00Z",
    "gh": null,
    "ga": null
   }
