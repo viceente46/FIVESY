@@ -73,7 +73,7 @@
     return `<section class="h-card"><div class="h-head"><h3>Jornada ${l.round}</h3></div><div class="h-last"><span class="h-trophy">🏆</span><div><b>${mineBest ? '¡Fuiste el mejor de la jornada!' : esc(l.best.name) + ' fue el mejor'}</b><small>${l.best.points} pts${l.mine != null && !mineBest ? ` · tú ${l.mine} pts` : ''}</small></div></div></section>`;
   }
   const guide = () => `<section class="h-card"><div class="h-head"><h3>Cómo se juega</h3></div><ol class="h-how"><li><b>1</b><span>Elige <b>5 clubes</b> y crea tu liga con amigos.</span></li><li><b>2</b><span>Cada jornada, el <b>1/X/2</b> y el <b>once</b> de cada club, antes de que empiece.</span></li><li><b>3</b><span>Suma puntos, gana <b>monedas</b> y úsalas en <b>escudo</b> y <b>turbo</b>.</span></li></ol><a class="gh-btn main dark" href="/jugar">Crear mi liga</a></section>`;
-  const more = () => `<section class="h-links"><a href="/alineaciones"><b>Alineaciones probables</b><small>Onces, bajas y porcentajes</small></a><a href="/equipos"><b>Equipos</b><small>Plantillas de LaLiga</small></a></section>`;
+  const more = () => `<section class="h-links"><a href="/onces"><b>Onces probables</b><small>Bajas, dudas y novedades</small></a><a href="/equipos"><b>Equipos</b><small>Plantillas de LaLiga</small></a></section>`;
 
   function draw() {
     app.innerHTML = `${hero()}${data?.league ? leaguePills() + jornada() + alerts() + duel() + ranking() + last() : guide()}${today()}${more()}`;
