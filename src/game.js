@@ -1,7 +1,7 @@
 import crypto from 'node:crypto';
 import { db, tx } from './db.js';
 import { loadManual } from './manual.js';
-import { scoreClubMatch, coinsFromPoints, maxForRound, maxForRoundV2, maxForRoundCopa, actualResult } from './scoring.js';
+import { scoreClubMatch, coinsFromPoints, maxForRound, maxForRoundV2, maxForRoundCopa, actualResult, BOOSTS, STARTER_COINS } from './scoring.js';
 import { pairings, duelOutcome, DUEL_BYE } from './duels.js';
 import { loadCopa, copaMatchId, COPA_BASE, isCopaRound, copaFile, passOf } from './copa.js';
 import { readJson, writeJson } from './store.js';
@@ -264,6 +264,7 @@ export function scoreUserInLeague(userId, leagueId, opts = {}) {
   const clubs = myClubs(leagueId, userId);
   const rules = leagueRules(leagueId);
   const caps = new Map(db.prepare('SELECT round, team_id FROM captains WHERE league_id=? AND user_id=?').all(leagueId, userId).map(c => [c.round, c.team_id]));
+  const bst = boostMap(leagueId, userId);
   const entries = [];
   for (const m of clubMatches(clubs)) {
     if (m.gh === null) continue; // aplazado o sin jugar: no puntúa hasta que se juegue
@@ -274,12 +275,68 @@ export function scoreUserInLeague(userId, leagueId, opts = {}) {
       const lp = db.prepare('SELECT players FROM lineup_picks WHERE user_id=? AND match_id=? AND team_id=?').get(userId, m.id, teamId);
       const off = db.prepare('SELECT players FROM official_lineups WHERE match_id=? AND team_id=?').get(m.id, teamId);
       const s = scoreClubMatch({ pick, lineup: lp ? JSON.parse(lp.players) : null, official: off ? JSON.parse(off.players) : null, gh: m.gh, ga: m.ga },
-        { ...opts, rules, captain: caps.get(m.round) === teamId, rarity, qualify });
+        { ...opts, rules, captain: caps.get(m.round) === teamId, rarity, qualify, boosts: bst.get(`${m.id}|${teamId}`) || [] });
       entries.push({ matchId: m.id, round: m.round, teamId, home: m.home, away: m.away, ...s });
     }
   }
   const points = entries.reduce((a, e) => a + e.total, 0);
-  return { points, coins: coinsFromPoints(points), entries, rules };
+  const spent = spentCoins(leagueId, userId);
+  return { points, coins: coinsFromPoints(points, spent), entries, rules };
+}
+
+// ---------- Monedas y potenciadores ----------
+function boostMap(leagueId, userId) {
+  const map = new Map();
+  for (const b of db.prepare('SELECT match_id, team_id, kind FROM boosts WHERE league_id=? AND user_id=?').all(leagueId, userId)) {
+    const k = `${b.match_id}|${b.team_id}`;
+    map.set(k, [...(map.get(k) || []), b.kind]);
+  }
+  return map;
+}
+const spentCoins = (leagueId, userId) => db.prepare('SELECT COALESCE(SUM(cost),0) AS n FROM boosts WHERE league_id=? AND user_id=?').get(leagueId, userId).n;
+
+// Cartera de una liga: monedas de bienvenida (solo reglas v2) + 1 por cada 10 puntos − lo gastado
+export function wallet(userId, leagueId) {
+  requireMember(leagueId, userId);
+  const v2 = leagueRules(leagueId) === 'v2';
+  const s = scoreUserInLeague(userId, leagueId);
+  const starter = v2 ? STARTER_COINS : 0;
+  const earned = coinsFromPoints(s.points).earned;
+  const spent = spentCoins(leagueId, userId);
+  return { v2, starter, earned, spent, balance: Math.max(0, starter + earned - spent), toNext: 10 - coinsFromPoints(s.points).carry, catalog: BOOSTS };
+}
+
+function boostTarget(userId, leagueId, { matchId, teamId, kind }) {
+  requireMember(leagueId, userId);
+  if (leagueRules(leagueId) !== 'v2') fail(400, 'Esta liga usa las reglas antiguas: no hay potenciadores');
+  if (!BOOSTS[kind]) fail(400, 'Potenciador no válido');
+  matchId = String(matchId); teamId = String(teamId);
+  const m = matchRow(matchId);
+  if (isLocked(m)) fail(423, 'El partido ya ha comenzado: ya no se pueden cambiar los potenciadores');
+  if (![m.home, m.away].includes(teamId) || !myClubs(leagueId, userId).includes(teamId)) fail(400, 'Ese club no es uno de tus 5 en este partido');
+  return { m, matchId, teamId, kind };
+}
+
+export function buyBoost(userId, leagueId, input) {
+  const { m, matchId, teamId, kind } = boostTarget(userId, leagueId, input);
+  if (db.prepare('SELECT 1 FROM boosts WHERE league_id=? AND user_id=? AND match_id=? AND team_id=? AND kind=?').get(leagueId, userId, matchId, teamId, kind)) fail(409, 'Ya tienes ese potenciador en este partido');
+  const per = BOOSTS[kind].perRound;
+  if (per) {
+    const same = db.prepare('SELECT b.match_id FROM boosts b JOIN matches x ON x.id=b.match_id WHERE b.league_id=? AND b.user_id=? AND b.kind=? AND x.round=?').all(leagueId, userId, kind, m.round);
+    if (same.length >= per) fail(409, `Solo puedes usar ${per} ${BOOSTS[kind].label} por jornada`);
+  }
+  const w = wallet(userId, leagueId);
+  if (w.balance < BOOSTS[kind].cost) fail(402, `Te faltan monedas: tienes ${w.balance} y cuesta ${BOOSTS[kind].cost}`);
+  db.prepare('INSERT INTO boosts (league_id, user_id, match_id, team_id, kind, cost, created_at) VALUES (?,?,?,?,?,?,?)').run(leagueId, userId, matchId, teamId, kind, BOOSTS[kind].cost, nowIso());
+  return { ok: true, wallet: wallet(userId, leagueId) };
+}
+
+// Mientras el partido esté abierto se puede devolver el potenciador y se recuperan las monedas
+export function refundBoost(userId, leagueId, input) {
+  const { matchId, teamId, kind } = boostTarget(userId, leagueId, input);
+  const r = db.prepare('DELETE FROM boosts WHERE league_id=? AND user_id=? AND match_id=? AND team_id=? AND kind=?').run(leagueId, userId, matchId, teamId, kind);
+  if (!r.changes) fail(404, 'No tenías ese potenciador');
+  return { ok: true, wallet: wallet(userId, leagueId) };
 }
 
 // comp: 'all' (total), 'liga' o 'copa'
@@ -372,6 +429,7 @@ export function roundView(userId, leagueId, round) {
   const rules = leagueRules(leagueId);
   const cap = db.prepare('SELECT team_id FROM captains WHERE league_id=? AND user_id=? AND round=?').get(leagueId, userId, Number(round))?.team_id || null;
   const matches = clubMatches(clubs).filter(m => m.round === Number(round));
+  const bst = boostMap(leagueId, userId);
   syncCopaIfChanged();
   const names = Object.fromEntries([...(deps.copa()?.teams || []), ...manual().teams].map(t => [t.id, t.name]));
   const out = matches.map(m => {
@@ -389,8 +447,8 @@ export function roundView(userId, leagueId, round) {
         // La alineación oficial solo se enseña cuando el partido ya está cerrado: antes sería una ventaja injusta
         const off = isLocked(m) ? db.prepare('SELECT players FROM official_lineups WHERE match_id=? AND team_id=?').get(m.id, t) : null;
         const official = off ? JSON.parse(off.players) : null;
-        const scored = m.gh === null ? null : scoreClubMatch({ pick, lineup, official, gh: m.gh, ga: m.ga }, { rules, captain: cap === t, rarity, qualify: copaM ? { pick: qpick, actual: pass } : null });
-        return { teamId: t, lineup, official, scored, captain: cap === t };
+        const scored = m.gh === null ? null : scoreClubMatch({ pick, lineup, official, gh: m.gh, ga: m.ga }, { rules, captain: cap === t, rarity, qualify: copaM ? { pick: qpick, actual: pass } : null, boosts: bst.get(`${m.id}|${t}`) || [] });
+        return { teamId: t, lineup, official, scored, captain: cap === t, boosts: bst.get(`${m.id}|${t}`) || [] };
       })
     };
   });
@@ -398,7 +456,7 @@ export function roundView(userId, leagueId, round) {
   // Clubes tuyos que no juegan esta ronda (en Copa: los que aún no han entrado o ya han caído)
   const playing = new Set(out.flatMap(m => m.clubs.map(c => c.teamId)));
   const resting = clubs.filter(c => !playing.has(c)).map(id => ({ id, name: names[id] || 'Equipo', status: isCopaRound(round) ? (copaEliminated(id) ? 'eliminado' : 'espera') : 'descansa' }));
-  return { round: Number(round), comp: isCopaRound(round) ? 'copa' : 'liga', label: isCopaRound(round) ? (deps.copa()?.rounds?.[String(Number(round) - COPA_BASE)] || null) : null, rules, captain: cap, resting, clubsPlaying, maxPoints: rules === 'v2' ? (isCopaRound(round) ? maxForRoundCopa(clubsPlaying) : maxForRoundV2(clubsPlaying)) : maxForRound(clubsPlaying), matches: out };
+  return { wallet: rules === 'v2' ? wallet(userId, leagueId) : null, round: Number(round), comp: isCopaRound(round) ? 'copa' : 'liga', label: isCopaRound(round) ? (deps.copa()?.rounds?.[String(Number(round) - COPA_BASE)] || null) : null, rules, captain: cap, resting, clubsPlaying, maxPoints: rules === 'v2' ? (isCopaRound(round) ? maxForRoundCopa(clubsPlaying) : maxForRoundV2(clubsPlaying)) : maxForRound(clubsPlaying), matches: out };
 }
 
 // Un club está eliminado si ha perdido una eliminatoria de Copa (a los 90, en la prórroga o en los penaltis)

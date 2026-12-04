@@ -1,16 +1,53 @@
 {
   "name": "Fivesy",
   "short_name": "Fivesy",
-  "description": "Alineaciones probables de LaLiga, equipo por equipo.",
+  "description": "Alineaciones probables de LaLiga y un juego para competir con tus amigos.",
   "lang": "es",
-  "start_url": "/",
+  "start_url": "/jugar",
   "scope": "/",
   "display": "standalone",
   "background_color": "#0f0f10",
   "theme_color": "#0f0f10",
   "icons": [
-    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "id": "/jugar",
+  "categories": [
+    "sports",
+    "games"
+  ],
+  "orientation": "portrait",
+  "shortcuts": [
+    {
+      "name": "Jugar",
+      "url": "/jugar"
+    },
+    {
+      "name": "Alineaciones",
+      "url": "/jornada"
+    }
   ]
 }

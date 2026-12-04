@@ -9,9 +9,14 @@ const store = {
   del(k) { try { localStorage.removeItem(k); } catch {} }
 };
 
+// Enlace de invitación (/jugar?liga=CODIGO): se recuerda el código hasta que la persona entre o cree su cuenta
+try {
+  const inv = (new URLSearchParams(location.search).get('liga') || '').trim().toUpperCase();
+  if (/^[A-Z0-9]{4,12}$/.test(inv)) { localStorage.setItem('fl_join', inv); history.replaceState(null, '', location.pathname + location.hash); }
+} catch {}
 let token = store.get('fl_token');
 let me = null, leagues = [], meta = null, squads = null, codes = {};
-const st = { tab: 'jornada', round: null, mode: 'crear' };
+const st = { tab: 'jornada', round: null, mode: 'crear', code: '' };
 let roundCache = null; // { leagueId, round, data }
 
 // ---------- Utilidades ----------
@@ -21,6 +26,54 @@ function toast(msg, bad = false) {
   t.textContent = msg; t.className = 'toast' + (bad ? ' bad' : ''); t.hidden = false;
   clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.hidden = true; }, 3200);
 }
+
+// Confeti ligero (solo CSS). No se muestra si la persona pidió menos animaciones.
+function confetti(n = 26) {
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const box = document.createElement('div'); box.className = 'confetti'; box.setAttribute('aria-hidden', 'true');
+  const cols = ['#22fb9a', '#f5b301', '#ffffff', '#4cc9f0', '#ff6b6b'];
+  for (let i = 0; i < n; i++) {
+    const c = document.createElement('i');
+    c.style.cssText = `left:${50 + (Math.random() - .5) * 30}%;background:${cols[i % cols.length]};--dx:${(Math.random() - .5) * 90}vw;--dy:${-30 - Math.random() * 40}vh;--r:${Math.random() * 720 - 360}deg;animation-delay:${Math.random() * .15}s`;
+    box.appendChild(c);
+  }
+  document.body.appendChild(box); setTimeout(() => box.remove(), 2200);
+}
+const BOOST_ICON = { shield: '🛡️', turbo: '🚀' };
+const BOOST_HELP = { shield: 'Si fallas el 1/X/2 de este partido, ganas 4 puntos de consolación.', turbo: 'Suma un 50 % más a lo que puntúe este club en este partido. Solo uno por jornada.' };
+// Cartera: monedas, lo que falta para la siguiente y a qué se puede dedicar
+function walletBar(w) {
+  if (!w) return '';
+  return `<div class="wallet" role="status"><span class="coin" aria-hidden="true">🪙</span><div><b>${w.balance} ${w.balance === 1 ? 'moneda' : 'monedas'}</b><small>Te faltan ${w.toNext} pts para la siguiente · 🛡️ Escudo ${w.catalog.shield.cost} · 🚀 Turbo ${w.catalog.turbo.cost}</small></div></div>`;
+}
+// Si ha subido el total de monedas ganadas desde la última vez, se celebra
+function celebrate(leagueId, w) {
+  if (!w) return;
+  const key = 'fl_earned_' + leagueId, total = w.starter + w.earned, prev = Number(store.get(key));
+  store.set(key, String(total));
+  if (prev > 0 && total > prev) { toast(`🎉 ¡Has ganado ${total - prev} ${total - prev === 1 ? 'moneda' : 'monedas'}!`); confetti(); }
+}
+
+// ---------- Instalar en el móvil ----------
+let deferredInstall = null;
+const isStandalone = () => (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+const isIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const isMobile = () => /android|iphone|ipad|ipod|mobile/i.test(navigator.userAgent) || isIOS();
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredInstall = e; const el = document.getElementById('install'); if (el) el.innerHTML = installCard(true); });
+window.addEventListener('appinstalled', () => { deferredInstall = null; store.set('fl_install_hide', '1'); const el = document.getElementById('install'); if (el) el.innerHTML = ''; toast('¡Fivesy instalada! Ya la tienes en tu pantalla de inicio'); });
+function installCard(inner = false) {
+  if (isStandalone() || store.get('fl_install_hide') === '1' || (!deferredInstall && !isMobile())) return inner ? '' : '<div id="install"></div>';
+  const how = deferredInstall ? '<p class="sub">Se abre como una app, a pantalla completa y sin barra del navegador.</p>'
+    : isIOS() ? '<p class="sub">En Safari pulsa <b>Compartir</b> (el cuadrado con la flecha ⬆️) y luego <b>«Añadir a pantalla de inicio»</b>.</p>'
+    : '<p class="sub">Abre el menú <b>⋮</b> del navegador y pulsa <b>«Instalar aplicación»</b> o <b>«Añadir a pantalla de inicio»</b>.</p>';
+  const html = `<div class="panel installcard"><div class="ic"><span aria-hidden="true">📲</span><div><b>Instala Fivesy en tu móvil</b>${how}</div></div>
+<div class="actions">${deferredInstall ? '<button class="btn primary small" type="button" data-act="install">Instalar</button>' : ''}<button class="btn small" type="button" data-act="install-hide">Ahora no</button></div></div>`;
+  return inner ? html : `<div id="install">${html}</div>`;
+}
+const appLink = () => location.origin + '/jugar';
+const inviteText = (name, code) => `¡Te invito a mi liga «${name}» en Fivesy! ⚽ Elige 5 clubes, adivina los onces y gana monedas para potenciar tus resultados.\nCódigo: ${code}\n${location.origin}/jugar?liga=${code}`;
+const appText = () => `Prueba Fivesy ⚽ Alineaciones de LaLiga y un juego para competir con tus amigos: ${appLink()}`;
+const whatsapp = text => window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank', 'noopener');
 
 async function api(path, { method = 'GET', body } = {}) {
   const res = await fetch('/api/game' + path, {
@@ -82,11 +135,12 @@ async function loadMe() {
 }
 
 // ---------- Acceso ----------
-function viewAuth(mode = 'entrar', error = '') {
+function viewAuth(mode = store.get('fl_join') ? 'registro' : 'entrar', error = '') {
   const reg = mode === 'registro';
   app.innerHTML = `
 <h1>Jugar</h1>
-<p class="lead">Elige 5 clubes, predice el once y el resultado de cada jornada y compite con tus amigos en ligas privadas.</p>
+${store.get('fl_join') ? `<div class="panel invite"><b>🎟️ Te han invitado a una liga</b><span class="sub">Código <b>${esc(store.get('fl_join'))}</b>. Entra o crea tu cuenta y te unes en un momento.</span></div>` : ''}
+<p class="lead">Elige 5 clubes, predice el once y el resultado de cada jornada, gana monedas para potenciar tus resultados y compite con tus amigos en ligas privadas.</p>
 <div class="seg" role="group" aria-label="Acceso">
   <button type="button" data-act="auth-mode" data-mode="entrar" aria-pressed="${!reg}">Entrar</button>
   <button type="button" data-act="auth-mode" data-mode="registro" aria-pressed="${reg}">Crear cuenta</button>
@@ -97,7 +151,8 @@ function viewAuth(mode = 'entrar', error = '') {
   <label class="f">Email<input class="in" name="email" type="email" autocomplete="email" required></label>
   <label class="f">Contraseña<input class="in" name="password" type="password" autocomplete="${reg ? 'new-password' : 'current-password'}" minlength="8" required><span class="sub">${reg ? 'Mínimo 8 caracteres.' : ''}</span></label>
   <button class="btn primary" type="submit">${reg ? 'Crear cuenta' : 'Entrar'}</button>
-</form>`;
+</form>
+${installCard()}`;
 }
 
 async function submitAuth(form) {
@@ -125,8 +180,10 @@ ${leagues.length ? `<section><h2>Tus ligas</h2><ul class="lcards">${cards}</ul><
 <li>Elige <b>5 clubes de LaLiga</b>: se quedan toda la temporada.</li>
 <li>Cada jornada predice el <b>once titular</b> y el <b>resultado 1/X/2</b> de tus clubes.</li>
 <li>Resultado acertado: 10 puntos. Once: 1 punto por cada acierto (hasta 16). Un <b>capitán</b> por jornada vale doble.</li>
-<li>Cada semana te enfrentas en un <b>duelo</b> a otro de tu liga.</li></ol></div>`}
-<div class="actions"><a class="btn primary" href="#/nueva" data-act="to-create">Crear liga</a><a class="btn" href="#/nueva" data-act="to-join">Unirme con código</a></div>`;
+<li>Cada semana te enfrentas en un <b>duelo</b> a otro de tu liga.</li>
+<li>Ganas <b>monedas</b> con tus puntos y las gastas en <b>potenciadores</b> (🛡️ Escudo, 🚀 Turbo) para sacar más partido a tus predicciones.</li></ol></div>`}
+<div class="actions"><a class="btn primary" href="#/nueva" data-act="to-create">Crear liga</a><a class="btn" href="#/nueva" data-act="to-join">Unirme con código</a><button class="btn" type="button" data-act="share-app">Compartir la app 💬</button></div>
+${installCard()}`;
 }
 
 // ---------- Crear o unirse ----------
@@ -142,7 +199,7 @@ function viewNew(error = '') {
 </div>
 <form class="stack panel" data-form="${join ? 'join' : 'create'}" style="max-width:none" novalidate>
   ${error ? `<div class="err" role="alert">${esc(error)}</div>` : ''}
-  ${join ? '<label class="f" style="max-width:320px">Código de la liga<input class="in" name="code" autocomplete="off" autocapitalize="characters" maxlength="12" required></label>'
+  ${join ? '<label class="f" style="max-width:320px">Código de la liga<input class="in" name="code" value="' + esc(st.code || '') + '" autocomplete="off" autocapitalize="characters" maxlength="12" required></label>'
          : '<label class="f" style="max-width:320px">Nombre de la liga<input class="in" name="name" maxlength="40" required></label>'}
   <div><h2>Tus 5 clubes <span class="counter" id="count"></span></h2>
   <p class="sub">Se mantienen toda la temporada en esta liga: no se pueden cambiar jornada a jornada.</p></div>
@@ -162,7 +219,7 @@ async function submitLeague(form) {
   $('#submit').disabled = true;
   try {
     const r = await api(join ? '/leagues/join' : '/leagues', { method: 'POST', body: { ...d, clubs: [...picked] } });
-    picked = new Set(); await loadMe();
+    picked = new Set(); st.code = ''; store.del('fl_join'); await loadMe();
     toast(join ? `Te has unido a ${r.name}` : `Liga creada. Código: ${r.code}`);
     location.hash = '#/liga/' + r.id;
   } catch (e) { viewNew(e.message); }
@@ -180,7 +237,7 @@ async function viewLeague(id) {
   app.innerHTML = `
 <p class="crumbs"><a href="#/">‹ Mis ligas</a></p>
 <div class="lhead"><h1>${esc(league.name)}</h1>
-<div class="actions" style="align-items:center"><span class="code" id="code">${esc(league.code)}</span><button class="btn small" type="button" data-act="share" data-code="${esc(league.code)}" data-name="${esc(league.name)}">Invitar</button></div></div>
+<div class="actions" style="align-items:center"><span class="code" id="code">${esc(league.code)}</span><button class="btn primary small" type="button" data-act="whatsapp" data-code="${esc(league.code)}" data-name="${esc(league.name)}">Invitar por WhatsApp</button><button class="btn small" type="button" data-act="share" data-code="${esc(league.code)}" data-name="${esc(league.name)}">Más…</button></div></div>
 ${!v2 && league.owner ? `<div class="panel upgrade"><p class="sub" style="margin:0">Esta liga usa las <b>reglas antiguas</b>. Las nuevas puntúan cada acierto del once, añaden capitán y bonus por rareza.</p><button class="btn primary small" type="button" data-act="upgrade" data-id="${league.id}">Pasar a reglas nuevas</button></div>` : ''}
 <details class="panel rules"><summary>Reglas de puntuación (${v2 ? 'nuevas' : 'antiguas'})</summary>${v2 ? RULES_V2 : RULES_V1}</details>
 <div class="seg" role="group" aria-label="Secciones">${tabs.map(([k, l]) => `<button type="button" data-act="tab" data-tab="${k}" aria-pressed="${st.tab === k}">${l}</button>`).join('')}</div>
@@ -197,7 +254,10 @@ const RULES_V2 = `<ul><li><b>Resultado 1/X/2:</b> 10 puntos si aciertas (se cuen
 <li><b>Capitán:</b> eliges un club por jornada y todo lo que puntúa en su partido cuenta ×2. Se puede cambiar hasta que empiece su partido.</li>
 <li><b>Duelos:</b> cada jornada te enfrentas a otro miembro de la liga. Gana quien sume más puntos: 3 por victoria, 1 por empate, 1 si descansas.</li>
 <li><b>Copa del Rey:</b> competición aparte, con su ranking. Solo puntúan tus clubes que juegan esa ronda; los que aún no entran o han caído descansan. El 1/X/2 es el resultado a los <b>90 minutos</b>: si hay empate es «X». Además eliges <b>quién pasa de ronda</b> (+5): cuenta lo que pase en la prórroga y los penaltis.</li>
-<li><b>Monedas:</b> 1 por cada 10 puntos (virtuales, sin valor real).</li></ul>`;
+<li><b>Monedas:</b> empiezas con 3 y ganas 1 por cada 10 puntos (virtuales, sin valor real).</li>
+<li><b>🛡️ Escudo (2 monedas):</b> si fallas el 1/X/2 de ese partido, te llevas 4 puntos de consolación.</li>
+<li><b>🚀 Turbo (4 monedas):</b> +50 % sobre lo que puntúe ese club en ese partido (también sobre el capitán). Solo uno por jornada.</li>
+<li>Los potenciadores se activan antes del inicio del partido y, mientras siga abierto, puedes quitarlos y recuperas las monedas.</li></ul>`;
 const RULES_V1 = `<ul><li>Resultado acertado: 10 puntos por club. Once: hasta 4 puntos por club según los fallos.</li><li>Monedas: 1 por cada 10 puntos.</li></ul>`;
 
 async function getRound(leagueId, round) {
@@ -214,6 +274,7 @@ async function tabJornada(id) {
 }
 
 function renderJornada(d, round) {
+  if (d.wallet && roundCache) celebrate(roundCache.leagueId, d.wallet);
   const list = roundList(), idx = list.indexOf(round), copa = isCopaRound(round);
   const switcher = meta.copa.rounds.length ? `<div class="seg" role="group" aria-label="Competición"><button type="button" data-act="comp" data-comp="liga" aria-pressed="${!copa}">Liga</button><button type="button" data-act="comp" data-comp="copa" aria-pressed="${copa}">Copa del Rey</button></div>` : '';
   const resting = d.resting?.length ? `<p class="sub">${copa ? 'No juegan en esta ronda' : 'Sin partido esta jornada'}: ${d.resting.map(c => esc(c.name) + (c.status === 'eliminado' ? ' (eliminado)' : '')).join(', ')}.</p>` : '';
@@ -222,6 +283,7 @@ function renderJornada(d, round) {
 ${switcher}
 <div class="roundnav"><button class="btn" type="button" data-act="round" data-d="-1" aria-label="Jornada anterior" ${idx <= 0 ? 'disabled' : ''}>‹</button>
 <b>${esc(roundLabel(round))}</b><button class="btn" type="button" data-act="round" data-d="1" aria-label="Jornada siguiente" ${idx >= list.length - 1 ? 'disabled' : ''}>›</button></div>
+${walletBar(d.wallet)}
 <p class="summary"><span>Juegan <b>${d.clubsPlaying}</b> de tus 5 clubes</span><span>Máximo <b>${d.maxPoints}</b> puntos${d.rules === 'v2' ? ' (sin rareza)' : ''}</span></p>
 ${d.rules === 'v2' && d.clubsPlaying ? `<p class="sub capnote">${d.captain ? `Capitán: <b>${esc(teamName(d.captain))}</b> (puntos ×2)` : 'Elige un capitán con el botón «C»: sus puntos valen doble.'}</p>` : ''}
 ${copa ? '<p class="sub capnote">Partido único. El 1/X/2 cuenta a los 90 minutos; si hay prórroga o penaltis, no cambia el 1/X/2 pero sí quién pasa (+5 si lo aciertas).</p>' : ''}
@@ -229,7 +291,7 @@ ${cards || '<div class="panel"><p class="sub" style="margin:0">Ninguno de tus cl
 ${cards ? resting : ''}`;
 }
 
-const breakdown = s => [`Resultado ${s.result.points}`, s.bonus ? `Rareza +${s.bonus}` : '', s.qualify ? `Pase de ronda +${s.qualify.points}` : '', s.lineup ? `Once ${s.lineup.points} (${s.lineup.hits}/11)` : '', s.captain ? 'Capitán ×2' : ''].filter(Boolean).join(' · ');
+const breakdown = s => [`Resultado ${s.result.points}`, s.bonus ? `Rareza +${s.bonus}` : '', s.shield ? `🛡️ Escudo +${s.shield}` : '', s.qualify ? `Pase de ronda +${s.qualify.points}` : '', s.lineup ? `Once ${s.lineup.points} (${s.lineup.hits}/11)` : '', s.captain ? 'Capitán ×2' : '', s.turbo ? `🚀 Turbo +${s.turbo}` : ''].filter(Boolean).join(' · ');
 
 function matchCard(m, rules) {
   const state = m.locked ? (m.played ? '' : '<span class="lock on">En juego o cerrado</span>') : '<span class="lock">Abierto hasta el inicio</span>';
@@ -249,8 +311,13 @@ function matchCard(m, rules) {
     }
     const label = c.lineup ? `Once guardado (${n}/11)` : (m.locked ? 'Sin once' : 'Once sin hacer');
     const capBtn = rules === 'v2' && !m.locked ? `<button type="button" class="cap ${c.captain ? 'on' : ''}" data-act="captain" data-team="${esc(c.teamId)}" aria-pressed="${!!c.captain}" title="Capitán: puntos ×2">C</button>` : (c.captain ? '<span class="cap on" title="Capitán">C</span>' : '');
+    const cat = roundCache?.data?.wallet?.catalog;
+    const bs = c.boosts || [];
+    let boostRow = '';
+    if (cat && !m.locked) boostRow = `<div class="boosts" role="group" aria-label="Potenciadores de ${esc(teamName(c.teamId))}">${Object.keys(cat).map(k => `<button type="button" class="boost${bs.includes(k) ? ' on' : ''}" data-act="boost" data-kind="${k}" data-match="${esc(m.matchId)}" data-team="${esc(c.teamId)}" aria-pressed="${bs.includes(k)}" title="${esc(BOOST_HELP[k])}"><span aria-hidden="true">${BOOST_ICON[k]}</span> ${esc(cat[k].label)} <i>${bs.includes(k) ? 'Activo ✓' : cat[k].cost + ' 🪙'}</i></button>`).join('')}</div>`;
+    else if (bs.length) boostRow = `<div class="boosts">${bs.map(k => `<span class="boost on static">${BOOST_ICON[k]} ${esc(k === 'shield' ? 'Escudo' : 'Turbo')}</span>`).join('')}</div>`;
     return `<div class="lrow"><span class="st ${c.lineup ? 'ok' : ''}">${esc(teamName(c.teamId))}: ${label}${bd ? `<small class="bd">${bd}</small>` : ''}</span>
-<span style="display:flex;gap:8px;align-items:center">${right}${capBtn}<a class="btn small ${m.locked || c.lineup ? '' : 'primary'}" href="#/liga/${roundCache.leagueId}/alineacion/${encodeURIComponent(m.matchId)}/${esc(c.teamId)}">${m.locked ? 'Ver' : c.lineup ? 'Editar' : 'Hacer once'}</a></span></div>`;
+<span style="display:flex;gap:8px;align-items:center">${right}${capBtn}<a class="btn small ${m.locked || c.lineup ? '' : 'primary'}" href="#/liga/${roundCache.leagueId}/alineacion/${encodeURIComponent(m.matchId)}/${esc(c.teamId)}">${m.locked ? 'Ver' : c.lineup ? 'Editar' : 'Hacer once'}</a></span></div>${boostRow}`;
   }).join('');
   // Copa: además del 1/X/2 a los 90 minutos, se elige quién pasa de ronda (cuenta la prórroga y los penaltis)
   let qrow = '';
@@ -303,12 +370,12 @@ async function tabPuntos(id) {
     const es = byRound[r], total = es.reduce((a, e) => a + e.total, 0);
     return `<h3>${esc(roundLabel(r))} · ${total} pts</h3><ul class="hist">${es.map(e => {
       const hId = e.home ?? e.matchId.split('-')[0], aId = e.away ?? e.matchId.split('-')[1];
-      const bits = [`Resultado ${e.result.points}`, e.bonus ? `Rareza +${e.bonus}` : '', e.lineup ? `Once ${e.lineup.points}${e.lineup.penalty ? ` (${e.lineup.penalty})` : ''} · ${e.lineup.errors} fallos` : 'Once pendiente', e.captain ? 'Capitán ×2' : ''].filter(Boolean);
+      const bits = [`Resultado ${e.result.points}`, e.bonus ? `Rareza +${e.bonus}` : '', e.shield ? `Escudo +${e.shield}` : '', e.lineup ? `Once ${e.lineup.points}${e.lineup.penalty ? ` (${e.lineup.penalty})` : ''} · ${e.lineup.errors} fallos` : 'Once pendiente', e.captain ? 'Capitán ×2' : '', e.turbo ? `Turbo +${e.turbo}` : ''].filter(Boolean);
       return `<li><span><b>${esc(home(e.teamId))}</b><small>${esc(home(hId))} – ${esc(home(aId))} · ${bits.join(' · ')}</small></span><span class="pts ${e.total ? '' : 'zero'}">${e.total} pts</span></li>`;
     }).join('')}</ul>`;
   }).join('');
-  const c = h.coins;
-  $('#tab').innerHTML = `<div class="big"><div><b>${h.points}</b><span>Puntos</span></div><div><b>${c.balance}</b><span>Monedas</span></div><div><b>${10 - c.carry}</b><span>Puntos para la siguiente</span></div></div>
+  const w = await api(`/leagues/${id}/wallet`);
+  $('#tab').innerHTML = `<div class="big"><div><b>${h.points}</b><span>Puntos</span></div><div><b>${w.balance} 🪙</b><span>Monedas</span></div><div><b>${w.toNext}</b><span>Puntos para la siguiente</span></div></div>
 ${list || '<div class="panel"><p class="sub" style="margin:0">Todavía no hay partidos puntuados. Haz tus predicciones en la pestaña Jornada.</p></div>'}`;
 }
 
@@ -473,10 +540,35 @@ app.addEventListener('click', async e => {
       await api(`/leagues/${el.dataset.id}/rules`, { method: 'POST', body: { rules: 'v2' } });
       await loadMe(); toast('Liga actualizada a las reglas nuevas'); return route();
     }
+    if (act === 'whatsapp') return whatsapp(inviteText(el.dataset.name, el.dataset.code));
+    if (act === 'share-app') {
+      if (navigator.share) { try { await navigator.share({ title: 'Fivesy', text: appText() }); } catch {} return; }
+      return whatsapp(appText());
+    }
     if (act === 'share') {
-      const text = `Únete a mi liga «${el.dataset.name}» en Fivesy. Código: ${el.dataset.code}`;
-      if (navigator.share) { try { await navigator.share({ text, url: location.origin + '/jugar' }); } catch {} return; }
-      try { await navigator.clipboard.writeText(text + ' · ' + location.origin + '/jugar'); toast('Invitación copiada'); } catch { toast(text); }
+      const text = inviteText(el.dataset.name, el.dataset.code);
+      if (navigator.share) { try { await navigator.share({ title: 'Fivesy', text }); } catch {} return; }
+      try { await navigator.clipboard.writeText(text); toast('Invitación copiada'); } catch { toast(text); }
+      return;
+    }
+    if (act === 'install') {
+      if (!deferredInstall) return;
+      deferredInstall.prompt();
+      const r = await deferredInstall.userChoice.catch(() => null);
+      deferredInstall = null;
+      if (r && r.outcome === 'accepted') confetti(); else { const box = document.getElementById('install'); if (box) box.innerHTML = installCard(true); }
+      return;
+    }
+    if (act === 'install-hide') { store.set('fl_install_hide', '1'); const box = document.getElementById('install'); if (box) box.innerHTML = ''; return; }
+    if (act === 'boost') {
+      const on = el.getAttribute('aria-pressed') === 'true', kind = el.dataset.kind;
+      const r = await api(`/leagues/${roundCache.leagueId}/boosts${on ? '/remove' : ''}`, { method: 'POST', body: { matchId: el.dataset.match, teamId: el.dataset.team, kind } });
+      const club = roundCache.data.matches.find(x => x.matchId === el.dataset.match)?.clubs.find(c => c.teamId === el.dataset.team);
+      if (club) club.boosts = on ? (club.boosts || []).filter(k => k !== kind) : [...(club.boosts || []), kind];
+      roundCache.data.wallet = r.wallet;
+      const y = window.scrollY; renderJornada(roundCache.data, roundCache.round); window.scrollTo(0, y);
+      if (on) toast('Potenciador devuelto: recuperas tus monedas');
+      else { toast(`${BOOST_ICON[kind]} ${r.wallet.catalog[kind].label} activado. ¡A por ello!`); confetti(14); }
       return;
     }
     if (ed && !ed.locked && ['slot', 'place', 'form', 'clear', 'cancel'].includes(act)) {
@@ -512,6 +604,11 @@ async function route() {
     if (!token) return viewAuth();
     if (!me) await loadMe();
     let m;
+    const pend = store.get('fl_join');
+    if (pend && h === '/') {
+      if (leagues.some(l => l.code === pend)) store.del('fl_join');
+      else { st.mode = 'unirse'; st.code = pend; picked = new Set(); location.hash = '#/nueva'; return; }
+    }
     if (h === '/') return viewHome();
     if (h === '/nueva') { return viewNew(); }
     if ((m = h.match(/^\/liga\/(\d+)$/))) return await viewLeague(Number(m[1]));

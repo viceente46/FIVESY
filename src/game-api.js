@@ -79,6 +79,9 @@ export async function handleGame(req, res, url, { isAdmin }) {
     if (m === 'GET' && (r = p.match(/^\/api\/game\/leagues\/(\d+)\/duels$/))) return json(res, 200, game.leagueDuels(user.id, Number(r[1]))), true;
     if (m === 'PUT' && (r = p.match(/^\/api\/game\/leagues\/(\d+)\/captain$/))) { const b = await readBody(req); return json(res, 200, game.setCaptain(user.id, Number(r[1]), b.round, b.teamId)), true; }
     if (m === 'POST' && (r = p.match(/^\/api\/game\/leagues\/(\d+)\/rules$/))) { const b = await readBody(req); return json(res, 200, game.setLeagueRules(user.id, Number(r[1]), b.rules)), true; }
+    if (m === 'GET' && (r = p.match(/^\/api\/game\/leagues\/(\d+)\/wallet$/))) return json(res, 200, game.wallet(user.id, Number(r[1]))), true;
+    if (m === 'POST' && (r = p.match(/^\/api\/game\/leagues\/(\d+)\/boosts$/))) return json(res, 200, game.buyBoost(user.id, Number(r[1]), await readBody(req))), true;
+    if (m === 'POST' && (r = p.match(/^\/api\/game\/leagues\/(\d+)\/boosts\/remove$/))) return json(res, 200, game.refundBoost(user.id, Number(r[1]), await readBody(req))), true;
     if (m === 'PUT' && p === '/api/game/predictions') return json(res, 200, game.savePrediction(user.id, await readBody(req))), true;
 
     return json(res, 404, { error: 'No encontrado' }), true;
