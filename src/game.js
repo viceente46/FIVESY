@@ -97,6 +97,7 @@ export function meta() {
     currentRound: nextLiga?.round || rounds[rounds.length - 1] || 1,
     copa: { name: copa?.name || 'Copa del Rey', rounds: copaRounds, currentRound: nextCopa?.round || copaRounds[copaRounds.length - 1]?.round || null },
     currentComp: next && isCopaRound(next.round) ? 'copa' : 'liga',
+    ligaClose: (() => { const r = nextLiga?.round || rounds[rounds.length - 1] || null; return r ? { round: r, at: closeAt(0, r) } : null; })(),
     extraTeams: (copa?.teams || []).map(t => ({ id: t.id, name: t.name, code: t.code }))
   };
 }

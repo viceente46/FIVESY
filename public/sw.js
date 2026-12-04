@@ -1,5 +1,5 @@
 // Service worker mínimo: primero la red, y si no hay conexión, lo último que se vio. Nunca guarda /api.
-const CACHE = 'fivesy-v5';
+const CACHE = 'fivesy-v6';
 self.addEventListener('install', e => { self.skipWaiting(); });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
