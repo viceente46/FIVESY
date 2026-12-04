@@ -715,7 +715,7 @@ async function route() {
     }
     if (h === '/') return viewHome();
     if (h === '/nueva') { return viewNew(); }
-    if ((m = h.match(/^\/liga\/(\d+)$/))) return await viewLeague(Number(m[1]));
+    if ((m = h.match(/^\/liga\/(\d+)(?:\/(onces|ranking|duelos|puntos))?$/))) { if (m[2]) { st.tab = m[2]; history.replaceState(null, '', '#/liga/' + m[1]); } return await viewLeague(Number(m[1])); }
     if ((m = h.match(/^\/liga\/(\d+)\/alineacion\/([^/]+)\/(\d+)$/))) return await viewEditor(Number(m[1]), m[2], m[3]);
     location.hash = '#/';
   } catch (e) {

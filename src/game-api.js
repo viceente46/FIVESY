@@ -39,6 +39,7 @@ export async function handleGame(req, res, url, { isAdmin }) {
     if (m === 'POST' && p === '/api/game/login') { throttle(req); return json(res, 200, game.login(await readBody(req))), true; }
 
     if (m === 'GET' && p === '/api/game/meta') return json(res, 200, game.meta()), true;
+    if (m === 'GET' && p === '/api/game/today') return json(res, 200, { matches: game.todayMatches() }), true;
 
     let r;
     if (m === 'GET' && (r = p.match(/^\/api\/game\/community\/([\w-]+)\/(\d+)$/))) return json(res, 200, game.communityLineup(r[1], r[2])), true;
@@ -66,6 +67,7 @@ export async function handleGame(req, res, url, { isAdmin }) {
     const user = game.userFromToken(bearer(req));
     if (!user) return json(res, 401, { error: 'Inicia sesión para continuar' }), true;
 
+    if (m === 'GET' && p === '/api/game/home') return json(res, 200, game.homeView(user.id, url.searchParams.get('liga'))), true;
     if (m === 'GET' && p === '/api/game/me') return json(res, 200, { user, leagues: game.myLeagues(user.id) }), true;
     if (m === 'POST' && p === '/api/game/logout') { game.logout(bearer(req)); return json(res, 200, { ok: true }), true; }
     if (m === 'POST' && p === '/api/game/leagues') return json(res, 201, game.createLeague(user.id, await readBody(req))), true;
