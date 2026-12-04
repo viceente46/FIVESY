@@ -47,6 +47,17 @@ const matchRow = id => db.prepare('SELECT * FROM matches WHERE id=?').get(id) ||
 // Se bloquea al comenzar el partido. Un aplazado sin fecha o con fecha futura sigue editable.
 const isLocked = m => (m.kickoff ? deps.now() >= new Date(m.kickoff) : false) || m.gh !== null;
 
+// Cierre de equipos: los 5 clubes (1/X/2, once, capitán y potenciadores) se cierran cuando empieza el primer partido
+// de la jornada de esa persona; no se puede tocar nada más hasta la siguiente. CIERRE_POR_PARTIDO=1 vuelve al cierre partido a partido.
+const closeByRound = () => process.env.CIERRE_POR_PARTIDO !== '1';
+export function closeAt(userId, round, leagueId = null) {
+  const clubs = leagueId ? myClubs(leagueId, userId) : db.prepare('SELECT DISTINCT team_id FROM league_clubs WHERE user_id=?').all(userId).map(r => r.team_id);
+  return clubMatches(clubs).filter(m => m.round === Number(round) && m.kickoff).map(m => m.kickoff).sort()[0] || null;
+}
+const roundClosed = (userId, round, leagueId = null) => { const c = closeAt(userId, round, leagueId); return !!c && deps.now() >= new Date(c); };
+const lockedFor = (userId, m, leagueId = null) => isLocked(m) || (closeByRound() && m.round != null && roundClosed(userId, m.round, leagueId));
+const LOCK_MSG = 'La jornada ya ha empezado: los equipos están cerrados';
+
 function squadOf(teamId) {
   return manual().players.filter(p => p.team === String(teamId));
 }
@@ -191,7 +202,7 @@ function requireMember(leagueId, userId) {
 // ---------- Predicciones ----------
 export function savePrediction(userId, { matchId, teamId, pick, lineup, qualify }) {
   const m = matchRow(matchId);
-  if (isLocked(m)) fail(423, 'El partido ya ha comenzado: las predicciones están bloqueadas');
+  if (lockedFor(userId, m)) fail(423, isLocked(m) ? 'El partido ya ha comenzado: las predicciones están bloqueadas' : LOCK_MSG);
   if (pick === undefined && lineup === undefined && qualify === undefined) fail(400, 'No hay nada que guardar');
   tx(() => {
     if (pick !== undefined) {
@@ -312,7 +323,7 @@ function boostTarget(userId, leagueId, { matchId, teamId, kind }) {
   if (!BOOSTS[kind]) fail(400, 'Potenciador no válido');
   matchId = String(matchId); teamId = String(teamId);
   const m = matchRow(matchId);
-  if (isLocked(m)) fail(423, 'El partido ya ha comenzado: ya no se pueden cambiar los potenciadores');
+  if (lockedFor(userId, m, leagueId)) fail(423, isLocked(m) ? 'El partido ya ha comenzado: ya no se pueden cambiar los potenciadores' : LOCK_MSG);
   if (![m.home, m.away].includes(teamId) || !myClubs(leagueId, userId).includes(teamId)) fail(400, 'Ese club no es uno de tus 5 en este partido');
   return { m, matchId, teamId, kind };
 }
@@ -373,9 +384,9 @@ export function setCaptain(userId, leagueId, round, teamId) {
   const ofRound = t => clubMatches([t]).filter(m => m.round === round && (m.home === t || m.away === t));
   const ms = ofRound(teamId);
   if (!ms.length) fail(400, 'Ese club no juega en esta jornada');
-  if (ms.some(isLocked)) fail(423, 'El partido de ese club ya ha comenzado');
+  if (ms.some(x => lockedFor(userId, x, leagueId))) fail(423, ms.some(isLocked) ? 'El partido de ese club ya ha comenzado' : LOCK_MSG);
   const cur = db.prepare('SELECT team_id FROM captains WHERE league_id=? AND user_id=? AND round=?').get(leagueId, userId, round);
-  if (cur && cur.team_id !== teamId && ofRound(cur.team_id).some(isLocked)) fail(423, 'Tu capitán actual ya ha empezado a jugar: no se puede cambiar');
+  if (cur && cur.team_id !== teamId && ofRound(cur.team_id).some(x => lockedFor(userId, x, leagueId))) fail(423, 'Tu capitán actual ya ha empezado a jugar: no se puede cambiar');
   db.prepare(`INSERT INTO captains (league_id, user_id, round, team_id) VALUES (?,?,?,?)
     ON CONFLICT(league_id, user_id, round) DO UPDATE SET team_id=excluded.team_id`).run(leagueId, userId, round, teamId);
   return { ok: true, round, teamId };
@@ -439,7 +450,7 @@ export function roundView(userId, leagueId, round) {
     const pass = copaM ? passOf(m) : null;
     const qpick = copaM ? db.prepare('SELECT side FROM qualify_picks WHERE user_id=? AND match_id=?').get(userId, m.id)?.side || null : null;
     return {
-      copa: copaM, pass, qualifyPick: qpick, matchId: m.id, kickoff: m.kickoff, locked: isLocked(m), played: m.gh !== null, score: m.gh === null ? null : [m.gh, m.ga], actual: actualResult(m.gh, m.ga),
+      copa: copaM, pass, qualifyPick: qpick, matchId: m.id, kickoff: m.kickoff, locked: lockedFor(userId, m, leagueId), played: m.gh !== null, score: m.gh === null ? null : [m.gh, m.ga], actual: actualResult(m.gh, m.ga),
       home: { id: m.home, name: names[m.home] || 'Equipo' }, away: { id: m.away, name: names[m.away] || 'Equipo' }, pick,
       clubs: [m.home, m.away].filter(t => clubs.includes(t)).map(t => {
         const lp = db.prepare('SELECT players FROM lineup_picks WHERE user_id=? AND match_id=? AND team_id=?').get(userId, m.id, t);
@@ -456,7 +467,11 @@ export function roundView(userId, leagueId, round) {
   // Clubes tuyos que no juegan esta ronda (en Copa: los que aún no han entrado o ya han caído)
   const playing = new Set(out.flatMap(m => m.clubs.map(c => c.teamId)));
   const resting = clubs.filter(c => !playing.has(c)).map(id => ({ id, name: names[id] || 'Equipo', status: isCopaRound(round) ? (copaEliminated(id) ? 'eliminado' : 'espera') : 'descansa' }));
-  return { wallet: rules === 'v2' ? wallet(userId, leagueId) : null, round: Number(round), comp: isCopaRound(round) ? 'copa' : 'liga', label: isCopaRound(round) ? (deps.copa()?.rounds?.[String(Number(round) - COPA_BASE)] || null) : null, rules, captain: cap, resting, clubsPlaying, maxPoints: rules === 'v2' ? (isCopaRound(round) ? maxForRoundCopa(clubsPlaying) : maxForRoundV2(clubsPlaying)) : maxForRound(clubsPlaying), matches: out };
+  // Equipos cerrados = clubes con 1/X/2 y once guardados
+  const entries = out.flatMap(x => x.clubs.map(c => ({ ok: !!(x.pick && c.lineup) })));
+  const at = closeAt(userId, round, leagueId);
+  const close = { at, closed: at ? deps.now() >= new Date(at) : false, done: entries.filter(e => e.ok).length, total: entries.length, byRound: closeByRound() };
+  return { close, wallet: rules === 'v2' ? wallet(userId, leagueId) : null, round: Number(round), comp: isCopaRound(round) ? 'copa' : 'liga', label: isCopaRound(round) ? (deps.copa()?.rounds?.[String(Number(round) - COPA_BASE)] || null) : null, rules, captain: cap, resting, clubsPlaying, maxPoints: rules === 'v2' ? (isCopaRound(round) ? maxForRoundCopa(clubsPlaying) : maxForRoundV2(clubsPlaying)) : maxForRound(clubsPlaying), matches: out };
 }
 
 // Un club está eliminado si ha perdido una eliminatoria de Copa (a los 90, en la prórroga o en los penaltis)

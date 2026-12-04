@@ -268,9 +268,46 @@ async function getRound(leagueId, round) {
 }
 
 async function tabJornada(id) {
-  const round = curRound();
+  const round = curRound(); cdRefresh = 0;
   roundCache = null; // siempre datos frescos al entrar
   renderJornada(await getRound(id, round), round);
+}
+
+// ---------- Cierre de equipos: cuenta atrás hasta que empieza la jornada ----------
+let cdTimer = null, cdRefresh = 0;
+const pad2 = n => String(n).padStart(2, '0');
+const fmtLeft = ms => {
+  const s = Math.max(0, Math.floor(ms / 1000)), d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60);
+  return d ? `${d} d ${pad2(h)} h ${pad2(m)} min` : `${pad2(h)}:${pad2(m)}:${pad2(s % 60)}`;
+};
+function closeBar(c) {
+  if (!c || !c.at || !c.total) return '';
+  const hora = new Date(c.at).toLocaleString('es-ES', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Madrid' });
+  if (c.closed) return `<div class="closebar shut" role="status"><span class="ico" aria-hidden="true">🔒</span><div><b>Equipos cerrados</b><small>La jornada empezó el ${esc(hora)}. Ya no se puede cambiar nada hasta la siguiente.</small></div></div>`;
+  const all = c.done >= c.total;
+  return `<div class="closebar ${all ? 'ready' : 'warn'}" role="status"><span class="ico" aria-hidden="true">${all ? '✅' : '⏳'}</span><div>
+<b>Cierre de equipos en <time id="cd" data-at="${esc(c.at)}">…</time></b>
+<small>${all ? 'Tus equipos están listos' : `Tienes <b>${c.done} de ${c.total}</b> equipos cerrados`}. ${c.byRound === false ? 'Cada partido se cierra al empezar' : `Todo se cierra el ${esc(hora)}, cuando empieza tu jornada`}${all ? '; hasta entonces puedes cambiarlos.' : '. Completa el 1/X/2 y el once de los que faltan.'}</small></div></div>`;
+}
+async function refreshRound() {
+  if (!roundCache || cdRefresh >= 4) return;
+  cdRefresh++;
+  const { leagueId, round } = roundCache; roundCache = null;
+  try { renderJornada(await getRound(leagueId, round), round); } catch { /* se reintenta al volver */ }
+}
+function startCountdown() {
+  clearInterval(cdTimer); cdTimer = null;
+  const el = document.getElementById('cd');
+  if (!el) return;
+  const end = new Date(el.dataset.at).getTime();
+  const tick = () => {
+    const box = document.getElementById('cd');
+    if (!box) { clearInterval(cdTimer); cdTimer = null; return; }
+    const left = end - Date.now();
+    if (left <= 0) { clearInterval(cdTimer); cdTimer = null; box.textContent = '00:00:00'; setTimeout(refreshRound, 1500); return; }
+    box.textContent = fmtLeft(left);
+  };
+  tick(); cdTimer = setInterval(tick, 1000);
 }
 
 function renderJornada(d, round) {
@@ -284,17 +321,19 @@ ${switcher}
 <div class="roundnav"><button class="btn" type="button" data-act="round" data-d="-1" aria-label="Jornada anterior" ${idx <= 0 ? 'disabled' : ''}>‹</button>
 <b>${esc(roundLabel(round))}</b><button class="btn" type="button" data-act="round" data-d="1" aria-label="Jornada siguiente" ${idx >= list.length - 1 ? 'disabled' : ''}>›</button></div>
 ${walletBar(d.wallet)}
+${closeBar(d.close)}
 <p class="summary"><span>Juegan <b>${d.clubsPlaying}</b> de tus 5 clubes</span><span>Máximo <b>${d.maxPoints}</b> puntos${d.rules === 'v2' ? ' (sin rareza)' : ''}</span></p>
 ${d.rules === 'v2' && d.clubsPlaying ? `<p class="sub capnote">${d.captain ? `Capitán: <b>${esc(teamName(d.captain))}</b> (puntos ×2)` : 'Elige un capitán con el botón «C»: sus puntos valen doble.'}</p>` : ''}
 ${copa ? '<p class="sub capnote">Partido único. El 1/X/2 cuenta a los 90 minutos; si hay prórroga o penaltis, no cambia el 1/X/2 pero sí quién pasa (+5 si lo aciertas).</p>' : ''}
 ${cards || '<div class="panel"><p class="sub" style="margin:0">Ninguno de tus clubes juega en esta ronda.</p></div>'}
 ${cards ? resting : ''}`;
+  startCountdown();
 }
 
 const breakdown = s => [`Resultado ${s.result.points}`, s.bonus ? `Rareza +${s.bonus}` : '', s.shield ? `🛡️ Escudo +${s.shield}` : '', s.qualify ? `Pase de ronda +${s.qualify.points}` : '', s.lineup ? `Once ${s.lineup.points} (${s.lineup.hits}/11)` : '', s.captain ? 'Capitán ×2' : '', s.turbo ? `🚀 Turbo +${s.turbo}` : ''].filter(Boolean).join(' · ');
 
 function matchCard(m, rules) {
-  const state = m.locked ? (m.played ? '' : '<span class="lock on">En juego o cerrado</span>') : '<span class="lock">Abierto hasta el inicio</span>';
+  const state = m.locked ? (m.played ? '' : '<span class="lock on">Cerrado</span>') : '<span class="lock">Abierto hasta el inicio</span>';
   const btn = (k, label) => {
     const sel = m.pick === k;
     let cls = 'pbtn';
@@ -428,7 +467,7 @@ function drawEditor() {
     const x = n === 1 ? 50 : 14 + (72 * i) / (n - 1), act = ed.active && ed.active.pos === pos && ed.active.i === i;
     const cls = ['fslot', p ? 'full' : 'empty', act ? 'active' : '', p && off ? (off.has(id) ? 'hit' : 'miss') : '', p && p.status === 'baja' ? 'baja' : p && p.status === 'duda' ? 'duda' : ''].filter(Boolean).join(' ');
     const inner = p
-      ? `${face(p)}<span class="sn">${esc(surname(p.name))}</span>${off ? '' : `<span class="sp">${Math.round(p.pct)}%</span>`}`
+      ? `${face(p)}<span class="sn">${esc(surname(p.name))}</span>`
       : `<span class="face plus"><em>+</em></span><span class="sn">${pos}</span>`;
     return `<button type="button" class="${cls}" style="left:${x}%;top:${ROW_Y[pos]}%" data-act="slot" data-pos="${pos}" data-i="${i}" ${locked ? 'disabled' : ''} aria-label="${p ? esc(p.name) : 'Hueco de ' + pos}">${inner}</button>`;
   };
@@ -442,7 +481,7 @@ ${POS.map(pos => ed.slots[pos].map((_, i) => fslot(pos, i, ed.slots[pos].length)
     if (!ps.length) return '';
     return `<section class="pgroup"><h3>${POS_NAME[pos]}</h3><ul class="plist">${ps.map(p => {
       const on = sel.has(p.id);
-      let mark = `<span class="pc">${Math.round(p.pct)}%</span>`;
+      let mark = '';
       if (off) mark = off.has(p.id) ? '<span class="hit">Titular</span>' : on ? '<span class="miss">No fue titular</span>' : '';
       const note = [p.status === 'baja' ? 'Baja' : p.status === 'duda' ? 'Duda' : ''].filter(Boolean).join(' · ');
       return `<li><button type="button" class="pick ${p.status === 'baja' ? 'baja' : ''}" data-act="place" data-id="${esc(p.id)}" aria-pressed="${on}" ${locked ? 'disabled' : ''}>${face(p, 'sm')}<span>${esc(p.name)}<small>${esc(note)}</small></span>${mark}</button></li>`;
