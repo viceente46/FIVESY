@@ -57,13 +57,23 @@ export function rarityPoints(correct, share, voters) {
   return correct && voters >= V2.rarityMinVoters && share < V2.rarityShare ? V2.rarityBonus : 0;
 }
 
+// ---------- Monedas y potenciadores (solo reglas v2) ----------
+// Se compran con monedas antes de que empiece el partido y se pueden devolver (reembolso completo) mientras siga abierto.
+//  · Escudo: si fallas el 1/X/2 de ese partido, te llevas 4 puntos de consolación (cuentan para el capitán).
+//  · Turbo: suma un 50 % más a lo que puntúe ese club en ese partido (capitán incluido). Máximo uno por jornada.
+export const STARTER_COINS = 3;   // monedas de bienvenida en cada liga
+export const BOOSTS = {
+  shield: { cost: 2, label: 'Escudo', consolation: 4 },
+  turbo: { cost: 4, label: 'Turbo', share: 0.5, perRound: 1 }
+};
+
 // Puntos de un club en un partido para un usuario.
 // pick: '1'|'X'|'2'|null · lineup: ids|null · official: ids|null (aún sin publicar)
 // opts: { rules: 'v1'|'v2', penalty, captain: boolean, rarity: { share, voters } }
 // Copa: acertar quién pasa de ronda (también con prórroga o penaltis)
 export const QUALIFY_POINTS = 5;
 
-export function scoreClubMatch({ pick, lineup, official, gh, ga }, { rules = 'v1', penalty = false, captain = false, rarity = null, qualify = null } = {}) {
+export function scoreClubMatch({ pick, lineup, official, gh, ga }, { rules = 'v1', penalty = false, captain = false, rarity = null, qualify = null, boosts = [] } = {}) {
   const actual = actualResult(gh, ga);
   const result = { pick: pick || null, actual, points: resultPoints(pick, actual) };
   const v2 = rules === 'v2';
@@ -75,9 +85,11 @@ export function scoreClubMatch({ pick, lineup, official, gh, ga }, { rules = 'v1
     lineupPart = { errors, hits: 11 - errors, points: v2 ? lineupPointsV2(errors) : lineupPoints(errors), penalty: pen };
   }
   const qual = v2 && qualify && qualify.actual ? { pick: qualify.pick || null, actual: qualify.actual, points: qualify.pick === qualify.actual ? QUALIFY_POINTS : 0 } : null;
-  const base = result.points + bonus + (qual ? qual.points : 0) + (lineupPart ? lineupPart.points + lineupPart.penalty : 0);
+  const shield = v2 && boosts.includes('shield') && pick && actual && result.points === 0 ? BOOSTS.shield.consolation : 0;
+  const base = result.points + bonus + shield + (qual ? qual.points : 0) + (lineupPart ? lineupPart.points + lineupPart.penalty : 0);
   const mult = v2 && captain ? V2.captainMultiplier : 1;
-  return { result, bonus, qualify: qual, lineup: lineupPart, captain: v2 && captain, base, total: base * mult, pendingLineup: !official };
+  const turbo = v2 && boosts.includes('turbo') && base > 0 ? Math.round(base * mult * BOOSTS.turbo.share) : 0;
+  return { result, bonus, shield, turbo, boosts: v2 ? boosts : [], qualify: qual, lineup: lineupPart, captain: v2 && captain, base, total: base * mult + turbo, pendingLineup: !official };
 }
 
 // Máximo de puntos de una jornada según cuántos de tus clubes juegan (apartado 4.3): 14 por club.

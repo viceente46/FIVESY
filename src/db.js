@@ -102,3 +102,11 @@ export function tx(fn) {
     throw e;
   }
 }
+
+// Potenciadores comprados con monedas: uno por liga, usuario, partido, club y tipo. El saldo se calcula (monedas ganadas − coste).
+db.exec(`CREATE TABLE IF NOT EXISTS boosts (
+  league_id INTEGER NOT NULL REFERENCES leagues(id) ON DELETE CASCADE,
+  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  match_id TEXT NOT NULL, team_id TEXT NOT NULL, kind TEXT NOT NULL, cost INTEGER NOT NULL, created_at TEXT NOT NULL,
+  PRIMARY KEY (league_id, user_id, match_id, team_id, kind)
+)`);

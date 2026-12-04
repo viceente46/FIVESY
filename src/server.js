@@ -241,6 +241,12 @@ const server = http.createServer(async (req, res) => {
       const file = path.join(PUBLIC, rel);
       if (!file.startsWith(PUBLIC + path.sep)) return send(res, 403, 'Prohibido', 'text/plain; charset=utf-8');
       if (!fs.existsSync(file) || !fs.statSync(file).isFile()) return send(res, 404, 'No encontrado', 'text/plain; charset=utf-8');
+      if (path.extname(file) === '.html') {
+        // Las vistas previas de WhatsApp necesitan direcciones absolutas: __SITE__ se sustituye por SITE_URL o por el dominio de la petición
+        const proto = String(req.headers['x-forwarded-proto'] || '').split(',')[0] || (/^localhost|^127\./.test(req.headers.host || '') ? 'http' : 'https');
+        const site = (process.env.SITE_URL || `${proto}://${req.headers.host || 'localhost'}`).replace(/\/$/, '');
+        return send(res, 200, fs.readFileSync(file, 'utf8').replaceAll('__SITE__', site), TYPES['.html']);
+      }
       return send(res, 200, fs.readFileSync(file), TYPES[path.extname(file)] || 'application/octet-stream');
     }
 
