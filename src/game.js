@@ -477,6 +477,28 @@ export function roundView(userId, leagueId, round) {
   return { close, wallet: rules === 'v2' ? wallet(userId, leagueId) : null, round: Number(round), comp: isCopaRound(round) ? 'copa' : 'liga', label: isCopaRound(round) ? (deps.copa()?.rounds?.[String(Number(round) - COPA_BASE)] || null) : null, rules, captain: cap, resting, clubsPlaying, maxPoints: rules === 'v2' ? (isCopaRound(round) ? maxForRoundCopa(clubsPlaying) : maxForRoundV2(clubsPlaying)) : maxForRound(clubsPlaying), matches: out };
 }
 
+// Onces y pronósticos de todos los miembros en una jornada. Solo se enseña lo que ya está cerrado para cada uno
+// (el partido ha empezado o la jornada ha cerrado los equipos): antes sería copiar al rival.
+export function leagueRoundPicks(userId, leagueId, round) {
+  requireMember(leagueId, userId);
+  const members = db.prepare('SELECT u.id, u.name FROM league_members m JOIN users u ON u.id=m.user_id WHERE m.league_id=? ORDER BY u.id').all(leagueId);
+  let hidden = 0;
+  const out = members.map(u => {
+    const v = roundView(u.id, leagueId, round);
+    const matches = v.matches.map(m => {
+      if (!m.locked) { hidden++; return { matchId: m.matchId, kickoff: m.kickoff, home: m.home, away: m.away, hidden: true, clubs: m.clubs.map(c => ({ teamId: c.teamId })) }; }
+      return {
+        matchId: m.matchId, kickoff: m.kickoff, home: m.home, away: m.away, score: m.score, pick: m.pick, qualifyPick: m.qualifyPick, copa: m.copa,
+        clubs: m.clubs.map(c => ({ teamId: c.teamId, lineup: c.lineup, official: c.official, captain: c.captain, boosts: c.boosts, points: c.scored ? c.scored.total : null }))
+      };
+    });
+    const points = matches.reduce((a, m) => a + m.clubs.reduce((b, c) => b + (c.points || 0), 0), 0);
+    return { userId: u.id, name: u.name, me: u.id === userId, captain: v.captain, points, matches };
+  });
+  out.sort((a, b) => (b.me - a.me));
+  return { round: Number(round), closeAt: closeAt(userId, round, leagueId), hidden, members: out };
+}
+
 // Un club está eliminado si ha perdido una eliminatoria de Copa (a los 90, en la prórroga o en los penaltis)
 function copaEliminated(clubId) {
   return db.prepare('SELECT * FROM matches WHERE round >= ? AND (home=? OR away=?)').all(COPA_BASE, clubId, clubId).some(m => {

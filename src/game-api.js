@@ -72,6 +72,7 @@ export async function handleGame(req, res, url, { isAdmin }) {
     if (m === 'POST' && p === '/api/game/leagues/join') return json(res, 200, game.joinLeague(user.id, await readBody(req))), true;
     if (m === 'GET' && (r = p.match(/^\/api\/game\/leagues\/(\d+)\/ranking$/))) return json(res, 200, { ranking: game.leagueRanking(user.id, Number(r[1]), {}, ['liga', 'copa'].includes(url.searchParams.get('comp')) ? url.searchParams.get('comp') : 'all') }), true;
     if (m === 'GET' && (r = p.match(/^\/api\/game\/leagues\/(\d+)\/rounds\/(\d+)$/))) return json(res, 200, game.roundView(user.id, Number(r[1]), Number(r[2]))), true;
+    if (m === 'GET' && (r = p.match(/^\/api\/game\/leagues\/(\d+)\/rounds\/(\d+)\/picks$/))) return json(res, 200, game.leagueRoundPicks(user.id, Number(r[1]), Number(r[2]))), true;
     if (m === 'GET' && (r = p.match(/^\/api\/game\/leagues\/(\d+)\/history$/))) {
       game.leagueRanking(user.id, Number(r[1])); // comprueba que es miembro
       return json(res, 200, game.scoreUserInLeague(user.id, Number(r[1]))), true;
