@@ -232,7 +232,7 @@ async function viewLeague(id) {
   let league = leagues.find(l => l.id === id);
   if (!league) { await loadMe(); league = leagues.find(l => l.id === id); }
   if (!league) { location.hash = '#/'; return; }
-  const tabs = [['jornada', 'Jornada'], ['duelos', 'Duelos'], ['ranking', 'Ranking'], ['puntos', 'Puntos']];
+  const tabs = [['jornada', 'Jornada'], ['duelos', 'Duelos'], ['onces', 'Onces'], ['ranking', 'Ranking'], ['puntos', 'Puntos']];
   const v2 = league.rules === 'v2';
   app.innerHTML = `
 <p class="crumbs"><a href="#/">‹ Mis ligas</a></p>
@@ -243,6 +243,7 @@ ${!v2 && league.owner ? `<div class="panel upgrade"><p class="sub" style="margin
 <div class="seg" role="group" aria-label="Secciones">${tabs.map(([k, l]) => `<button type="button" data-act="tab" data-tab="${k}" aria-pressed="${st.tab === k}">${l}</button>`).join('')}</div>
 <div id="tab"><p class="sub">Cargando…</p></div>`;
   if (st.tab === 'duelos') return tabDuelos(id);
+  if (st.tab === 'onces') return tabOnces(id);
   if (st.tab === 'ranking') return tabRanking(id);
   if (st.tab === 'puntos') return tabPuntos(id);
   return tabJornada(id);
@@ -382,6 +383,31 @@ async function tabRanking(id) {
   $('#tab').innerHTML = `${seg}<table class="tbl"><thead><tr><th>#</th><th>Jugador</th><th>Puntos</th><th>Monedas</th></tr></thead><tbody>
 ${ranking.map(r => `<tr class="${r.userId === me.id ? 'me' : ''}"><td>${r.pos}</td><td>${esc(r.name)}</td><td>${r.points}</td><td>${r.coins}</td></tr>`).join('')}</tbody></table>
 <p class="sub">Las monedas son virtuales: 1 por cada 10 puntos. No tienen valor real.</p>`;
+}
+
+// Onces de todos los miembros: solo lo que ya está cerrado. Los demás partidos salen como «Aún abierto».
+async function tabOnces(id) {
+  const round = curRound(), list = roundList(), idx = list.indexOf(round), copa = isCopaRound(round);
+  const switcher = meta.copa.rounds.length ? `<div class="seg" role="group" aria-label="Competición"><button type="button" data-act="comp" data-comp="liga" aria-pressed="${!copa}">Liga</button><button type="button" data-act="comp" data-comp="copa" aria-pressed="${copa}">Copa del Rey</button></div>` : '';
+  const nav = `${switcher}<div class="roundnav"><button class="btn" type="button" data-act="round" data-d="-1" aria-label="Jornada anterior" ${idx <= 0 ? 'disabled' : ''}>‹</button><b>${esc(roundLabel(round))}</b><button class="btn" type="button" data-act="round" data-d="1" aria-label="Jornada siguiente" ${idx >= list.length - 1 ? 'disabled' : ''}>›</button></div>`;
+  let d;
+  try { d = await api(`/leagues/${id}/rounds/${round}/picks`); } catch (e) { $('#tab').innerHTML = nav + `<div class="panel"><p class="sub" style="margin:0">${esc(e.message || 'No se pudo cargar')}</p></div>`; return; }
+  const abbr = n => n.split(' ').length > 1 ? n.split(' ').slice(-1)[0] : n;
+  const xi = (c, teamId) => {
+    const sq = squads?.[teamId] || [];
+    const off = c.official ? new Set(c.official) : null;
+    if (!c.lineup) return '<p class="sub" style="margin:4px 0 0">Sin once guardado</p>';
+    return `<p class="xi">${c.lineup.map(pid => { const p = sq.find(x => x.id === pid); const cls = off ? (off.has(pid) ? ' hit' : ' miss') : ''; return `<span class="pl${cls}">${esc(p ? abbr(p.name) : '?')}</span>`; }).join('')}</p>`;
+  };
+  const card = m => {
+    const head = `${esc(teamName(m.home.id))} – ${esc(teamName(m.away.id))}${m.score ? ` · <b>${m.score[0]}-${m.score[1]}</b>` : ''}`;
+    if (m.hidden) return `<div class="oc"><small>${head}</small><p class="sub" style="margin:4px 0 0">🔒 Aún abierto: se verá cuando empiece</p></div>`;
+    return `<div class="oc"><small>${head}</small>${m.pick ? `<span class="chip">Pronóstico: <b>${esc(m.pick)}</b></span>` : '<span class="chip">Sin pronóstico</span>'}${m.clubs.map(c => `<div class="ocl"><b>${esc(teamName(c.teamId))}</b>${c.captain ? ' <span class="chip">C ×2</span>' : ''}${(c.boosts || []).map(k => ` <span class="chip">${BOOST_ICON[k] || ''}</span>`).join('')}${c.points != null ? ` <span class="pts">${c.points} pts</span>` : ''}${xi(c, c.teamId)}</div>`).join('')}</div>`;
+  };
+  $('#tab').innerHTML = `${nav}
+${d.hidden ? `<p class="sub capnote">🔒 ${d.hidden} ${d.hidden === 1 ? 'partido sigue abierto' : 'partidos siguen abiertos'}: no se enseñan hasta que empiecen.</p>` : ''}
+${d.members.map(u => `<details class="panel onc" ${u.me ? '' : 'open'}><summary><b>${esc(u.name)}${u.me ? ' (tú)' : ''}</b><span class="pts">${u.points} pts</span></summary>${u.matches.length ? u.matches.map(card).join('') : '<p class="sub" style="margin:0">Ninguno de sus clubes juega en esta ronda.</p>'}</details>`).join('')}
+<p class="sub">En verde, los jugadores que estaban en el once oficial; en rojo, los que no.</p>`;
 }
 
 async function tabDuelos(id) {

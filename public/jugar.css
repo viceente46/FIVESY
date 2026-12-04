@@ -172,3 +172,11 @@ h1.mt { gap: 12px; }
 .closebar.ready { border-color: var(--ok); background: var(--ok-soft); }
 .closebar.shut { border-color: var(--bad); background: var(--bad-soft); }
 .closebar small b { display: inline; font: inherit; font-weight: 700; color: var(--fg); }
+
+/* Onces de la liga */
+.onc { gap: 8px; } .onc summary { cursor: pointer; display: flex; justify-content: space-between; gap: 10px; align-items: center; }
+.oc { border-top: 1px solid var(--line); padding-top: 10px; display: flex; flex-direction: column; gap: 6px; }
+.oc small { color: var(--muted); } .ocl { display: block; } .ocl .pts { float: right; font-weight: 600; }
+.xi { margin: 6px 0 0; display: flex; flex-wrap: wrap; gap: 4px; }
+.xi .pl { font-size: .78rem; padding: 2px 7px; border-radius: 999px; background: var(--accent-soft); }
+.xi .pl.hit { background: #1f9d5533; } .xi .pl.miss { background: #d9433a33; }
