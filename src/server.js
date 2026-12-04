@@ -11,6 +11,7 @@ import { renderPage } from './pages.js';
 import { serveImage } from './images.js';
 import { quiniela } from './quiniela.js';
 import { syncMatches } from './game.js';
+import { mirrorPanelFile } from './db.js';
 import { loadManual, saveManual, validateManual, seedFromApi, manualToLiga, listBackups, makeBackup, restoreBackup, MANUAL } from './manual.js';
 
 const PUBLIC = path.join(ROOT, 'public');
@@ -78,6 +79,8 @@ function resolveImage(kind, id) {
   } catch { return id; } // sin datos manuales (modo API) se usa el identificador tal cual
 }
 
+// Lo que se guarda desde el panel se copia también a la base de datos (ver db.js) para que no se pierda al reiniciar
+const keep = name => { try { mirrorPanelFile(name, fs.readFileSync(path.join(DATA, name), 'utf8')); } catch (e) { console.error('[panel]', e.message); } };
 const text = (v, max) => (typeof v === 'string' && v.trim().length > 0 && v.length <= max ? v.trim() : null);
 
 let syncing = false;
@@ -88,7 +91,7 @@ async function runCalendarSync(apply) {
     const manual = loadManual();
     if (!manual) return { ok: false, message: 'Todavía no hay datos manuales', rounds: [], at: new Date().toISOString() };
     const { report, changed } = await syncCalendar(manual, { apply });
-    if (changed) { makeBackup(true); const doc = validateManual(manual); saveManual(doc); syncMatches(doc); }
+    if (changed) { makeBackup(true); const doc = validateManual(manual); saveManual(doc); keep('manual.json'); syncMatches(doc); }
     if (apply) writeStatus(report);
     return report;
   } catch (e) {
@@ -140,7 +143,7 @@ const server = http.createServer(async (req, res) => {
         return send(res, 400, { error: e.message });
       }
       makeBackup();
-      saveManual(doc);
+      saveManual(doc); keep('manual.json');
       syncMatches(doc);
       return send(res, 200, { ok: true, updatedAt: doc.updatedAt });
     }
@@ -158,7 +161,7 @@ const server = http.createServer(async (req, res) => {
       if (!isAdmin(req)) return send(res, 401, { error: 'No autorizado' });
       try {
         const b = await readBody(req);
-        return send(res, 200, { manual: restoreBackup(String(b.name || '')) });
+        { const manual = restoreBackup(String(b.name || '')); keep('manual.json'); return send(res, 200, { manual }); }
       } catch (e) {
         return send(res, 400, { error: e.message });
       }
@@ -179,7 +182,7 @@ const server = http.createServer(async (req, res) => {
       if (loadManual()) return send(res, 409, { error: 'Ya hay datos manuales. Bórralos a mano si quieres empezar de nuevo.' });
       try {
         const doc = seedFromApi();
-        saveManual(doc);
+        saveManual(doc); keep('manual.json');
         return send(res, 200, { manual: doc });
       } catch (e) {
         return send(res, 400, { error: e.message });
@@ -191,7 +194,7 @@ const server = http.createServer(async (req, res) => {
       const b = await readBody(req);
       const all = readJson(ALERTS, []);
       const left = all.filter(a => a.at !== b.at);
-      writeJson(ALERTS, left, true);
+      writeJson(ALERTS, left, true); keep('alerts.json');
       return send(res, 200, { ok: true, removed: all.length - left.length });
     }
 
@@ -207,7 +210,7 @@ const server = http.createServer(async (req, res) => {
         if (!Number.isInteger(value) || value < 0 || value > 100) return send(res, 400, { error: 'El porcentaje debe estar entre 0 y 100' });
         all[id] = { value, reason: String(override.reason || '').slice(0, 90), at: new Date().toISOString() };
       }
-      writeJson(OVERRIDES, all, true);
+      writeJson(OVERRIDES, all, true); keep('overrides.json');
       return send(res, 200, { ok: true, override: all[id] || null });
     }
 
@@ -225,7 +228,7 @@ const server = http.createServer(async (req, res) => {
       };
       if (!alert.team || !alert.who || !alert.kind || !alert.src || !alert.text) return send(res, 400, { error: 'Faltan datos o no son válidos' });
       const all = [alert, ...readJson(ALERTS, [])].slice(0, 200);
-      writeJson(ALERTS, all, true);
+      writeJson(ALERTS, all, true); keep('alerts.json');
       return send(res, 200, alert);
     }
 

@@ -89,6 +89,27 @@ db.exec(`CREATE TABLE IF NOT EXISTS qualify_picks (
 // Resultados de Copa fijados desde el endpoint de admin: viven también en la base de datos para sobrevivir a reinicios
 db.exec(`CREATE TABLE IF NOT EXISTS copa_results (match_id TEXT PRIMARY KEY, gh INTEGER NOT NULL, ga INTEGER NOT NULL, pass TEXT)`);
 
+// Lo que se edita en el panel (plantillas, posiciones, once, calendario, novedades) también vive en la base de datos:
+// así entra en la copia de seguridad y sobrevive a reinicios y despliegues. La versión del panel manda sobre la del repositorio.
+db.exec(`CREATE TABLE IF NOT EXISTS panel_files (name TEXT PRIMARY KEY, content TEXT NOT NULL, updated_at TEXT NOT NULL)`);
+export const PANEL_FILES = ['manual.json', 'alerts.json', 'overrides.json'];
+export function mirrorPanelFile(name, text) {
+  if (!PANEL_FILES.includes(name) || typeof text !== 'string' || !text.trim()) return;
+  db.prepare(`INSERT INTO panel_files (name, content, updated_at) VALUES (?,?,?)
+    ON CONFLICT(name) DO UPDATE SET content=excluded.content, updated_at=excluded.updated_at WHERE content != excluded.content`).run(name, text, new Date().toISOString());
+}
+if (file !== ':memory:') {
+  for (const name of PANEL_FILES) {
+    const target = path.join(DATA, name);
+    const row = db.prepare('SELECT content FROM panel_files WHERE name=?').get(name);
+    const disk = fs.existsSync(target) ? fs.readFileSync(target, 'utf8') : null;
+    if (row && process.env.PANEL_FROM_REPO !== '1') {
+      // Hay una versión guardada desde el panel: se recupera si el disco (nuevo o reiniciado) tiene otra
+      if (disk !== row.content) { fs.mkdirSync(DATA, { recursive: true }); fs.writeFileSync(target + '.tmp', row.content); fs.renameSync(target + '.tmp', target); console.log(`[panel] recuperado ${name} de la base de datos`); }
+    } else if (disk) mirrorPanelFile(name, disk); // primera vez (o PANEL_FROM_REPO=1): se guarda la versión actual
+  }
+}
+
 if (file !== ':memory:') startBackups(db);
 
 export function tx(fn) {
