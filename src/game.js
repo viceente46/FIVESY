@@ -500,6 +500,45 @@ export function leagueRoundPicks(userId, leagueId, round) {
   return { round: Number(round), closeAt: closeAt(userId, round, leagueId), hidden, members: out };
 }
 
+// Partidos de las próximas 48 h (y los de las últimas 3 h): para el Inicio, también sin cuenta
+export function todayMatches(userId = null, leagueId = null) {
+  const names = Object.fromEntries([...(deps.copa()?.teams || []), ...manual().teams].map(t => [t.id, t.name]));
+  const from = new Date(deps.now().getTime() - 3 * 36e5).toISOString(), to = new Date(deps.now().getTime() + 48 * 36e5).toISOString();
+  const mine = new Set(userId && leagueId ? myClubs(leagueId, userId) : []);
+  return db.prepare('SELECT * FROM matches WHERE kickoff IS NOT NULL AND kickoff >= ? AND kickoff <= ? ORDER BY kickoff LIMIT 14').all(from, to).map(m => ({
+    matchId: m.id, round: m.round, kickoff: m.kickoff, score: m.gh === null ? null : [m.gh, m.ga], copa: isCopaRound(m.round),
+    home: { id: m.home, name: names[m.home] || 'Equipo' }, away: { id: m.away, name: names[m.away] || 'Equipo' }, mine: mine.has(m.home) || mine.has(m.away)
+  }));
+}
+
+// Panel de inicio de una persona: su jornada, su duelo, la clasificación, alertas de sus jugadores y lo último que pasó
+export function homeView(userId, leagueId = null) {
+  const all = myLeagues(userId);
+  if (!all.length) return { leagues: [], today: todayMatches() };
+  const l = all.find(x => x.id === Number(leagueId)) || all[0];
+  const round = meta().currentRound;
+  const rv = roundView(userId, l.id, round);
+  const status = Object.fromEntries(manual().players.map(p => [p.id, p]));
+  const clubs = rv.matches.flatMap(m => m.clubs.map(c => {
+    const rival = c.teamId === m.home.id ? m.away : m.home;
+    return { teamId: c.teamId, rival, home: c.teamId === m.home.id, kickoff: m.kickoff, score: m.score, matchId: m.matchId, pick: m.pick, hasXI: !!c.lineup, ready: !!(m.pick && c.lineup), captain: c.captain, boosts: c.boosts, points: c.scored ? c.scored.total : null };
+  }));
+  const alerts = rv.matches.flatMap(m => m.clubs.flatMap(c => (c.lineup || []).map(id => status[id]).filter(p => p && p.status && p.status !== 'ok' && !(c.official)).map(p => ({ player: p.name, playerId: p.id, team: p.team, status: p.status }))));
+  const rank = leagueRanking(userId, l.id);
+  const me = rank.find(r => r.userId === userId);
+  const top = rank.slice(0, 5); if (me && !top.includes(me)) top.push(me);
+  const duels = leagueDuels(userId, l.id);
+  let duel = null;
+  const dr = duels.rounds.find(r => r.duels.some(d => d.a.userId === userId || d.b?.userId === userId));
+  if (dr) {
+    const d = dr.duels.find(x => x.a.userId === userId || x.b?.userId === userId), mineA = d.a.userId === userId;
+    duel = { round: dr.round, final: dr.final, me: mineA ? d.a : d.b, rival: d.b === null ? null : (mineA ? d.b : d.a) };
+  }
+  const lastFinal = duels.rounds.find(r => r.final);
+  const last = lastFinal ? (() => { const ps = lastFinal.duels.flatMap(d => [d.a, d.b]).filter(Boolean).sort((a, b) => b.points - a.points); return { round: lastFinal.round, best: ps[0], mine: ps.find(p => p.userId === userId)?.points ?? null }; })() : null;
+  return { leagues: all.map(x => ({ id: x.id, name: x.name })), league: { id: l.id, name: l.name, members: l.members }, round, close: rv.close, wallet: rv.wallet, clubs, resting: rv.resting, alerts, ranking: top, me: me ? { pos: me.pos, points: me.points, coins: me.coins } : null, duel, last, today: todayMatches(userId, l.id) };
+}
+
 // Un club está eliminado si ha perdido una eliminatoria de Copa (a los 90, en la prórroga o en los penaltis)
 function copaEliminated(clubId) {
   return db.prepare('SELECT * FROM matches WHERE round >= ? AND (home=? OR away=?)').all(COPA_BASE, clubId, clubId).some(m => {
