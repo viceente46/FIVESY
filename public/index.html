@@ -361,6 +361,7 @@ details ul { margin: 8px 0 0; padding-left: 18px; }
 @media (max-width: 620px) { .pitch { height: 580px; } .duel { height: 900px; } .pitch .chip, .duel .chip { width: 66px; } }
 </style>
 <link rel="stylesheet" href="/brand.css">
+<link rel="stylesheet" href="/home.css">
 </head>
 <body>
 <div class="wrap">
@@ -383,6 +384,8 @@ details ul { margin: 8px 0 0; padding-left: 18px; }
       </div>
     </div>
   </header>
+
+  <section id="gamehero" aria-label="Jugar"></section>
 
   <nav class="tabs" id="tabs" aria-label="Equipos"></nav>
 
@@ -1054,5 +1057,6 @@ setInterval(() => {
 </script>
 <nav class="bn" aria-label="Principal"><a href="/" aria-current="page">Inicio</a><a href="/equipos">Equipos</a><a href="/jornada">Jornada</a><a href="/jugar">Jugar</a></nav>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(function(){});</script>
+<script src="/home.js" defer></script>
 </body>
 </html>
