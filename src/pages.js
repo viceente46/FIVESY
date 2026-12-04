@@ -190,7 +190,7 @@ function teamsPage(M) {
   return layout({
     title: 'Alineaciones probables de los 20 equipos de LaLiga | Fivesy',
     desc: 'Once probable, bajas y dudas de todos los equipos de Primera División, actualizado cada jornada.',
-    path: '/equipos', active: 'equipos', body: `<p class="eyebrow">${esc(eyebrow(M))}</p><h1>Equipos de LaLiga</h1><p class="lead">Elige un equipo para ver su once probable, bajas y próximos partidos. <a href="/alineaciones">Abrir el panel interactivo con porcentajes y calendario</a>.</p><ul class="grid">${cards}</ul>`
+    path: '/equipos', active: 'equipos', body: `<p class="eyebrow">${esc(eyebrow(M))}</p><h1>Equipos de LaLiga</h1><p class="lead">Elige un equipo para ver su once probable, bajas y próximos partidos. <a href="/onces">Ver los onces probables de la jornada</a>.</p><ul class="grid">${cards}</ul>`
   }, M);
 }
 
