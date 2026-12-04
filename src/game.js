@@ -47,10 +47,13 @@ const matchRow = id => db.prepare('SELECT * FROM matches WHERE id=?').get(id) ||
 // Se bloquea al comenzar el partido. Un aplazado sin fecha o con fecha futura sigue editable.
 const isLocked = m => (m.kickoff ? deps.now() >= new Date(m.kickoff) : false) || m.gh !== null;
 
-// Cierre de equipos: los 5 clubes (1/X/2, once, capitán y potenciadores) se cierran cuando empieza el primer partido
-// de la jornada de esa persona; no se puede tocar nada más hasta la siguiente. CIERRE_POR_PARTIDO=1 vuelve al cierre partido a partido.
+// Cierre de equipos: los 5 clubes (1/X/2, once, capitán y potenciadores) se cierran cuando empieza la jornada de Liga
+// (su primer partido); en la Copa, cuando empieza el primer partido de tus clubes. No se toca nada más hasta la siguiente. CIERRE_POR_PARTIDO=1 vuelve al cierre partido a partido.
 const closeByRound = () => process.env.CIERRE_POR_PARTIDO !== '1';
 export function closeAt(userId, round, leagueId = null) {
+  // Liga: la jornada empieza con su primer partido y cierra los equipos de todos a la vez
+  if (!isCopaRound(round)) return db.prepare('SELECT MIN(kickoff) AS k FROM matches WHERE round=? AND kickoff IS NOT NULL').get(Number(round))?.k || null;
+  // Copa: cada ronda reparte los partidos en varios días, así que cuenta el primer partido de tus clubes
   const clubs = leagueId ? myClubs(leagueId, userId) : db.prepare('SELECT DISTINCT team_id FROM league_clubs WHERE user_id=?').all(userId).map(r => r.team_id);
   return clubMatches(clubs).filter(m => m.round === Number(round) && m.kickoff).map(m => m.kickoff).sort()[0] || null;
 }
@@ -470,7 +473,7 @@ export function roundView(userId, leagueId, round) {
   // Equipos cerrados = clubes con 1/X/2 y once guardados
   const entries = out.flatMap(x => x.clubs.map(c => ({ ok: !!(x.pick && c.lineup) })));
   const at = closeAt(userId, round, leagueId);
-  const close = { at, closed: at ? deps.now() >= new Date(at) : false, done: entries.filter(e => e.ok).length, total: entries.length, byRound: closeByRound() };
+  const close = { liga: !isCopaRound(round), at, closed: at ? deps.now() >= new Date(at) : false, done: entries.filter(e => e.ok).length, total: entries.length, byRound: closeByRound() };
   return { close, wallet: rules === 'v2' ? wallet(userId, leagueId) : null, round: Number(round), comp: isCopaRound(round) ? 'copa' : 'liga', label: isCopaRound(round) ? (deps.copa()?.rounds?.[String(Number(round) - COPA_BASE)] || null) : null, rules, captain: cap, resting, clubsPlaying, maxPoints: rules === 'v2' ? (isCopaRound(round) ? maxForRoundCopa(clubsPlaying) : maxForRoundV2(clubsPlaying)) : maxForRound(clubsPlaying), matches: out };
 }
 

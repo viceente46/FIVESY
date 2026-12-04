@@ -287,7 +287,7 @@ function closeBar(c) {
   const all = c.done >= c.total;
   return `<div class="closebar ${all ? 'ready' : 'warn'}" role="status"><span class="ico" aria-hidden="true">${all ? '✅' : '⏳'}</span><div>
 <b>Cierre de equipos en <time id="cd" data-at="${esc(c.at)}">…</time></b>
-<small>${all ? 'Tus equipos están listos' : `Tienes <b>${c.done} de ${c.total}</b> equipos cerrados`}. ${c.byRound === false ? 'Cada partido se cierra al empezar' : `Todo se cierra el ${esc(hora)}, cuando empieza tu jornada`}${all ? '; hasta entonces puedes cambiarlos.' : '. Completa el 1/X/2 y el once de los que faltan.'}</small></div></div>`;
+<small>${all ? 'Tus equipos están listos' : `Tienes <b>${c.done} de ${c.total}</b> equipos cerrados`}. ${c.byRound === false ? 'Cada partido se cierra al empezar' : `Todo se cierra el ${esc(hora)}, cuando empieza ${c.liga ? 'la jornada de LaLiga' : 'tu ronda'}`}${all ? '; hasta entonces puedes cambiarlos.' : '. Completa el 1/X/2 y el once de los que faltan.'}</small></div></div>`;
 }
 async function refreshRound() {
   if (!roundCache || cdRefresh >= 4) return;
