@@ -174,9 +174,32 @@ h1.mt { gap: 12px; }
 .closebar small b { display: inline; font: inherit; font-weight: 700; color: var(--fg); }
 
 /* Onces de la liga */
-.onc { gap: 8px; } .onc summary { cursor: pointer; display: flex; justify-content: space-between; gap: 10px; align-items: center; }
-.oc { border-top: 1px solid var(--line); padding-top: 10px; display: flex; flex-direction: column; gap: 6px; }
-.oc small { color: var(--muted); } .ocl { display: block; } .ocl .pts { float: right; font-weight: 600; }
-.xi { margin: 6px 0 0; display: flex; flex-wrap: wrap; gap: 4px; }
-.xi .pl { font-size: .78rem; padding: 2px 7px; border-radius: 999px; background: var(--accent-soft); }
-.xi .pl.hit { background: #1f9d5533; } .xi .pl.miss { background: #d9433a33; }
+.opills { display: flex; gap: 8px; overflow-x: auto; padding: 2px 0 6px; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; }
+.opills button { font: inherit; flex: none; scroll-snap-align: start; min-width: 74px; display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 8px 10px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); cursor: pointer; }
+.opills b { font-size: .8rem; max-width: 84px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .opills small { font-size: .7rem; color: var(--muted); }
+.opills .oav { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font: 800 .85rem var(--font-display); background: var(--accent-soft); color: var(--accent); }
+.opills button[aria-pressed="true"] { border-color: var(--accent-fill); box-shadow: 0 0 0 2px var(--accent-fill); }
+.opills button[aria-pressed="true"] .oav { background: var(--accent-fill); color: var(--on-accent); }
+.ouser { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; } .ouser h3 { margin: 0; flex: 1 1 auto; min-width: 0; }
+.olockn { margin: 0; font-size: .82rem; color: var(--warn); font-weight: 600; }
+.ocard { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 12px; box-shadow: var(--shadow); }
+.ohead { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; }
+.oteam { display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; min-width: 0; font-weight: 700; font-size: .8rem; } .oteam span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.omid { display: flex; flex-direction: column; align-items: center; gap: 2px; } .omid small { color: var(--muted); font-size: .7rem; text-transform: capitalize; }
+.osc { font: 800 1.5rem var(--font-display); letter-spacing: .02em; } .ovs { font: 700 .95rem var(--font-display); color: var(--muted); }
+.opicks { display: flex; align-items: center; justify-content: center; gap: 8px; } .opicks small { color: var(--muted); }
+.opk { width: 56px; height: 44px; display: grid; place-items: center; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); color: var(--muted); }
+.opk b { font: 800 1.15rem var(--font-display); }
+.opk.sel { background: var(--accent-fill); border-color: var(--accent-fill); color: var(--on-accent); box-shadow: 0 4px 14px rgba(34,251,154,.35); }
+.opk.sel.right { background: #3ddc84; border-color: #3ddc84; color: #06240f; } .opk.sel.wrong { background: #ff6b6b; border-color: #ff6b6b; color: #2b0707; }
+.opk.real:not(.sel) { border: 2px dashed #3ddc84; color: var(--fg); }
+.oclubs { display: flex; gap: 8px; } .oclubs button { font: inherit; font-weight: 600; font-size: .85rem; flex: 1 1 0; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 6px; padding: 8px; min-height: 44px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); cursor: pointer; overflow: hidden; white-space: nowrap; }
+.oclubs button[aria-pressed="true"] { background: var(--accent-fill); border-color: var(--accent-fill); color: var(--on-accent); }
+.obadges { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; } .oname { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; margin-right: auto; }
+.ob { font-size: .75rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); } .ob.cap2 { background: var(--accent-fill); color: var(--on-accent); }
+.obadges .pts { margin-left: auto; font-size: .85rem; }
+.fpitch.onp { max-width: 440px; } .onp .fslot { cursor: default; pointer-events: none; } .onp .fslot .face { width: clamp(38px, 10.5vw, 54px); height: clamp(38px, 10.5vw, 54px); }
+.oform { position: absolute; right: 8px; bottom: 6px; font: 800 .72rem var(--font-display); color: #fff; background: rgba(0,0,0,.35); padding: 2px 8px; border-radius: 999px; }
+.onone, .olock { text-align: center; padding: 18px 10px; border-radius: 12px; background: var(--bg); color: var(--muted); font-weight: 600; font-size: .88rem; }
+/* Con 5 secciones la barra no cabe en el móvil: desliza en vez de salirse de la pantalla */
+.seg { max-width: 100%; overflow-x: auto; scrollbar-width: none; } .seg::-webkit-scrollbar { display: none; } .seg button { flex: none; }
