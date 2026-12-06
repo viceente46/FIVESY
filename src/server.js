@@ -14,6 +14,7 @@ import { quiniela } from './quiniela.js';
 import { syncMatches, hasOfficialLineup, setOfficialLineup, listOfficial } from './game.js';
 import { syncLineups } from './lineups.js';
 import { refreshNews, pickNews } from './news.js';
+import { loadHorarios, applyHorarios } from './horarios.js';
 import { api, callsLeft } from './api.js';
 import { mirrorPanelFile } from './db.js';
 import { loadManual, saveManual, validateManual, seedFromApi, manualToLiga, listBackups, makeBackup, restoreBackup, MANUAL } from './manual.js';
@@ -336,6 +337,10 @@ const server = http.createServer(async (req, res) => {
   }
 });
 
+try {
+  const m = loadManual();
+  if (m && applyHorarios(m, loadHorarios())) { saveManual(m); try { mirrorPanelFile('manual.json', fs.readFileSync(MANUAL, 'utf8')); } catch {} console.log('[horarios] cargados los horarios confirmados'); }
+} catch (e) { console.error('[horarios]', e.message); }
 try { syncMatches(); } catch (e) { console.error('[juego] no se pudo sincronizar el calendario', e.message); }
 
 server.listen(cfg.port, () => {
