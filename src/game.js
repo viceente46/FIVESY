@@ -262,6 +262,29 @@ export function communityLineup(matchId, teamId) {
 // ---------- Alineaciones oficiales (admin) ----------
 export const listOfficial = () => db.prepare('SELECT match_id, team_id FROM official_lineups').all().map(r => `${r.match_id}|${r.team_id}`);
 export const hasOfficialLineup = (matchId, teamId) => !!db.prepare('SELECT 1 FROM official_lineups WHERE match_id=? AND team_id=?').get(matchId, String(teamId));
+// Último once oficial publicado de un equipo (por hora de partido) y estado del once probable automático
+export function lastOfficialLineup(teamId) {
+  const r = db.prepare(`SELECT ol.match_id, ol.players FROM official_lineups ol JOIN matches m ON m.id = ol.match_id
+    WHERE ol.team_id = ? ORDER BY m.kickoff DESC LIMIT 1`).get(String(teamId));
+  return r ? { matchId: r.match_id, ids: JSON.parse(r.players) } : null;
+}
+export const probableState = () => Object.fromEntries(db.prepare('SELECT team_id, sig, based_on FROM probable_state').all().map(r => [r.team_id, { sig: r.sig, basedOn: r.based_on }]));
+export const setProbableState = (teamId, sig, basedOn) => db.prepare(`INSERT INTO probable_state (team_id, sig, based_on) VALUES (?,?,?)
+  ON CONFLICT(team_id) DO UPDATE SET sig=excluded.sig, based_on=excluded.based_on`).run(String(teamId), sig, basedOn);
+// Onces oficiales recientes por equipo (hasta 6, el más nuevo primero): base de los porcentajes de titularidad
+export function recentStarts(limit = 6) {
+  const out = {};
+  for (const r of db.prepare(`SELECT ol.team_id, ol.players FROM official_lineups ol JOIN matches m ON m.id = ol.match_id ORDER BY m.kickoff DESC`).all()) {
+    const l = (out[r.team_id] ??= []); if (l.length < limit) l.push(JSON.parse(r.players));
+  }
+  return out;
+}
+export const cardRows = () => db.prepare('SELECT match_id AS matchId, player_id AS playerId, kind, minute FROM card_events').all();
+export function saveCardRows(rows) {
+  const ins = db.prepare('INSERT OR IGNORE INTO card_events (match_id, player_id, kind, minute) VALUES (?,?,?,?)');
+  let n = 0; tx(() => { for (const r of rows) n += ins.run(r.matchId, r.playerId, r.kind, r.minute).changes; });
+  return n;
+}
 export function setOfficialLineup(matchId, teamId, players) {
   const m = matchRow(matchId);
   if (![m.home, m.away].includes(String(teamId))) fail(400, 'Ese equipo no juega este partido');

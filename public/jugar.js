@@ -105,7 +105,9 @@ const roundLabel = r => isCopaRound(r) ? `${meta.copa.name} · ${meta.copa.round
 // Escudo y cara: la imagen va encima de las iniciales y, si no carga, se quita
 const crest = (id, size = 'xs') => `<span class="crest lg ${size}">${esc(codes[id] || teamName(id).slice(0, 3).toUpperCase())}<img src="/img/t/${esc(id)}" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>`;
 const initials = n => String(n).trim().split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase();
-const face = (p, cls = '') => `<span class="face${cls ? ' ' + cls : ''}"><em>${esc(initials(p.name))}</em>${p.photo ? `<img src="/img/p/${esc(p.id)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ''}</span>`;
+const CARD_TXT = { R: 'Expulsado: no juega el próximo partido', Y5: '5 amarillas: no juega el próximo partido', Y4: 'Apercibido: una amarilla más y se pierde el siguiente partido' };
+const cardBadge = p => (p.card ? `<b class="cardb c-${p.card}" title="${CARD_TXT[p.card]}">${p.card === 'R' ? '' : p.card.slice(1)}</b>` : '');
+const face = (p, cls = '') => `<span class="face${cls ? ' ' + cls : ''}${p.card ? ' hc' : ''}"><em>${esc(initials(p.name))}</em>${p.photo ? `<img src="/img/p/${esc(p.id)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ''}${cardBadge(p)}</span>`;
 const surname = n => { const w = String(n).trim().split(/\s+/); return w.length > 1 ? (w[w.length - 1].length < 3 ? w.slice(-2).join(' ') : w[w.length - 1]) : w[0]; };
 const POS = ['POR', 'DEF', 'MED', 'DEL'];
 const POS_NAME = { POR: 'Porteros', DEF: 'Defensas', MED: 'Centrocampistas', DEL: 'Delanteros' };
@@ -126,7 +128,7 @@ async function loadPublic() {
     for (const t of meta.extraTeams || []) codes[t.id] = t.code;
     for (const t of liga.teams) {
       codes[t.id] = t.code;
-      squads[t.id] = t.players.map(p => ({ name: p[0], pos: p[1], status: p[6], id: p[8], pct: p[9] ?? 0, photo: !!p[7] }));
+      squads[t.id] = t.players.map(p => ({ name: p[0], pos: p[1], status: p[6], id: p[8], pct: p[9] ?? 0, photo: !!p[7], card: p[10] || null }));
     }
   }
 }

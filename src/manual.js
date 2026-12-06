@@ -175,7 +175,7 @@ export function manualToLiga(m) {
   const teams = m.teams.map(t => {
     const players = m.players
       .filter(p => p.team === t.id)
-      .map(p => [p.name, p.pos, 0, 0, 0, 0, p.status, p.photo, p.id, p.pct]);
+      .map(p => [p.name, p.pos, 0, 0, 0, 0, p.status, p.photo, p.id, p.pct, p.card || null]);
     const next = upcoming
       .filter(x => x.home === t.id || x.away === t.id)
       .slice(0, 3)

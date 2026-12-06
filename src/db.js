@@ -49,6 +49,8 @@ CREATE TABLE IF NOT EXISTS official_lineups (
   match_id TEXT NOT NULL REFERENCES matches(id) ON DELETE CASCADE, team_id TEXT NOT NULL,
   players TEXT NOT NULL, PRIMARY KEY (match_id, team_id)
 );
+CREATE TABLE IF NOT EXISTS probable_state (team_id TEXT PRIMARY KEY, sig TEXT NOT NULL, based_on TEXT);
+CREATE TABLE IF NOT EXISTS card_events (match_id TEXT NOT NULL, player_id TEXT NOT NULL, kind TEXT NOT NULL, minute INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (match_id, player_id, kind, minute));
 -- Predicciones por usuario y partido (no por liga): el voto a la comunidad cuenta una sola vez
 CREATE TABLE IF NOT EXISTS result_picks (
   user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,

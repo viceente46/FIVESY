@@ -12,9 +12,11 @@
   const LEVEL = { hi: 'Seguro', mid: 'Probable', lo: 'Dudoso' };
   let D = null, T = {}, rounds = [], st = { round: null, open: null, side: 'home', mode: 'jornada' };
 
-  const P = a => ({ name: a[0], pos: a[1], status: a[6], photo: !!a[7], id: a[8], pct: a[9] ?? 0 });
+  const P = a => ({ name: a[0], pos: a[1], status: a[6], photo: !!a[7], id: a[8], pct: a[9] ?? 0, card: a[10] || null });
   const crest = (t, size = 'xs') => `<span class="crest lg ${size}">${esc(t?.code || '')}<img src="/img/t/${esc(t?.id)}" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>`;
-  const face = p => `<span class="face"><em>${esc(initials(p.name))}</em>${p.photo ? `<img src="/img/p/${esc(p.id)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ''}</span>`;
+  const CARD_TXT = { R: 'Expulsado: no juega el próximo partido', Y5: '5 amarillas: no juega el próximo partido', Y4: 'Apercibido: una amarilla más y se pierde el siguiente partido' };
+  const cardBadge = p => (p.card ? `<b class="cardb c-${p.card}" title="${CARD_TXT[p.card]}">${p.card === 'R' ? '' : p.card.slice(1)}</b>` : '');
+  const face = p => `<span class="face${p.card ? ' hc' : ''}"><em>${esc(initials(p.name))}</em>${p.photo ? `<img src="/img/p/${esc(p.id)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ''}${cardBadge(p)}</span>`;
 
   function xiOf(t) {
     const byId = Object.fromEntries(t.players.map(a => [a[8], P(a)]));
