@@ -104,17 +104,29 @@ async function runResultsSync() {
 
 // Onces oficiales: desde ~75 min antes de cada partido se piden a la API hasta que salen
 let syncingLineups = false;
+const lineupsFile = () => path.join(DATA, 'lineups-sync.json');
 async function runLineupsSync() {
-  if (syncingLineups || !cfg.apiKey) return null;
+  if (syncingLineups) return readJson(lineupsFile(), null);
   syncingLineups = true;
+  const st = { at: new Date().toISOString(), keyPresent: !!cfg.apiKey, callsLeft: cfg.apiKey ? callsLeft() : null, due: 0, saved: [], pending: [], errors: [], detail: [], note: '' };
   try {
-    const manual = loadManual(); if (!manual) return null;
-    if (callsLeft() < 12) return null;
-    const rep = await syncLineups(manual, { call: api, have: hasOfficialLineup, save: setOfficialLineup, season: cfg.season, leagueId: cfg.leagueId });
-    if (rep.saved.length || rep.errors.length) writeJson(path.join(DATA, 'lineups-sync.json'), rep, true);
-    return rep;
-  } catch (e) { console.error('[onces]', e.message); return null; }
+    const manual = loadManual();
+    if (process.env.LINEUPS_SYNC === '0') st.note = 'Desactivada (LINEUPS_SYNC=0)';
+    else if (!cfg.apiKey) st.note = 'Falta API_FOOTBALL_KEY en el servidor';
+    else if (!manual) st.note = 'No hay datos de partidos cargados';
+    else if (st.callsLeft < 12) st.note = `Quedan pocas llamadas a la API hoy (${st.callsLeft})`;
+    else {
+      const rep = await syncLineups(manual, { call: api, have: hasOfficialLineup, save: setOfficialLineup, season: cfg.season, leagueId: cfg.leagueId });
+      Object.assign(st, rep, { callsLeft: callsLeft(), keyPresent: true });
+      if (!rep.due) {
+        const next = manual.matches.map(m => new Date(m.date).getTime()).filter(t => t > Date.now()).sort((a, b) => a - b)[0];
+        st.note = next ? `Sin partidos en ventana (se mira desde 75 min antes). Próximo partido: ${new Date(next).toLocaleString('es-ES', { weekday: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Madrid' })}` : 'Sin partidos pendientes';
+      }
+    }
+  } catch (e) { st.errors.push(e.message); console.error('[onces]', e.message); }
   finally { syncingLineups = false; }
+  try { writeJson(lineupsFile(), st, true); } catch {}
+  return st;
 }
 
 let syncing = false;
@@ -201,6 +213,10 @@ const server = http.createServer(async (req, res) => {
       }
     }
 
+    if (url.pathname === '/api/admin/lineups-sync' && ['GET', 'POST'].includes(req.method)) {
+      if (!isAdmin(req)) return send(res, 401, { error: 'No autorizado' });
+      return send(res, 200, req.method === 'POST' ? await runLineupsSync() : (readJson(lineupsFile(), null) || { note: 'Aún no se ha comprobado desde que arrancó el servidor', keyPresent: !!cfg.apiKey }));
+    }
     if (url.pathname === '/api/admin/calendar-sync' && req.method === 'GET') {
       if (!isAdmin(req)) return send(res, 401, { error: 'No autorizado' });
       return send(res, 200, { status: readStatus(), auto: autoHours() });
@@ -316,7 +332,7 @@ if (process.env.RESULTS_SYNC !== '0') {
   setTimeout(tickR, 45_000);
   setInterval(tickR, Number(process.env.RESULTS_SYNC_MINUTES || 15) * 60000);
 }
-if (process.env.LINEUPS_SYNC !== '0' && cfg.apiKey) {
+if (process.env.LINEUPS_SYNC !== '0') {
   const tickL = () => runLineupsSync().then(r => { if (r?.saved.length) console.log(`[onces] ${r.saved.length} onces oficiales cargados`); else if (r?.errors.length) console.log('[onces]', r.errors.join(' | ')); });
   setTimeout(tickL, 60_000);
   setInterval(tickL, Number(process.env.LINEUPS_SYNC_MINUTES || 5) * 60000);

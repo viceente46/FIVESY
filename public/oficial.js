@@ -34,11 +34,29 @@ ${['POR', 'DEF', 'MED', 'DEL'].map(pos => `<h4>${POSN[pos]}</h4><div class="of-g
 ${st.msg ? `<p class="of-msg${st.err ? ' err' : ''}" id="of-msg" role="status">${esc(st.msg)}</p>` : ''}
 <div class="of-bar"><b class="${s.size === 11 ? 'ok' : 'bad'}">${s.size}/11</b><button type="button" class="gh-btn main dark" data-save="1" ${s.size === 11 && !st.busy ? '' : 'disabled'}>${st.busy ? 'Guardando…' : st.done[key] ? 'Guardar de nuevo' : 'Guardar once oficial'}</button></div></div>`;
   }
+  // Estado de la lectura automática de onces (la hace el servidor desde ~75 min antes de cada partido)
+  const hm = iso => iso ? new Date(iso).toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Madrid' }) : '–';
+  function autoCard() {
+    const a = st.auto;
+    if (!a) return '<section class="of-auto"><b>Lectura automática de onces</b><p>Cargando estado…</p></section>';
+    const problem = a.note || a.errors?.length;
+    const lines = [a.note, ...(a.errors || []), ...(a.detail || [])].filter(Boolean).map(x => `<li>${esc(x)}</li>`).join('');
+    return `<section class="of-auto ${problem ? 'bad' : 'ok'}"><div class="of-auto-h"><b>Lectura automática de onces</b><button type="button" data-auto="1" ${st.autoBusy ? 'disabled' : ''}>${st.autoBusy ? 'Comprobando…' : 'Comprobar ahora'}</button></div>
+<p>Última comprobación: <b>${hm(a.at)}</b> · Clave API: <b>${a.keyPresent ? 'sí' : 'NO'}</b>${a.callsLeft != null ? ` · Llamadas hoy: <b>${a.callsLeft}</b>` : ''} · En ventana: <b>${a.due ?? 0}</b> · Cargados ahora: <b>${a.saved?.length || 0}</b>${a.pending?.length ? ` · Sin publicar aún: <b>${a.pending.length}</b>` : ''}</p>${lines ? `<ul>${lines}</ul>` : ''}</section>`;
+  }
+  async function loadAuto(run) {
+    if (!token) return;
+    st.autoBusy = !!run; draw(); const y = scrollY;
+    try { const r = await fetch('/api/admin/lineups-sync', { method: run ? 'POST' : 'GET', headers: { Authorization: 'Bearer ' + token } }); st.auto = r.ok ? await r.json() : { note: r.status === 401 ? 'Clave de administración incorrecta' : `Error ${r.status}`, keyPresent: false }; }
+    catch { st.auto = { note: 'Sin conexión con el servidor' }; }
+    st.autoBusy = false; draw(); scrollTo(0, y);
+  }
   function draw(toMsg) {
     if (!token) { app.innerHTML = `<h1>Onces oficiales</h1><div class="o-card" style="padding:16px"><form id="lg" class="of-login"><label>Clave de administración<input type="password" id="tk" autocomplete="current-password" required></label><button class="gh-btn main dark">Entrar</button></form>${st.msg ? `<p class="of-msg err">${esc(st.msg)}</p>` : ''}</div>`; return; }
     const cal = rounds.find(r => r.round === st.round), idx = rounds.findIndex(r => r.round === st.round), now = Date.now();
     const ms = (cal?.matches || []).map((m, i) => ({ m, i })).sort((a, b) => a.m[2].localeCompare(b.m[2]));
     app.innerHTML = `<h1>Onces oficiales</h1><p class="sub">Para que se puntúen los onces de los jugadores, carga aquí el once que ha salido de titular en cada equipo. El resultado (goles) se mete en el panel de administración, en Calendario.</p>
+${autoCard()}
 <div class="roundnav"><button class="btn" type="button" data-d="-1" ${idx <= 0 ? 'disabled' : ''}>‹</button><b>Jornada ${st.round}</b><button class="btn" type="button" data-d="1" ${idx >= rounds.length - 1 ? 'disabled' : ''}>›</button></div>
 ${st.msg && st.open == null ? `<p class="of-msg${st.err ? ' err' : ''}" role="status">${esc(st.msg)}</p>` : ''}
 ${ms.map(({ m, i }) => { const open = st.open === i, started = new Date(m[2]) <= now; return `<article class="o-card${open ? ' open' : ''}"><button type="button" class="o-head of-head" data-open="${i}"><span class="o-team"><b>${esc(T[m[0]]?.name)}</b></span><span class="o-mid">${m[4] != null ? `<b class="o-score">${m[4]} – ${m[5]}</b>` : '<b class="o-time">vs</b>'}<small>${esc(when(m[2], { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }))}${started ? '' : ' · sin empezar'}</small></span><span class="o-team"><b>${esc(T[m[1]]?.name)}</b></span></button>${open ? detail(m) : ''}</article>`; }).join('')}`;
@@ -48,6 +66,7 @@ ${ms.map(({ m, i }) => { const open = st.open === i, started = new Date(m[2]) <=
   app.addEventListener('change', e => { const c = e.target.closest('input[data-pid]'); if (!c) return; const cal = rounds.find(r => r.round === st.round).matches; const mm = cal[st.open]; const t = T[mm[st.side]], s = sel(mid(mm) + '|' + t.id, t); c.checked ? s.add(c.dataset.pid) : s.delete(c.dataset.pid); const y = scrollY; say(''); draw(); scrollTo(0, y); });
   app.addEventListener('click', e => {
     const el = e.target.closest('button'); if (!el) return; const y = scrollY;
+    if (el.dataset.auto) return loadAuto(true);
     if (el.dataset.d) { const i = rounds.findIndex(r => r.round === st.round) + Number(el.dataset.d); if (rounds[i]) { st.round = rounds[i].round; st.open = null; } }
     else if (el.dataset.open != null) { st.open = st.open === Number(el.dataset.open) ? null : Number(el.dataset.open); st.side = 0; say(''); }
     else if (el.dataset.side) { st.side = Number(el.dataset.side); say(''); }
@@ -57,7 +76,7 @@ ${ms.map(({ m, i }) => { const open = st.open === i, started = new Date(m[2]) <=
   });
   (async () => {
     try {
-      D = await (await fetch('/api/liga', { cache: 'no-store' })).json(); T = Object.fromEntries(D.teams.map(t => [t.id, t])); rounds = D.calendar;
+      D = await (await fetch('/api/liga', { cache: 'no-store' })).json(); T = Object.fromEntries(D.teams.map(t => [t.id, t])); rounds = D.calendar; setTimeout(() => loadAuto(false), 0);
       const meta = await (await fetch('/api/game/meta')).json(); st.round = meta.ligaClose?.round || rounds[0]?.round; draw();
     } catch { app.innerHTML = '<p class="lead">No se han podido cargar los datos.</p>'; }
   })();
