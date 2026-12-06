@@ -132,7 +132,7 @@ export function register({ email, name, password }) {
   if (db.prepare('SELECT 1 FROM users WHERE email=?').get(email)) fail(409, 'Ya existe una cuenta con ese email');
   const r = db.prepare('INSERT INTO users (email, name, pass_hash, created_at) VALUES (?,?,?,?)').run(email, name, hashPass(password), nowIso());
   const id = Number(r.lastInsertRowid);
-  return { token: newSession(id), user: { id, name, email } };
+  return { token: newSession(id), user: { id, name, email, avatar: null } };
 }
 
 export function login({ email, password }) {
@@ -140,14 +140,22 @@ export function login({ email, password }) {
   // Se calcula el hash aunque el usuario no exista, para no revelar qué emails tienen cuenta
   const ok = checkPass(String(password || ''), u ? u.pass_hash : hashPass('x'));
   if (!u || !ok) fail(401, 'Email o contraseña incorrectos');
-  return { token: newSession(u.id), user: { id: u.id, name: u.name, email: u.email } };
+  return { token: newSession(u.id), user: { id: u.id, name: u.name, email: u.email, avatar: u.avatar || null } };
 }
 
 export function userFromToken(token) {
   if (!token) return null;
-  const s = db.prepare('SELECT u.id, u.name, u.email, s.expires_at FROM sessions s JOIN users u ON u.id=s.user_id WHERE s.token_hash=?').get(sha(token));
+  const s = db.prepare('SELECT u.id, u.name, u.email, u.avatar, s.expires_at FROM sessions s JOIN users u ON u.id=s.user_id WHERE s.token_hash=?').get(sha(token));
   if (!s || s.expires_at < nowIso()) return null;
-  return { id: s.id, name: s.name, email: s.email };
+  return { id: s.id, name: s.name, email: s.email, avatar: s.avatar || null };
+}
+
+// Avatar: el escudo de un club de LaLiga (o null para volver a la inicial)
+export function setAvatar(userId, teamId) {
+  const t = teamId == null || teamId === '' ? null : String(teamId);
+  if (t && !manual().teams.some(x => x.id === t)) fail(400, 'Ese club no existe');
+  db.prepare('UPDATE users SET avatar=? WHERE id=?').run(t, userId);
+  return { ok: true, avatar: t };
 }
 
 export function logout(token) {
