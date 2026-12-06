@@ -47,9 +47,10 @@ export function dueMatches(matches, have, now) {
 
 // `call(endpoint, params)` devuelve el `response` de la API. Devuelve { at, saved:[], pending:[], errors:[] }
 export async function syncLineups(manual, { call, have, save, now = Date.now(), season, leagueId = '140' }) {
-  const rep = { at: new Date(now).toISOString(), saved: [], pending: [], errors: [] };
+  const rep = { at: new Date(now).toISOString(), saved: [], pending: [], errors: [], detail: [], due: 0 };
   if (process.env.LINEUPS_SYNC === '0') return rep;
   const due = dueMatches(manual.matches.map(m => ({ ...m, id: `${m.home}-${m.away}` })), have, now);
+  rep.due = due.length;
   const days = new Map();
   for (const m of due) {
     const day = new Date(m.date).toISOString().slice(0, 10);
@@ -58,6 +59,7 @@ export async function syncLineups(manual, { call, have, save, now = Date.now(), 
       const fx = days.get(day).find(f => teamId(f.teams.home, manual.teams) === m.home && teamId(f.teams.away, manual.teams) === m.away);
       if (!fx) { rep.errors.push(`${m.home}-${m.away}: partido no encontrado en la API`); continue; }
       const lu = await call('/fixtures/lineups', { fixture: fx.fixture.id });
+      rep.detail.push(`${m.id}: la API devolvió ${lu?.length || 0} onces (partido ${fx.fixture.id})`);
       let any = false;
       for (const side of lu || []) {
         const tid = teamId(side.team, manual.teams);
