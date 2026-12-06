@@ -48,3 +48,9 @@ test('si la web falla no cambia nada y lo cuenta', async () => {
   const d = doc(); const rep = await syncResults(d, { fetcher: async () => { throw new Error('502'); }, now: NOW });
   assert.equal(rep.applied.length, 0); assert.match(rep.errors[0], /502/); assert.equal(d.matches[0].gh, null);
 });
+
+test('«Barcelona» es el Barça aunque el Espanyol también lleve esa palabra', () => {
+  const teams2 = [...teams, { id: '538', name: 'Celta Vigo' }];
+  const html = card('sáb, 5 de diciembre', 'Final', 'Barcelona', '3–1', 'Celta');
+  assert.deepEqual(parseResults(html, teams2), [{ home: '529', away: '538', gh: 3, ga: 1 }]);
+});
