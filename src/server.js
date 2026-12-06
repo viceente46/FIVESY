@@ -19,7 +19,8 @@ import { syncLineups } from './lineups.js';
 import { refreshNews, pickNews } from './news.js';
 import { loadHorarios, applyHorarios } from './horarios.js';
 import { api, callsLeft } from './api.js';
-import { mirrorPanelFile } from './db.js';
+import { mirrorPanelFile, patchDone, markPatch } from './db.js';
+import { loadEstados, applyEstados } from './estados.js';
 import { loadManual, saveManual, validateManual, seedFromApi, manualToLiga, listBackups, makeBackup, restoreBackup, MANUAL } from './manual.js';
 
 const PUBLIC = path.join(ROOT, 'public');
@@ -401,6 +402,13 @@ try {
   const m = loadManual();
   if (m && applyHorarios(m, loadHorarios())) { saveManual(m); try { mirrorPanelFile('manual.json', fs.readFileSync(MANUAL, 'utf8')); } catch {} console.log('[horarios] cargados los horarios confirmados'); }
 } catch (e) { console.error('[horarios]', e.message); }
+try {
+  const patch = loadEstados();
+  if (patch?.id && !patchDone(patch.id)) {
+    const m = loadManual();
+    if (m) { const n = applyEstados(m, patch); if (n) { makeBackup(true); saveManual(validateManual(m)); keep('manual.json'); } markPatch(patch.id); console.log(`[estados] ${n} jugadores marcados como baja (${patch.id})`); }
+  }
+} catch (e) { console.error('[estados]', e.message); }
 try { syncMatches(); } catch (e) { console.error('[juego] no se pudo sincronizar el calendario', e.message); }
 
 server.listen(cfg.port, () => {
