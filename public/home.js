@@ -61,6 +61,19 @@
     const shown = data.alerts.slice(0, 4), extra = data.alerts.length - shown.length;
     return `<section class="h-card warn"><div class="h-head"><h3>Ojo con tus onces</h3><span class="h-pill bad">${data.alerts.length}</span></div>${shown.map(a => `<div class="h-alert"><span class="h-ico">${a.status === 'baja' ? '🚑' : '⚠️'}</span><span><b>${esc(surname(a.player))}</b> <small>${esc(tname(a.team))} · ${a.status === 'baja' ? 'es baja' : 'es duda'}</small></span></div>`).join('')}<p class="sub" style="margin:4px 0 0">${extra > 0 ? `y ${extra} más. ` : ''}Están en tus onces: cámbialos antes del cierre.</p></section>`;
   }
+  // Actualidad: titulares de la prensa deportiva (RSS). Enlace al medio; filtro «Mis equipos» / «Todas»
+  let news = null, newsAll = false, newsMax = 5;
+  const ago = iso => { const m = Math.max(1, Math.round((Date.now() - new Date(iso)) / 60000)); return m < 60 ? `hace ${m} min` : m < 1440 ? `hace ${Math.round(m / 60)} h` : `hace ${Math.round(m / 1440)} d`; };
+  function noticias() {
+    if (!news) return '';
+    const mine = new Set([...(data?.clubs || []).map(c => String(c.teamId)), ...((data?.resting || []).map(c => String(c.teamId ?? c)))]);
+    const useMine = !newsAll && mine.size > 0;
+    const list = (useMine ? news.items.filter(i => i.teams.some(t => mine.has(t))) : news.items);
+    const shown = list.slice(0, newsMax);
+    const seg = mine.size ? `<div class="h-seg" role="group" aria-label="Filtrar noticias"><button type="button" data-news="mine" aria-pressed="${useMine}">Mis equipos</button><button type="button" data-news="all" aria-pressed="${!useMine}">Todas</button></div>` : '';
+    const body = shown.length ? shown.map(i => { const t = (useMine ? i.teams.find(x => mine.has(x)) : i.teams[0]); return `<a class="h-new" href="${esc(i.link)}" target="_blank" rel="noopener noreferrer">${t ? crest(t, 'md') : '<span class="h-new-ico" aria-hidden="true">📰</span>'}<span class="h-new-t"><b>${esc(i.title)}</b><small>${esc(i.source)} · ${ago(i.at)}${t ? ' · ' + esc(tname(t)) : ''}</small></span></a>`; }).join('') : `<p class="h-empty">${useMine ? 'Aún no hay noticias de tus equipos.' : 'Aún no hay noticias.'}</p>`;
+    return `<section class="h-card"><div class="h-head"><h3>Actualidad</h3>${seg}</div>${body}${list.length > newsMax ? '<button type="button" class="h-more" data-news="more">Ver más noticias</button>' : ''}</section>`;
+  }
   function today() {
     const ms = data?.today || []; if (!ms.length) return '';
     const days = {};
@@ -76,7 +89,7 @@
   const more = () => `<section class="h-links"><a href="/onces"><b>Onces probables</b><small>Bajas, dudas y novedades</small></a><a href="/equipos"><b>Equipos</b><small>Plantillas de LaLiga</small></a></section>`;
 
   function draw() {
-    app.innerHTML = `${hero()}${data?.league ? leaguePills() + jornada() + alerts() + duel() + ranking() + last() : guide()}${today()}${more()}`;
+    app.innerHTML = `${hero()}${data?.league ? leaguePills() + jornada() + alerts() + duel() + ranking() + last() : guide()}${noticias()}${today()}${more()}`;
     clearInterval(timer);
     const cd = document.getElementById('gh-cd');
     if (cd) { const tick = () => { const ms = new Date(cd.dataset.at) - Date.now(); if (ms <= 0) { clearInterval(timer); load(true); } else cd.textContent = left(ms); }; tick(); timer = setInterval(tick, 1000); }
@@ -91,6 +104,10 @@
       draw();
     } catch { app.innerHTML = '<p class="lead">No se ha podido cargar el panel. <a href="/jugar">Ir a Jugar</a></p>'; }
   }
-  app.addEventListener('click', e => { const b = e.target.closest('[data-liga]'); if (b) { liga = b.dataset.liga; load(); } });
-  load();
+  async function loadNews() { try { news = await (await fetch('/api/news?limit=40')).json(); draw(); } catch {} }
+  app.addEventListener('click', e => {
+    const n = e.target.closest('[data-news]'); if (n) { const y = scrollY; if (n.dataset.news === 'more') newsMax += 10; else { newsAll = n.dataset.news === 'all'; newsMax = 5; } draw(); scrollTo(0, y); return; }
+    const b = e.target.closest('[data-liga]'); if (b) { liga = b.dataset.liga; load(); }
+  });
+  load().then(loadNews);
 })();
