@@ -99,7 +99,7 @@ function layout({ title, desc, path, body, jsonld, active = '' }, M) {
 <html lang="es"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark"><meta name="theme-color" content="#f3f6f4">
-<script src="/theme.js"></script>
+<script src="/theme.js"></script><script src="/account.js" defer></script>
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}">
 ${url ? `<link rel="canonical" href="${esc(url)}">` : ''}
 <meta property="og:type" content="website"><meta property="og:locale" content="es_ES"><meta property="og:site_name" content="Fivesy">
