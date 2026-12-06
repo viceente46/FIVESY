@@ -11,7 +11,8 @@ import { handleGame } from './game-api.js';
 import { renderPage } from './pages.js';
 import { serveImage } from './images.js';
 import { quiniela } from './quiniela.js';
-import { syncMatches, hasOfficialLineup, setOfficialLineup, listOfficial } from './game.js';
+import { syncMatches, hasOfficialLineup, setOfficialLineup, listOfficial, lastOfficialLineup, probableState, setProbableState } from './game.js';
+import { buildProbables } from './probables.js';
 import { syncLineups } from './lineups.js';
 import { refreshNews, pickNews } from './news.js';
 import { loadHorarios, applyHorarios } from './horarios.js';
@@ -136,6 +137,7 @@ async function runLineupsSync() {
     else {
       const rep = await syncLineups(manual, { call: api, have: hasOfficialLineup, save: setOfficialLineup, season: cfg.season, leagueId: cfg.leagueId });
       Object.assign(st, rep, { callsLeft: callsLeft(), keyPresent: true });
+      if (rep.saved?.length) runProbables();
       if (!rep.due) {
         const next = manual.matches.map(m => new Date(m.date).getTime()).filter(t => t > Date.now()).sort((a, b) => a - b)[0];
         st.note = next ? `Sin partidos en ventana (se mira desde 75 min antes). Próximo partido: ${new Date(next).toLocaleString('es-ES', { weekday: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Madrid' })}` : 'Sin partidos pendientes';
@@ -145,6 +147,28 @@ async function runLineupsSync() {
   finally { syncingLineups = false; }
   try { writeJson(lineupsFile(), st, true); } catch {}
   return st;
+}
+
+// Once probable automático de cada equipo (PROBABLES=0 lo desactiva): se recalcula tras cada once oficial nuevo y cada hora
+let probBusy = false;
+function runProbables() {
+  if (probBusy || process.env.PROBABLES === '0') return { changes: [], skipped: [] };
+  probBusy = true;
+  try {
+    const manual = loadManual();
+    if (!manual) return { changes: [], skipped: [] };
+    const { changes, skipped } = buildProbables({ manual, lastOfficial: lastOfficialLineup, state: probableState() });
+    const edits = changes.filter(c => c.changed);
+    if (edits.length) {
+      makeBackup(true);
+      for (const c of edits) { const t = manual.teams.find(x => x.id === c.teamId); t.lineup = c.lineup; t.formation = c.formation; }
+      const doc = validateManual(manual); saveManual(doc); keep('manual.json'); syncMatches(doc);
+    }
+    for (const c of changes) setProbableState(c.teamId, c.sig, c.basedOn);
+    if (edits.length) console.log(`[probables] ${edits.length} onces probables actualizados`);
+    return { changes: changes.map(({ team, replaced, changed, basedOn }) => ({ team, replaced, changed, basedOn })), skipped };
+  } catch (e) { console.error('[probables]', e.message); return { changes: [], skipped: [], error: e.message }; }
+  finally { probBusy = false; }
 }
 
 let syncing = false;
@@ -243,6 +267,10 @@ const server = http.createServer(async (req, res) => {
     if (url.pathname === '/api/admin/lineups-sync' && ['GET', 'POST'].includes(req.method)) {
       if (!isAdmin(req)) return send(res, 401, { error: 'No autorizado' });
       return send(res, 200, req.method === 'POST' ? await runLineupsSync() : (readJson(lineupsFile(), null) || { note: 'Aún no se ha comprobado desde que arrancó el servidor', keyPresent: !!cfg.apiKey }));
+    }
+    if (url.pathname === '/api/admin/probables' && (req.method === 'GET' || req.method === 'POST')) {
+      if (!isAdmin(req)) return send(res, 401, { error: 'No autorizado' });
+      return send(res, 200, runProbables());
     }
     if (url.pathname === '/api/admin/calendar-sync' && req.method === 'GET') {
       if (!isAdmin(req)) return send(res, 401, { error: 'No autorizado' });
@@ -371,6 +399,10 @@ if (process.env.LINEUPS_SYNC !== '0') {
   const tickL = () => runLineupsSync().then(r => { if (r?.saved.length) console.log(`[onces] ${r.saved.length} onces oficiales cargados`); else if (r?.errors.length) console.log('[onces]', r.errors.join(' | ')); });
   setTimeout(tickL, 60_000);
   setInterval(tickL, Number(process.env.LINEUPS_SYNC_MINUTES || 5) * 60000);
+}
+if (process.env.PROBABLES !== '0') {
+  setTimeout(runProbables, 50_000);
+  setInterval(runProbables, 36e5);
 }
 if (autoHours() > 0) {
   const tick = () => runCalendarSync(true).then(r => console.log(`[calendario] ${r.message}${r.applied ? ` (${r.applied.add} nuevos, ${r.applied.upd} actualizados)` : ''}`)).catch(e => console.error(e));
