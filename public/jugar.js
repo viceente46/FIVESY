@@ -44,14 +44,14 @@ const BOOST_HELP = { shield: 'Si fallas el 1/X/2 de este partido, ganas 4 puntos
 // Cartera: monedas, lo que falta para la siguiente y a qué se puede dedicar
 function walletBar(w) {
   if (!w) return '';
-  return `<div class="wallet" role="status"><span class="coin" aria-hidden="true">🪙</span><div><b>${w.balance} ${w.balance === 1 ? 'moneda' : 'monedas'}</b><small>Te faltan ${w.toNext} pts para la siguiente · 🛡️ Escudo ${w.catalog.shield.cost} · 🚀 Turbo ${w.catalog.turbo.cost}</small></div></div>`;
+  return `<div class="wallet" role="status"><img class="coin" src="/fives.svg" alt="" width="34" height="34"><div><b>${w.balance} Fives</b><small>Te faltan ${w.toNext} pts para la siguiente · 🛡️ Escudo ${w.catalog.shield.cost} · 🚀 Turbo ${w.catalog.turbo.cost}</small></div></div>`;
 }
 // Si ha subido el total de monedas ganadas desde la última vez, se celebra
 function celebrate(leagueId, w) {
   if (!w) return;
   const key = 'fl_earned_' + leagueId, total = w.starter + w.earned, prev = Number(store.get(key));
   store.set(key, String(total));
-  if (prev > 0 && total > prev) { toast(`🎉 ¡Has ganado ${total - prev} ${total - prev === 1 ? 'moneda' : 'monedas'}!`); confetti(); }
+  if (prev > 0 && total > prev) { toast(`🎉 ¡Has ganado ${total - prev} ${total - prev === 1 ? 'Five' : 'Fives'}!`); confetti(); }
 }
 
 // ---------- Instalar en el móvil ----------
@@ -71,7 +71,7 @@ function installCard(inner = false) {
   return inner ? html : `<div id="install">${html}</div>`;
 }
 const appLink = () => location.origin + '/jugar';
-const inviteText = (name, code) => `¡Te invito a mi liga «${name}» en Fivesy! ⚽ Elige 5 clubes, adivina los onces y gana monedas para potenciar tus resultados.\nCódigo: ${code}\n${location.origin}/jugar?liga=${code}`;
+const inviteText = (name, code) => `¡Te invito a mi liga «${name}» en Fivesy! ⚽ Elige 5 clubes, adivina los onces y gana Fives para potenciar tus resultados.\nCódigo: ${code}\n${location.origin}/jugar?liga=${code}`;
 const appText = () => `Prueba Fivesy ⚽ Alineaciones de LaLiga y un juego para competir con tus amigos: ${appLink()}`;
 const whatsapp = text => window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank', 'noopener');
 
@@ -140,7 +140,7 @@ function viewAuth(mode = store.get('fl_join') ? 'registro' : 'entrar', error = '
   app.innerHTML = `
 <h1>Jugar</h1>
 ${store.get('fl_join') ? `<div class="panel invite"><b>🎟️ Te han invitado a una liga</b><span class="sub">Código <b>${esc(store.get('fl_join'))}</b>. Entra o crea tu cuenta y te unes en un momento.</span></div>` : ''}
-<p class="lead">Elige 5 clubes, predice el once y el resultado de cada jornada, gana monedas para potenciar tus resultados y compite con tus amigos en ligas privadas.</p>
+<p class="lead">Elige 5 clubes, predice el once y el resultado de cada jornada, gana Fives para potenciar tus resultados y compite con tus amigos en ligas privadas.</p>
 <div class="seg" role="group" aria-label="Acceso">
   <button type="button" data-act="auth-mode" data-mode="entrar" aria-pressed="${!reg}">Entrar</button>
   <button type="button" data-act="auth-mode" data-mode="registro" aria-pressed="${reg}">Crear cuenta</button>
@@ -162,18 +162,21 @@ async function submitAuth(form) {
   try {
     const r = await api(mode === 'registro' ? '/register' : '/login', { method: 'POST', body: d });
     token = r.token; store.set('fl_token', token); me = null;
+    if (mode === 'registro') store.set('fl_welcome', '1');
     location.hash = '#/'; route();
   } catch (e) { viewAuth(mode, e.message); }
 }
 
 // ---------- Inicio: mis ligas ----------
 function viewHome() {
+  const welcome = store.get('fl_welcome') ? `<aside class="welcome" role="status"><img src="/fives.svg" alt="" width="64" height="64"><div><b>¡Bienvenido a Fivesy!</b><p>Te regalamos <b>10 Fives</b>, la moneda de Fivesy, en cada liga en la que juegues. Ganas más con tus puntos y los usas en 🛡️ Escudo y 🚀 Turbo.</p><button type="button" class="btn" data-act="welcome-ok">Genial</button></div></aside>` : '';
   const cards = leagues.map(l => `
 <li><a class="lcard" href="#/liga/${l.id}"><b>${esc(l.name)}</b>
 <span class="sub">${l.members} ${l.members === 1 ? 'participante' : 'participantes'} · código ${esc(l.code)}</span>
 <span class="tags">${l.clubs.map(c => `<span class="tg">${crest(c)}${esc(teamName(c))}</span>`).join('')}</span></a></li>`).join('');
   app.innerHTML = `
 <div class="mtop"><h1>Hola, ${esc(me.name)}</h1><button class="btn small" data-act="logout" type="button">Salir</button></div>
+${welcome}
 ${leagues.length ? `<section><h2>Tus ligas</h2><ul class="lcards">${cards}</ul></section>` : `
 <div class="panel intro"><h2>Cómo se juega</h2><ol>
 <li>Crea una liga privada y pasa el código a tus amigos.</li>
@@ -181,7 +184,7 @@ ${leagues.length ? `<section><h2>Tus ligas</h2><ul class="lcards">${cards}</ul><
 <li>Cada jornada predice el <b>once titular</b> y el <b>resultado 1/X/2</b> de tus clubes.</li>
 <li>Resultado acertado: 10 puntos. Once: 1 punto por cada acierto (hasta 16). Un <b>capitán</b> por jornada vale doble.</li>
 <li>Cada semana te enfrentas en un <b>duelo</b> a otro de tu liga.</li>
-<li>Ganas <b>monedas</b> con tus puntos y las gastas en <b>potenciadores</b> (🛡️ Escudo, 🚀 Turbo) para sacar más partido a tus predicciones.</li></ol></div>`}
+<li>Ganas <b>Fives</b> (la moneda de Fivesy) con tus puntos y los gastas en <b>potenciadores</b> (🛡️ Escudo, 🚀 Turbo) para sacar más partido a tus predicciones.</li></ol></div>`}
 <div class="actions"><a class="btn primary" href="#/nueva" data-act="to-create">Crear liga</a><a class="btn" href="#/nueva" data-act="to-join">Unirme con código</a><button class="btn" type="button" data-act="share-app">Compartir la app 💬</button></div>
 ${installCard()}`;
 }
@@ -255,10 +258,10 @@ const RULES_V2 = `<ul><li><b>Resultado 1/X/2:</b> 10 puntos si aciertas (se cuen
 <li><b>Capitán:</b> eliges un club por jornada y todo lo que puntúa en su partido cuenta ×2. Se puede cambiar hasta que empiece su partido.</li>
 <li><b>Duelos:</b> cada jornada te enfrentas a otro miembro de la liga. Gana quien sume más puntos: 3 por victoria, 1 por empate, 1 si descansas.</li>
 <li><b>Copa del Rey:</b> competición aparte, con su ranking. Solo puntúan tus clubes que juegan esa ronda; los que aún no entran o han caído descansan. El 1/X/2 es el resultado a los <b>90 minutos</b>: si hay empate es «X». Además eliges <b>quién pasa de ronda</b> (+5): cuenta lo que pase en la prórroga y los penaltis.</li>
-<li><b>Monedas:</b> empiezas con 3 y ganas 1 por cada 10 puntos (virtuales, sin valor real).</li>
-<li><b>🛡️ Escudo (2 monedas):</b> si fallas el 1/X/2 de ese partido, te llevas 4 puntos de consolación.</li>
-<li><b>🚀 Turbo (4 monedas):</b> +50 % sobre lo que puntúe ese club en ese partido (también sobre el capitán). Solo uno por jornada.</li>
-<li>Los potenciadores se activan antes del inicio del partido y, mientras siga abierto, puedes quitarlos y recuperas las monedas.</li></ul>`;
+<li><b>Fives:</b> la moneda de Fivesy. Empiezas con 10 en cada liga y ganas 1 por cada 10 puntos (virtuales, sin valor real).</li>
+<li><b>🛡️ Escudo (2 Fives):</b> si fallas el 1/X/2 de ese partido, te llevas 4 puntos de consolación.</li>
+<li><b>🚀 Turbo (4 Fives):</b> +50 % sobre lo que puntúe ese club en ese partido (también sobre el capitán). Solo uno por jornada.</li>
+<li>Los potenciadores se activan antes del inicio del partido y, mientras siga abierto, puedes quitarlos y recuperas los Fives.</li></ul>`;
 const RULES_V1 = `<ul><li>Resultado acertado: 10 puntos por club. Once: hasta 4 puntos por club según los fallos.</li><li>Monedas: 1 por cada 10 puntos.</li></ul>`;
 
 async function getRound(leagueId, round) {
@@ -284,11 +287,11 @@ const fmtLeft = ms => {
 function closeBar(c) {
   if (!c || !c.at || !c.total) return '';
   const hora = new Date(c.at).toLocaleString('es-ES', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Madrid' });
-  if (c.closed) return `<div class="closebar shut" role="status"><span class="ico" aria-hidden="true">🔒</span><div><b>Equipos cerrados</b><small>La jornada empezó el ${esc(hora)}. Ya no se puede cambiar nada hasta la siguiente.</small></div></div>`;
+  if (c.closed) return `<div class="closebar shut" role="status"><span class="ico" aria-hidden="true">🔒</span><div><b>Equipos cerrados</b><small>Se cerraron el ${esc(hora)}, 2 horas antes del primer partido. Ya no se puede cambiar nada hasta la siguiente.</small></div></div>`;
   const all = c.done >= c.total;
   return `<div class="closebar ${all ? 'ready' : 'warn'}" role="status"><span class="ico" aria-hidden="true">${all ? '✅' : '⏳'}</span><div>
 <b>Cierre de equipos en <time id="cd" data-at="${esc(c.at)}">…</time></b>
-<small>${all ? 'Tus equipos están listos' : `Tienes <b>${c.done} de ${c.total}</b> equipos cerrados`}. ${c.byRound === false ? 'Cada partido se cierra al empezar' : `Todo se cierra el ${esc(hora)}, cuando empieza ${c.liga ? 'la jornada de LaLiga' : 'tu ronda'}`}${all ? '; hasta entonces puedes cambiarlos.' : '. Completa el 1/X/2 y el once de los que faltan.'}</small></div></div>`;
+<small>${all ? 'Tus equipos están listos' : `Tienes <b>${c.done} de ${c.total}</b> equipos cerrados`}. ${c.byRound === false ? 'Cada partido se cierra al empezar' : `Todo se cierra el ${esc(hora)}, 2 horas antes de que empiece ${c.liga ? 'la jornada de LaLiga' : 'tu ronda'}`}${all ? '; hasta entonces puedes cambiarlos.' : '. Completa el 1/X/2 y el once de los que faltan.'}</small></div></div>`;
 }
 async function refreshRound() {
   if (!roundCache || cdRefresh >= 4) return;
@@ -380,9 +383,9 @@ async function tabRanking(id) {
   const comp = st.rank || 'all';
   const { ranking } = await api(`/leagues/${id}/ranking${comp === 'all' ? '' : '?comp=' + comp}`);
   const seg = `<div class="seg" role="group" aria-label="Clasificación">${[['all', 'Total'], ['liga', 'Liga'], ['copa', 'Copa del Rey']].map(([k, l]) => `<button type="button" data-act="rank-comp" data-comp="${k}" aria-pressed="${comp === k}">${l}</button>`).join('')}</div>`;
-  $('#tab').innerHTML = `${seg}<table class="tbl"><thead><tr><th>#</th><th>Jugador</th><th>Puntos</th><th>Monedas</th></tr></thead><tbody>
+  $('#tab').innerHTML = `${seg}<table class="tbl"><thead><tr><th>#</th><th>Jugador</th><th>Puntos</th><th>Fives</th></tr></thead><tbody>
 ${ranking.map(r => `<tr class="${r.userId === me.id ? 'me' : ''}"><td>${r.pos}</td><td>${esc(r.name)}</td><td>${r.points}</td><td>${r.coins}</td></tr>`).join('')}</tbody></table>
-<p class="sub">Las monedas son virtuales: 1 por cada 10 puntos. No tienen valor real.</p>`;
+<p class="sub">Los Fives son virtuales: 1 por cada 10 puntos. No tienen valor real.</p>`;
 }
 
 // Onces de todos los miembros: solo lo que ya está cerrado. Los demás partidos salen como «Aún abierto».
@@ -477,7 +480,7 @@ async function tabPuntos(id) {
     }).join('')}</ul>`;
   }).join('');
   const w = await api(`/leagues/${id}/wallet`);
-  $('#tab').innerHTML = `<div class="big"><div><b>${h.points}</b><span>Puntos</span></div><div><b>${w.balance} 🪙</b><span>Monedas</span></div><div><b>${w.toNext}</b><span>Puntos para la siguiente</span></div></div>
+  $('#tab').innerHTML = `<div class="big"><div><b>${h.points}</b><span>Puntos</span></div><div><b>${w.balance} <img class="fv" src="/fives.svg" alt="" width="20" height="20"></b><span>Fives</span></div><div><b>${w.toNext}</b><span>Puntos para la siguiente</span></div></div>
 ${list || '<div class="panel"><p class="sub" style="margin:0">Todavía no hay partidos puntuados. Haz tus predicciones en la pestaña Jornada.</p></div>'}`;
 }
 
@@ -596,6 +599,7 @@ app.addEventListener('click', async e => {
   const act = el.dataset.act;
   try {
     if (act === 'auth-mode') return viewAuth(el.dataset.mode);
+    if (act === 'welcome-ok') { store.set('fl_welcome', ''); return route(); }
     if (act === 'logout') return logout();
     if (act === 'to-join') { st.mode = 'unirse'; picked = new Set(); return; }
     if (act === 'to-create') { st.mode = 'crear'; picked = new Set(); return; }
@@ -671,7 +675,7 @@ app.addEventListener('click', async e => {
       if (club) club.boosts = on ? (club.boosts || []).filter(k => k !== kind) : [...(club.boosts || []), kind];
       roundCache.data.wallet = r.wallet;
       const y = window.scrollY; renderJornada(roundCache.data, roundCache.round); window.scrollTo(0, y);
-      if (on) toast('Potenciador devuelto: recuperas tus monedas');
+      if (on) toast('Potenciador devuelto: recuperas tus Fives');
       else { toast(`${BOOST_ICON[kind]} ${r.wallet.catalog[kind].label} activado. ¡A por ello!`); confetti(14); }
       return;
     }

@@ -42,14 +42,16 @@ test('comprar, devolver y límites', () => {
 
   assert.equal(buy('shield').wallet.balance, STARTER_COINS - 2);
   assert.throws(() => buy('shield'), { status: 409 }); // repetido
-  assert.throws(() => buy('turbo'), { status: 402 }); // 1 moneda < 4
+  buy('turbo'); buy('shield', '3-4', '3'); buy('shield', '3-4', '4'); // 10 − 2 − 4 − 2 − 2 = 0
+  assert.equal(game.wallet(ana, lg.id).balance, 0);
+  assert.throws(() => buy('shield', '1-2', '2'), { status: 402 }); // sin saldo
   assert.throws(() => buy('turbo', '1-2', '6'), { status: 400 }); // club que no es suyo
   assert.throws(() => buy('mago'), { status: 400 });
   assert.equal(game.roundView(ana, lg.id, 1).matches[0].clubs.find(c => c.teamId === '1').boosts[0], 'shield');
-  assert.equal(game.roundView(ana, lg.id, 1).wallet.balance, 1);
+  assert.equal(game.roundView(ana, lg.id, 1).wallet.balance, 0);
 
   const back = game.refundBoost(ana, lg.id, { matchId: '1-2', teamId: '1', kind: 'shield' });
-  assert.equal(back.wallet.balance, STARTER_COINS); // reembolso completo
+  assert.equal(back.wallet.balance, 2); // reembolso completo del escudo
   assert.throws(() => game.refundBoost(ana, lg.id, { matchId: '1-2', teamId: '1', kind: 'shield' }), { status: 404 });
 
 });

@@ -50,7 +50,11 @@ const isLocked = m => (m.kickoff ? deps.now() >= new Date(m.kickoff) : false) ||
 // Cierre de equipos: los 5 clubes (1/X/2, once, capitán y potenciadores) se cierran cuando empieza la jornada de Liga
 // (su primer partido); en la Copa, cuando empieza el primer partido de tus clubes. No se toca nada más hasta la siguiente. CIERRE_POR_PARTIDO=1 vuelve al cierre partido a partido.
 const closeByRound = () => process.env.CIERRE_POR_PARTIDO !== '1';
-export function closeAt(userId, round, leagueId = null) {
+// Los onces oficiales se publican ~1-2 h antes: los equipos se cierran CLOSE_LEAD_MIN minutos (por defecto 120) antes del primer partido
+export const closeLeadMin = () => { const n = Number(process.env.CLOSE_LEAD_MIN ?? 120); return Number.isFinite(n) && n >= 0 ? n : 120; };
+const lead = k => k ? new Date(new Date(k).getTime() - closeLeadMin() * 60000).toISOString() : null;
+export function closeAt(userId, round, leagueId = null) { return lead(closeAtRaw(userId, round, leagueId)); }
+function closeAtRaw(userId, round, leagueId = null) {
   // Liga: la jornada empieza con su primer partido y cierra los equipos de todos a la vez
   if (!isCopaRound(round)) return db.prepare('SELECT MIN(kickoff) AS k FROM matches WHERE round=? AND kickoff IS NOT NULL').get(Number(round))?.k || null;
   // Copa: cada ronda reparte los partidos en varios días, así que cuenta el primer partido de tus clubes
@@ -59,7 +63,7 @@ export function closeAt(userId, round, leagueId = null) {
 }
 const roundClosed = (userId, round, leagueId = null) => { const c = closeAt(userId, round, leagueId); return !!c && deps.now() >= new Date(c); };
 const lockedFor = (userId, m, leagueId = null) => isLocked(m) || (closeByRound() && m.round != null && roundClosed(userId, m.round, leagueId));
-const LOCK_MSG = 'La jornada ya ha empezado: los equipos están cerrados';
+const LOCK_MSG = 'Los equipos están cerrados: se cierran 2 horas antes del primer partido de la jornada';
 
 function squadOf(teamId) {
   return manual().players.filter(p => p.team === String(teamId));
@@ -248,6 +252,7 @@ export function communityLineup(matchId, teamId) {
 }
 
 // ---------- Alineaciones oficiales (admin) ----------
+export const hasOfficialLineup = (matchId, teamId) => !!db.prepare('SELECT 1 FROM official_lineups WHERE match_id=? AND team_id=?').get(matchId, String(teamId));
 export function setOfficialLineup(matchId, teamId, players) {
   const m = matchRow(matchId);
   if (![m.home, m.away].includes(String(teamId))) fail(400, 'Ese equipo no juega este partido');

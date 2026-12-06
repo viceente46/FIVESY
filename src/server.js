@@ -11,7 +11,9 @@ import { handleGame } from './game-api.js';
 import { renderPage } from './pages.js';
 import { serveImage } from './images.js';
 import { quiniela } from './quiniela.js';
-import { syncMatches } from './game.js';
+import { syncMatches, hasOfficialLineup, setOfficialLineup } from './game.js';
+import { syncLineups } from './lineups.js';
+import { api, callsLeft } from './api.js';
 import { mirrorPanelFile } from './db.js';
 import { loadManual, saveManual, validateManual, seedFromApi, manualToLiga, listBackups, makeBackup, restoreBackup, MANUAL } from './manual.js';
 
@@ -98,6 +100,21 @@ async function runResultsSync() {
     return rep;
   } catch (e) { console.error('[resultados]', e.message); return null; }
   finally { syncingResults = false; }
+}
+
+// Onces oficiales: desde ~75 min antes de cada partido se piden a la API hasta que salen
+let syncingLineups = false;
+async function runLineupsSync() {
+  if (syncingLineups || !cfg.apiKey) return null;
+  syncingLineups = true;
+  try {
+    const manual = loadManual(); if (!manual) return null;
+    if (callsLeft() < 12) return null;
+    const rep = await syncLineups(manual, { call: api, have: hasOfficialLineup, save: setOfficialLineup, season: cfg.season, leagueId: cfg.leagueId });
+    if (rep.saved.length || rep.errors.length) writeJson(path.join(DATA, 'lineups-sync.json'), rep, true);
+    return rep;
+  } catch (e) { console.error('[onces]', e.message); return null; }
+  finally { syncingLineups = false; }
 }
 
 let syncing = false;
@@ -298,6 +315,11 @@ if (process.env.RESULTS_SYNC !== '0') {
   const tickR = () => runResultsSync().then(r => { if (r?.applied.length) console.log(`[resultados] ${r.applied.length} resultados nuevos`); else if (r?.errors.length) console.log('[resultados]', r.errors.join(' | ')); });
   setTimeout(tickR, 45_000);
   setInterval(tickR, Number(process.env.RESULTS_SYNC_MINUTES || 15) * 60000);
+}
+if (process.env.LINEUPS_SYNC !== '0' && cfg.apiKey) {
+  const tickL = () => runLineupsSync().then(r => { if (r?.saved.length) console.log(`[onces] ${r.saved.length} onces oficiales cargados`); else if (r?.errors.length) console.log('[onces]', r.errors.join(' | ')); });
+  setTimeout(tickL, 60_000);
+  setInterval(tickL, Number(process.env.LINEUPS_SYNC_MINUTES || 5) * 60000);
 }
 if (autoHours() > 0) {
   const tick = () => runCalendarSync(true).then(r => console.log(`[calendario] ${r.message}${r.applied ? ` (${r.applied.add} nuevos, ${r.applied.upd} actualizados)` : ''}`)).catch(e => console.error(e));

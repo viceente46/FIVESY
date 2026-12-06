@@ -19,10 +19,10 @@
     const c = data?.close || meta?.ligaClose, round = data?.round || meta?.ligaClose?.round;
     const at = c?.at, closed = at ? Date.now() >= new Date(at).getTime() : false;
     let body = '';
-    if (at && !closed) body = `<div class="gh-clock" id="gh-cd" data-at="${esc(at)}">…</div><p class="gh-sub">para el cierre de equipos · empieza ${esc(when(at, { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }))}</p>`;
-    else if (at) body = `<div class="gh-live"><i></i>Jornada ${round} en juego</div><p class="gh-sub">${data?.league ? 'Equipos cerrados. Mira cómo van los onces de tus amigos.' : 'La jornada ya ha empezado. Crea tu liga y juega la siguiente con tus amigos.'}</p>`;
+    if (at && !closed) body = `<div class="gh-clock" id="gh-cd" data-at="${esc(at)}">…</div><p class="gh-sub">para el cierre de equipos · cierra ${esc(when(at, { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }))}</p>`;
+    else if (at) body = `<div class="gh-live"><i></i>Jornada ${round} en juego</div><p class="gh-sub">${data?.league ? 'Equipos cerrados. Mira cómo van los onces de tus amigos.' : 'Los equipos de esta jornada ya están cerrados. Crea tu liga y juega la siguiente con tus amigos.'}</p>`;
     else body = '<h2 class="gh-title">Tu liga de amigos de LaLiga</h2>';
-    const w = data?.wallet ? `<span class="gh-coinchip">🪙 ${data.wallet.balance}</span>` : '';
+    const w = data?.wallet ? `<span class="gh-coinchip"><img class="fv" src="/fives.svg" alt="" width="18" height="18"> ${data.wallet.balance} Fives</span>` : '';
     const cta = data?.league
       ? `<div class="gh-actions"><a class="gh-btn main" href="/jugar#/liga/${data.league.id}">${closed ? 'Ver la liga' : 'Completar mi jornada'}</a>${closed ? `<a class="gh-btn" href="/jugar#/liga/${data.league.id}/onces">Ver onces</a>` : ''}</div>`
       : `<div class="gh-actions"><a class="gh-btn main" href="/jugar">${token ? 'Crear o unirme a una liga' : 'Jugar con mis amigos'}</a></div>`;
