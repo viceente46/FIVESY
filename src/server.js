@@ -6,6 +6,7 @@ import { cfg, ROOT, DATA } from './config.js';
 import { readJson, writeJson } from './store.js';
 import { sync } from './sync.js';
 import { syncCalendar, readStatus, writeStatus, autoHours } from './calendar.js';
+import { syncResults, pendingRounds } from './results.js';
 import { handleGame } from './game-api.js';
 import { renderPage } from './pages.js';
 import { serveImage } from './images.js';
@@ -82,6 +83,22 @@ function resolveImage(kind, id) {
 // Lo que se guarda desde el panel se copia también a la base de datos (ver db.js) para que no se pierda al reiniciar
 const keep = name => { try { mirrorPanelFile(name, fs.readFileSync(path.join(DATA, name), 'utf8')); } catch (e) { console.error('[panel]', e.message); } };
 const text = (v, max) => (typeof v === 'string' && v.trim().length > 0 && v.length <= max ? v.trim() : null);
+
+// Resultados de partidos terminados: cada pocos minutos mientras haya un partido jugado sin marcador
+let syncingResults = false;
+async function runResultsSync() {
+  if (syncingResults) return null;
+  syncingResults = true;
+  try {
+    const manual = loadManual();
+    if (!manual || !pendingRounds(manual).length) return null;
+    const rep = await syncResults(manual);
+    if (rep.applied.length) { makeBackup(true); const doc = validateManual(manual); saveManual(doc); keep('manual.json'); syncMatches(doc); }
+    writeJson(path.join(DATA, 'results-sync.json'), rep, true);
+    return rep;
+  } catch (e) { console.error('[resultados]', e.message); return null; }
+  finally { syncingResults = false; }
+}
 
 let syncing = false;
 async function runCalendarSync(apply) {
@@ -277,6 +294,11 @@ if (cfg.apiKey) {
 }
 
 // Actualización automática de horarios y partidos (CALENDAR_SYNC_HOURS=0 la desactiva)
+if (process.env.RESULTS_SYNC !== '0') {
+  const tickR = () => runResultsSync().then(r => { if (r?.applied.length) console.log(`[resultados] ${r.applied.length} resultados nuevos`); else if (r?.errors.length) console.log('[resultados]', r.errors.join(' | ')); });
+  setTimeout(tickR, 45_000);
+  setInterval(tickR, Number(process.env.RESULTS_SYNC_MINUTES || 15) * 60000);
+}
 if (autoHours() > 0) {
   const tick = () => runCalendarSync(true).then(r => console.log(`[calendario] ${r.message}${r.applied ? ` (${r.applied.add} nuevos, ${r.applied.upd} actualizados)` : ''}`)).catch(e => console.error(e));
   setTimeout(tick, 30_000);
