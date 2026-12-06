@@ -240,7 +240,7 @@ const server = http.createServer(async (req, res) => {
         if (page.location) { res.writeHead(page.status, { Location: page.location }); return res.end(); }
         return send(res, page.status, page.body, page.type);
       }
-      const rel = url.pathname === '/' ? '/index.html' : url.pathname === '/jugar' ? '/jugar.html' : url.pathname === '/alineaciones' ? '/alineaciones.html' : url.pathname === '/onces' ? '/onces.html' : decodeURIComponent(url.pathname);
+      const rel = url.pathname === '/' ? '/index.html' : url.pathname === '/jugar' ? '/jugar.html' : url.pathname === '/alineaciones' ? '/alineaciones.html' : url.pathname === '/onces' ? '/onces.html' : url.pathname === '/oficial' ? '/oficial.html' : decodeURIComponent(url.pathname);
       const file = path.join(PUBLIC, rel);
       if (!file.startsWith(PUBLIC + path.sep)) return send(res, 403, 'Prohibido', 'text/plain; charset=utf-8');
       if (!fs.existsSync(file) || !fs.statSync(file).isFile()) return send(res, 404, 'No encontrado', 'text/plain; charset=utf-8');
