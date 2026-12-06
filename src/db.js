@@ -49,6 +49,7 @@ CREATE TABLE IF NOT EXISTS official_lineups (
   match_id TEXT NOT NULL REFERENCES matches(id) ON DELETE CASCADE, team_id TEXT NOT NULL,
   players TEXT NOT NULL, PRIMARY KEY (match_id, team_id)
 );
+CREATE TABLE IF NOT EXISTS applied_patches (id TEXT PRIMARY KEY, at TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS probable_state (team_id TEXT PRIMARY KEY, sig TEXT NOT NULL, based_on TEXT);
 CREATE TABLE IF NOT EXISTS card_events (match_id TEXT NOT NULL, player_id TEXT NOT NULL, kind TEXT NOT NULL, minute INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (match_id, player_id, kind, minute));
 -- Predicciones por usuario y partido (no por liga): el voto a la comunidad cuenta una sola vez
@@ -137,3 +138,6 @@ db.exec(`CREATE TABLE IF NOT EXISTS boosts (
   match_id TEXT NOT NULL, team_id TEXT NOT NULL, kind TEXT NOT NULL, cost INTEGER NOT NULL, created_at TEXT NOT NULL,
   PRIMARY KEY (league_id, user_id, match_id, team_id, kind)
 )`);
+
+export const patchDone = id => !!db.prepare('SELECT 1 FROM applied_patches WHERE id=?').get(id);
+export const markPatch = id => db.prepare('INSERT OR IGNORE INTO applied_patches (id, at) VALUES (?,?)').run(id, new Date().toISOString());
