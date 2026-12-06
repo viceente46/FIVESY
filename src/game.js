@@ -296,13 +296,16 @@ export function scoreUserInLeague(userId, leagueId, opts = {}) {
   const bst = boostMap(leagueId, userId);
   const entries = [];
   for (const m of clubMatches(clubs)) {
-    if (m.gh === null) continue; // aplazado o sin jugar: no puntúa hasta que se juegue
+    // Sin resultado (aplazado o aún sin terminar) solo puntúa el once de los clubes con once oficial ya cargado (provisional)
+    const played = m.gh !== null;
+    if (!played && ![m.home, m.away].some(t => clubs.includes(t) && db.prepare('SELECT 1 FROM official_lineups WHERE match_id=? AND team_id=?').get(m.id, t))) continue;
     const pick = db.prepare('SELECT pick FROM result_picks WHERE user_id=? AND match_id=?').get(userId, m.id)?.pick || null;
-    const rarity = resultShare(m.id, actualResult(m.gh, m.ga));
-    const qualify = isCopaRound(m.round) ? { pick: db.prepare('SELECT side FROM qualify_picks WHERE user_id=? AND match_id=?').get(userId, m.id)?.side || null, actual: passOf(m) } : null;
+    const rarity = played ? resultShare(m.id, actualResult(m.gh, m.ga)) : null;
+    const qualify = played && isCopaRound(m.round) ? { pick: db.prepare('SELECT side FROM qualify_picks WHERE user_id=? AND match_id=?').get(userId, m.id)?.side || null, actual: passOf(m) } : null;
     for (const teamId of [m.home, m.away].filter(t => clubs.includes(t))) {
       const lp = db.prepare('SELECT players FROM lineup_picks WHERE user_id=? AND match_id=? AND team_id=?').get(userId, m.id, teamId);
       const off = db.prepare('SELECT players FROM official_lineups WHERE match_id=? AND team_id=?').get(m.id, teamId);
+      if (!played && !off) continue;
       const s = scoreClubMatch({ pick, lineup: lp ? JSON.parse(lp.players) : null, official: off ? JSON.parse(off.players) : null, gh: m.gh, ga: m.ga },
         { ...opts, rules, captain: caps.get(m.round) === teamId, rarity, qualify, boosts: bst.get(`${m.id}|${teamId}`) || [] });
       entries.push({ matchId: m.id, round: m.round, teamId, home: m.home, away: m.away, ...s });
@@ -476,7 +479,7 @@ export function roundView(userId, leagueId, round) {
         // El once oficial se enseña cuando tus equipos ya están cerrados (2 h antes del primer partido, y se publica ~1 h antes): no da ventaja
         const off = lockedFor(userId, m, leagueId) ? db.prepare('SELECT players FROM official_lineups WHERE match_id=? AND team_id=?').get(m.id, t) : null;
         const official = off ? JSON.parse(off.players) : null;
-        const scored = m.gh === null ? null : scoreClubMatch({ pick, lineup, official, gh: m.gh, ga: m.ga }, { rules, captain: cap === t, rarity, qualify: copaM ? { pick: qpick, actual: pass } : null, boosts: bst.get(`${m.id}|${t}`) || [] });
+        const scored = m.gh === null && !official ? null : scoreClubMatch({ pick, lineup, official, gh: m.gh, ga: m.ga }, { rules, captain: cap === t, rarity, qualify: copaM ? { pick: qpick, actual: pass } : null, boosts: bst.get(`${m.id}|${t}`) || [] });
         // Aciertos y puntos del once en cuanto hay oficial (aunque el partido no haya terminado)
         const lineupLive = official && lineup && lineup.length === 11 ? (() => { const e = lineupErrors(lineup, official); return { hits: 11 - e, points: rules === 'v2' ? lineupPointsV2(e) : lineupPoints(e) }; })() : null;
         return { teamId: t, lineup, official, lineupLive, scored, captain: cap === t, boosts: bst.get(`${m.id}|${t}`) || [] };
