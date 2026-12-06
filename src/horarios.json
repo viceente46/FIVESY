@@ -1,0 +1,15 @@
+{
+  "_nota": "Horarios publicados por LaLiga (hora de Madrid). Solo se aplican a partidos cuya hora aún no estaba confirmada; nunca pisan una hora ya real.",
+  "partidos": [
+    { "round": 16, "home": "9001", "away": "536", "at": "2026-12-11T21:00" },
+    { "round": 16, "home": "9002", "away": "542", "at": "2026-12-12T14:00" },
+    { "round": 16, "home": "533", "away": "728", "at": "2026-12-12T16:15" },
+    { "round": 16, "home": "9003", "away": "529", "at": "2026-12-12T18:30" },
+    { "round": 16, "home": "543", "away": "9006", "at": "2026-12-12T21:00" },
+    { "round": 16, "home": "530", "away": "532", "at": "2026-12-13T14:00" },
+    { "round": 16, "home": "548", "away": "546", "at": "2026-12-13T18:30" },
+    { "round": 16, "home": "541", "away": "727", "at": "2026-12-13T21:00" },
+    { "round": 16, "home": "9004", "away": "531", "at": "2026-12-13T00:00", "tbc": true },
+    { "round": 16, "home": "9005", "away": "538", "at": "2026-12-14T21:00" }
+  ]
+}
