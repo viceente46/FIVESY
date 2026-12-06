@@ -29,5 +29,23 @@ test('el once oficial se ve en cuanto tus equipos están cerrados, con aciertos 
   assert.equal(club().official.length, 11);
   assert.equal(club().lineupLive.hits, 10);
   assert.ok(club().lineupLive.points > 0);
-  assert.equal(club().scored, null); // sin resultado todavía
+  assert.equal(club().scored.live, true); // sin resultado todavía: puntos del once provisionales
+});
+
+test('los puntos del once suman ya (provisional) y el resultado se añade al terminar', () => {
+  clock = new Date('2026-08-10T10:00:00Z'); // antes del cierre para poder hacer los picks
+  const u = game.register({ email: 'p@x.com', name: 'Pepe', password: 'secreto123' }).user.id;
+  const lg = game.createLeague(u, { name: 'Liga pts', clubs: ['1', '2', '3', '4', '5'] });
+  game.savePrediction(u, { matchId: '3-4', pick: '1' });
+  game.savePrediction(u, { matchId: '3-4', teamId: '3', lineup: ids('3', 0, 11) });
+  clock = new Date('2026-08-15T14:00:00Z');
+  assert.equal(game.scoreUserInLeague(u, lg.id).points, 0); // sin oficial ni resultado
+  game.setOfficialLineup('3-4', '3', ids('3', 0, 11)); // 11 de 11
+  clock = new Date('2026-08-16T19:30:00Z'); // partido en juego, sin resultado
+  const live = game.scoreUserInLeague(u, lg.id);
+  assert.ok(live.points > 0, 'el once ya puntúa'); assert.equal(live.entries[0].live, true); assert.equal(live.entries[0].result.points, 0);
+  doc.matches[1].gh = 2; doc.matches[1].ga = 0; game.syncMatches(doc); // termina 2-0: acierta el 1
+  const fin = game.scoreUserInLeague(u, lg.id);
+  assert.equal(fin.points, live.points + 20); // +10 del resultado por cada uno de tus 2 clubes del partido, sin perder los del once
+  assert.equal(fin.entries[0].live, false);
 });

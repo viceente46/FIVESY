@@ -337,7 +337,7 @@ ${cards ? resting : ''}`;
   startCountdown();
 }
 
-const breakdown = s => [`Resultado ${s.result.points}`, s.bonus ? `Rareza +${s.bonus}` : '', s.shield ? `🛡️ Escudo +${s.shield}` : '', s.qualify ? `Pase de ronda +${s.qualify.points}` : '', s.lineup ? `Once ${s.lineup.points} (${s.lineup.hits}/11)` : '', s.captain ? 'Capitán ×2' : '', s.turbo ? `🚀 Turbo +${s.turbo}` : ''].filter(Boolean).join(' · ');
+const breakdown = s => [s.live ? 'Resultado pendiente' : `Resultado ${s.result.points}`, s.bonus ? `Rareza +${s.bonus}` : '', s.shield ? `🛡️ Escudo +${s.shield}` : '', s.qualify ? `Pase de ronda +${s.qualify.points}` : '', s.lineup ? `Once ${s.lineup.points} (${s.lineup.hits}/11)` : '', s.captain ? 'Capitán ×2' : '', s.turbo ? `🚀 Turbo +${s.turbo}` : ''].filter(Boolean).join(' · ');
 
 // Once oficial publicado: campo con tus aciertos (verde) y fallos (rojo), cuántos has acertado y los puntos que da
 const ofxClosed = new Set(), ofxMine = new Set(); // ofxMine: claves en las que se ve «Mi once» en vez del oficial
@@ -375,7 +375,7 @@ function matchCard(m, rules) {
     let right = '', bd = '';
     if (c.scored) {
       const s = c.scored, pts = s.total;
-      right = `<span class="pts ${pts ? '' : 'zero'}">${pts >= 0 ? '+' : ''}${pts} pts${s.pendingLineup ? ' · once pendiente' : ''}</span>`;
+      right = `<span class="pts ${pts ? '' : 'zero'}">${pts >= 0 ? '+' : ''}${pts} pts${s.pendingLineup ? ' · once pendiente' : ''}${s.live ? ' · provisional' : ''}</span>`;
       bd = breakdown(s);
     }
     const label = c.lineup ? `Once guardado (${n}/11)` : (m.locked ? 'Sin once' : 'Once sin hacer');

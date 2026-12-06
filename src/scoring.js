@@ -89,7 +89,7 @@ export function scoreClubMatch({ pick, lineup, official, gh, ga }, { rules = 'v1
   const base = result.points + bonus + shield + (qual ? qual.points : 0) + (lineupPart ? lineupPart.points + lineupPart.penalty : 0);
   const mult = v2 && captain ? V2.captainMultiplier : 1;
   const turbo = v2 && boosts.includes('turbo') && base > 0 ? Math.round(base * mult * BOOSTS.turbo.share) : 0;
-  return { result, bonus, shield, turbo, boosts: v2 ? boosts : [], qualify: qual, lineup: lineupPart, captain: v2 && captain, base, total: base * mult + turbo, pendingLineup: !official };
+  return { result, bonus, shield, turbo, boosts: v2 ? boosts : [], qualify: qual, lineup: lineupPart, captain: v2 && captain, base, total: base * mult + turbo, pendingLineup: !official, live: !Number.isInteger(gh) };
 }
 
 // Máximo de puntos de una jornada según cuántos de tus clubes juegan (apartado 4.3): 14 por club.
