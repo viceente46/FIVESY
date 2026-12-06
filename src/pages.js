@@ -21,7 +21,9 @@ const fmtUpdated = iso => (iso ? `${dayFmt.format(new Date(iso))} ${timeFmt.form
 const GONE = `onerror="this.remove()"`;
 const initials = n => String(n).trim().split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase();
 const crest = (t, size = '') => `<span class="crest lg${size ? ' ' + size : ''}">${esc(t.code || t.name.slice(0, 3).toUpperCase())}<img src="/img/t/${esc(t.id)}" alt="" loading="lazy" decoding="async" ${GONE}></span>`;
-const face = (p, cls = '') => `<span class="face${cls ? ' ' + cls : ''}"><em>${esc(initials(p.name))}</em>${p.photo ? `<img src="/img/p/${esc(p.id)}" alt="" loading="lazy" decoding="async" ${GONE}>` : ''}</span>`;
+const CARD_TXT = { R: 'Expulsado: no juega el próximo partido', Y5: '5 amarillas: no juega el próximo partido', Y4: 'Apercibido: una amarilla más y se pierde el siguiente partido' };
+const cardBadge = p => (p.card ? `<b class="cardb c-${esc(p.card)}" title="${esc(CARD_TXT[p.card])}">${p.card === 'R' ? '' : p.card.slice(1)}</b>` : '');
+const face = (p, cls = '') => `<span class="face${cls ? ' ' + cls : ''}${p.card ? ' hc' : ''}"><em>${esc(initials(p.name))}</em>${p.photo ? `<img src="/img/p/${esc(p.id)}" alt="" loading="lazy" decoding="async" ${GONE}>` : ''}${cardBadge(p)}</span>`;
 
 // ---------- Modelo ----------
 function buildModel(m) {
@@ -58,7 +60,7 @@ function xi(M, t) {
   }
   const list = [];
   for (const [pos, n, y] of [['POR', 1, 90], ['DEF', 4, 70], ['MED', 3, 45], ['DEL', 3, 18]]) {
-    const best = squad.filter(p => p.pos === pos && p.status !== 'baja').sort((a, b) => b.pct - a.pct).slice(0, n);
+    const best = squad.filter(p => p.pos === pos && p.status !== 'baja' && !p.susp).sort((a, b) => b.pct - a.pct).slice(0, n);
     best.forEach((p, i) => list.push({ p, x: best.length === 1 ? 50 : 12 + (76 * i) / (best.length - 1), y }));
   }
   return list;

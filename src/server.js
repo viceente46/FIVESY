@@ -11,8 +11,10 @@ import { handleGame } from './game-api.js';
 import { renderPage } from './pages.js';
 import { serveImage } from './images.js';
 import { quiniela } from './quiniela.js';
-import { syncMatches, hasOfficialLineup, setOfficialLineup, listOfficial, lastOfficialLineup, probableState, setProbableState } from './game.js';
+import { syncMatches, hasOfficialLineup, setOfficialLineup, listOfficial, lastOfficialLineup, probableState, setProbableState, recentStarts, cardRows, saveCardRows } from './game.js';
 import { buildProbables } from './probables.js';
+import { liveManual } from './forma.js';
+import { fetchCardRows, computeCards } from './cards.js';
 import { syncLineups } from './lineups.js';
 import { refreshNews, pickNews } from './news.js';
 import { loadHorarios, applyHorarios } from './horarios.js';
@@ -149,6 +151,30 @@ async function runLineupsSync() {
   return st;
 }
 
+// Datos para mostrar: porcentajes recalculados y tarjetas (copia; no toca manual.json)
+let cardMemo = { at: 0, n: -1, val: {} };
+function live(manual) {
+  const rows = cardRows();
+  if (Date.now() - cardMemo.at > 60_000 || cardMemo.n !== rows.length) cardMemo = { at: Date.now(), n: rows.length, val: computeCards(manual, rows) };
+  return liveManual(manual, { cards: cardMemo.val, recent: recentStarts() });
+}
+// Tarjetas desde ESPN (CARDS_SYNC=0 lo desactiva). La primera vez (o con full) lee toda la temporada; luego los últimos días.
+let cardsBusy = false;
+async function runCardsSync(full = false) {
+  if (cardsBusy || process.env.CARDS_SYNC === '0') return { skipped: true };
+  cardsBusy = true;
+  try {
+    const manual = loadManual(); if (!manual) return { error: 'Sin datos de liga' };
+    const seasonStart = new Date(`${String(manual.season).slice(0, 4)}-08-01`);
+    const first = !cardRows().length || full;
+    const from = first ? seasonStart : new Date(Date.now() - 4 * 864e5);
+    const { rows, unmatched } = await fetchCardRows(manual, from, new Date(Date.now() + 864e5));
+    const saved = saveCardRows(rows); cardMemo.at = 0;
+    return { from: from.toISOString().slice(0, 10), found: rows.length, saved, unmatched };
+  } catch (e) { console.error('[tarjetas]', e.message); return { error: e.message }; }
+  finally { cardsBusy = false; }
+}
+
 // Once probable automático de cada equipo (PROBABLES=0 lo desactiva): se recalcula tras cada once oficial nuevo y cada hora
 let probBusy = false;
 function runProbables() {
@@ -157,7 +183,7 @@ function runProbables() {
   try {
     const manual = loadManual();
     if (!manual) return { changes: [], skipped: [] };
-    const { changes, skipped } = buildProbables({ manual, lastOfficial: lastOfficialLineup, state: probableState() });
+    const { changes, skipped } = buildProbables({ manual: live(manual), lastOfficial: lastOfficialLineup, state: probableState() });
     const edits = changes.filter(c => c.changed);
     if (edits.length) {
       makeBackup(true);
@@ -199,7 +225,7 @@ const server = http.createServer(async (req, res) => {
     if (req.method === 'GET' && url.pathname === '/api/liga') {
       const manual = loadManual();
       if (manual) {
-        const liga = manualToLiga(manual);
+        const liga = manualToLiga(live(manual));
         const alerts = readJson(ALERTS, []).sort((a, b) => b.at.localeCompare(a.at)).slice(0, 60);
         return send(res, 200, { updatedAt: liga.updatedAt, source: 'manual', teams: liga.teams, calendar: liga.calendar, standings: liga.standings, alerts, overrides: {} });
       }
@@ -267,6 +293,12 @@ const server = http.createServer(async (req, res) => {
     if (url.pathname === '/api/admin/lineups-sync' && ['GET', 'POST'].includes(req.method)) {
       if (!isAdmin(req)) return send(res, 401, { error: 'No autorizado' });
       return send(res, 200, req.method === 'POST' ? await runLineupsSync() : (readJson(lineupsFile(), null) || { note: 'Aún no se ha comprobado desde que arrancó el servidor', keyPresent: !!cfg.apiKey }));
+    }
+    if (url.pathname === '/api/admin/cards' && (req.method === 'GET' || req.method === 'POST')) {
+      if (!isAdmin(req)) return send(res, 401, { error: 'No autorizado' });
+      const r = await runCardsSync(url.searchParams.get('full') === '1');
+      const m = loadManual();
+      return send(res, 200, { ...r, state: m ? Object.entries(computeCards(m, cardRows())).map(([id, c]) => ({ player: m.players.find(p => p.id === id)?.name, ...c })) : [] });
     }
     if (url.pathname === '/api/admin/probables' && (req.method === 'GET' || req.method === 'POST')) {
       if (!isAdmin(req)) return send(res, 401, { error: 'No autorizado' });
@@ -340,7 +372,7 @@ const server = http.createServer(async (req, res) => {
     if (req.method === 'GET' && url.pathname.startsWith('/img/') && await serveImage(res, url.pathname, resolveImage)) return;
 
     if (req.method === 'GET') {
-      const page = renderPage(url.pathname, loadManual());
+      const page = renderPage(url.pathname, (m => (m ? live(m) : m))(loadManual()));
       if (page) {
         if (page.location) { res.writeHead(page.status, { Location: page.location }); return res.end(); }
         return send(res, page.status, page.body, page.type);
@@ -399,6 +431,10 @@ if (process.env.LINEUPS_SYNC !== '0') {
   const tickL = () => runLineupsSync().then(r => { if (r?.saved.length) console.log(`[onces] ${r.saved.length} onces oficiales cargados`); else if (r?.errors.length) console.log('[onces]', r.errors.join(' | ')); });
   setTimeout(tickL, 60_000);
   setInterval(tickL, Number(process.env.LINEUPS_SYNC_MINUTES || 5) * 60000);
+}
+if (process.env.CARDS_SYNC !== '0') {
+  setTimeout(() => runCardsSync().then(r => console.log('[tarjetas]', JSON.stringify(r))), 40_000);
+  setInterval(() => runCardsSync().then(r => { if (r.saved) console.log('[tarjetas]', r.saved, 'nuevas'); }), 30 * 60000);
 }
 if (process.env.PROBABLES !== '0') {
   setTimeout(runProbables, 50_000);

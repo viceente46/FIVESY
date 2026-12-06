@@ -1,4 +1,5 @@
 import { cleanLineup, POS, FORMATIONS } from './manual.js';
+import { isOut } from './forma.js';
 
 // Once probable automático: parte del último once oficial de cada equipo (o del probable actual si aún no hay)
 // y cambia a los jugadores de baja por el mejor suplente de su misma posición (el de mayor titularidad que no esté ya en el once).
@@ -22,8 +23,8 @@ export function buildProbables({ manual, lastOfficial, state = {} }) {
     const replaced = [];
     xi = xi.map(s => {
       const p = byId[s.id];
-      if (p && p.status !== 'baja') return s;
-      const sub = squad.filter(q => q.pos === s.pos && !used.has(q.id) && q.status !== 'baja').sort((a, b) => b.pct - a.pct)[0];
+      if (p && !isOut(p)) return s;
+      const sub = squad.filter(q => q.pos === s.pos && !used.has(q.id) && !isOut(q)).sort((a, b) => b.pct - a.pct)[0];
       if (!sub) return s;
       used.add(sub.id); replaced.push({ out: p?.name || s.id, in: sub.name });
       return { id: sub.id, pos: s.pos };
