@@ -340,15 +340,27 @@ ${cards ? resting : ''}`;
 const breakdown = s => [`Resultado ${s.result.points}`, s.bonus ? `Rareza +${s.bonus}` : '', s.shield ? `🛡️ Escudo +${s.shield}` : '', s.qualify ? `Pase de ronda +${s.qualify.points}` : '', s.lineup ? `Once ${s.lineup.points} (${s.lineup.hits}/11)` : '', s.captain ? 'Capitán ×2' : '', s.turbo ? `🚀 Turbo +${s.turbo}` : ''].filter(Boolean).join(' · ');
 
 // Once oficial publicado: campo con tus aciertos (verde) y fallos (rojo), cuántos has acertado y los puntos que da
-const ofxOpen = new Set();
+const ofxClosed = new Set(), ofxMine = new Set(); // ofxMine: claves en las que se ve «Mi once» en vez del oficial
 function officialBlock(c, m) {
   if (!c.official) return m.locked && c.lineup ? '<div class="ofx wait">⏳ Once oficial aún sin publicar</div>' : '';
-  if (!c.lineup) return '<div class="ofx wait">Once oficial publicado · tú no hiciste once</div>';
-  const key = `${m.matchId}|${c.teamId}`, open = ofxOpen.has(key), L = c.lineupLive || { hits: 0, points: 0 };
-  const mine = new Set(c.lineup), missed = (squads?.[c.teamId] || []).filter(p => c.official.includes(p.id) && !mine.has(p.id));
-  const body = open ? `${pitchRead(c.teamId, c)}<p class="oflegend"><span class="lg h"></span>Acierto<span class="lg m"></span>Fallo</p>${missed.length ? `<p class="ofmiss"><b>Titulares que no elegiste:</b> ${missed.map(p => esc(surname(p.name))).join(', ')}</p>` : '<p class="ofmiss"><b>¡Los 11 titulares!</b></p>'}` : '';
-  return `<div class="ofx ${L.hits >= 9 ? 'good' : ''}"><button type="button" class="ofxhead" data-act="ofx" data-key="${esc(key)}" aria-expanded="${open}"><span>Once oficial</span><b>${L.hits}/11 aciertos</b><span class="pts ${L.points ? '' : 'zero'}">+${L.points} pts</span><i aria-hidden="true">${open ? '▴' : '▾'}</i></button>${body}</div>`;
+  const key = `${m.matchId}|${c.teamId}`, tn = teamName(c.teamId);
+  if (!c.lineup) return `<div class="ofx"><div class="ofxhead static"><span>Once oficial de ${esc(tn)}</span><b>Tú no hiciste once</b></div>${open0(c)}</div>`;
+  const open = !ofxClosed.has(key), mine = ofxMine.has(key), L = c.lineupLive || { hits: 0, points: 0 };
+  const squad = squads?.[c.teamId] || [], mineSet = new Set(c.lineup);
+  const names = ids => ids.map(id => squad.find(p => p.id === id)).filter(Boolean).map(p => esc(surname(p.name))).join(', ');
+  const offOnly = c.official.filter(id => !mineSet.has(id)), mineOnly = c.lineup.filter(id => !c.official.includes(id));
+  let body = '';
+  if (open) {
+    const seg = `<div class="ofseg" role="group" aria-label="Qué once ver"><button type="button" data-act="ofx-view" data-key="${esc(key)}" data-v="off" aria-pressed="${!mine}">Once oficial</button><button type="button" data-act="ofx-view" data-key="${esc(key)}" data-v="mine" aria-pressed="${mine}">Mi once</button></div>`;
+    const pitch = mine ? pitchRead(c.teamId, c) : pitchRead(c.teamId, { lineup: c.official, official: c.lineup });
+    const legend = mine ? '<span class="lg h"></span>Acierto (fue titular)<span class="lg m"></span>Fallo (no fue titular)' : '<span class="lg h"></span>Lo elegiste<span class="lg m"></span>No lo elegiste';
+    const note = mine ? (mineOnly.length ? `<b>Tus fallos:</b> ${names(mineOnly)}` : '<b>¡Acertaste los 11!</b>') : (offOnly.length ? `<b>Titulares que no elegiste:</b> ${names(offOnly)}` : '<b>¡Elegiste a los 11 titulares!</b>');
+    body = `${seg}<h4 class="ofttl">${mine ? 'Tu once' : `Once oficial de ${esc(tn)}`}</h4>${pitch}<p class="oflegend">${legend}</p><p class="ofmiss">${note}</p>`;
+  }
+  return `<div class="ofx ${L.hits >= 9 ? 'good' : ''}"><button type="button" class="ofxhead" data-act="ofx" data-key="${esc(key)}" aria-expanded="${open}"><span>Ver once oficial</span><b>${L.hits}/11 aciertos</b><span class="pts ${L.points ? '' : 'zero'}">+${L.points} pts</span><i aria-hidden="true">${open ? '▴' : '▾'}</i></button>${body}</div>`;
 }
+// Sin once propio: se enseña directamente el oficial
+function open0(c) { return pitchRead(c.teamId, { lineup: c.official, official: null }); }
 
 function matchCard(m, rules) {
   const state = m.locked ? (m.played ? '' : '<span class="lock on">Cerrado</span>') : '<span class="lock">Abierto hasta el inicio</span>';
@@ -613,7 +625,8 @@ app.addEventListener('click', async e => {
   const act = el.dataset.act;
   try {
     if (act === 'auth-mode') return viewAuth(el.dataset.mode);
-    if (act === 'ofx') { const k = el.dataset.key; ofxOpen.has(k) ? ofxOpen.delete(k) : ofxOpen.add(k); return route(); }
+    if (act === 'ofx-view') { const k = el.dataset.key; el.dataset.v === 'mine' ? ofxMine.add(k) : ofxMine.delete(k); return route(); }
+    if (act === 'ofx') { const k = el.dataset.key; ofxClosed.has(k) ? ofxClosed.delete(k) : ofxClosed.add(k); return route(); }
     if (act === 'avatar-toggle') { avatarOpen = !avatarOpen; return route(); }
     if (act === 'avatar-set') { try { const r = await api('/me/avatar', { method: 'PUT', body: { team: el.dataset.id || null } }); me.avatar = r.avatar; avatarOpen = false; try { sessionStorage.removeItem('fl_acct'); } catch {} window.dispatchEvent(new Event('fl-account')); } catch (e) { toast(e.message, true); } return route(); }
     if (act === 'welcome-ok') { store.set('fl_welcome', ''); return route(); }

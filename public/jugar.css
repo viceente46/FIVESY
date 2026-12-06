@@ -220,3 +220,6 @@ h1.mt { gap: 12px; }
 .fpitch .fslot.empty { background: none; border: 0; padding: 0; border-radius: 0; color: inherit; }
 .ofx .fpitch.onp { width: calc(100% - 24px); margin: 0 12px; max-width: 380px; } .oflegend { display: flex; align-items: center; gap: 6px; margin: 8px 12px 0; font-size: .8rem; color: var(--muted); } .oflegend .lg { width: 12px; height: 12px; border-radius: 50%; display: inline-block; margin-left: 8px; } .oflegend .lg:first-child { margin-left: 0; } .oflegend .h { background: #3ddc84; } .oflegend .m { background: #ff6b6b; }
 .ofmiss { margin: 6px 12px 12px; font-size: .85rem; }
+
+.ofxhead.static { cursor: default; } .ofseg { display: flex; gap: 4px; margin: 0 12px 8px; padding: 3px; border-radius: 12px; background: var(--surface-2); } .ofseg button { flex: 1; border: 0; background: none; border-radius: 9px; padding: 8px; font: 600 .85rem inherit; color: var(--muted); cursor: pointer; } .ofseg button[aria-pressed="true"] { background: var(--surface); color: var(--fg); box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+.ofttl { margin: 4px 12px 8px; font: 800 1rem var(--font-display); }
