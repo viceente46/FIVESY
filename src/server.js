@@ -11,7 +11,7 @@ import { handleGame } from './game-api.js';
 import { renderPage } from './pages.js';
 import { serveImage } from './images.js';
 import { quiniela } from './quiniela.js';
-import { syncMatches, hasOfficialLineup, setOfficialLineup } from './game.js';
+import { syncMatches, hasOfficialLineup, setOfficialLineup, listOfficial } from './game.js';
 import { syncLineups } from './lineups.js';
 import { api, callsLeft } from './api.js';
 import { mirrorPanelFile } from './db.js';
@@ -213,6 +213,10 @@ const server = http.createServer(async (req, res) => {
       }
     }
 
+    if (url.pathname === '/api/admin/official-loaded' && req.method === 'GET') {
+      if (!isAdmin(req)) return send(res, 401, { error: 'No autorizado' });
+      return send(res, 200, { keys: listOfficial() });
+    }
     if (url.pathname === '/api/admin/lineups-sync' && ['GET', 'POST'].includes(req.method)) {
       if (!isAdmin(req)) return send(res, 401, { error: 'No autorizado' });
       return send(res, 200, req.method === 'POST' ? await runLineupsSync() : (readJson(lineupsFile(), null) || { note: 'Aún no se ha comprobado desde que arrancó el servidor', keyPresent: !!cfg.apiKey }));

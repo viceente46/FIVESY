@@ -11,6 +11,26 @@
   const mid = m => `${m[0]}-${m[1]}`;
   const sel = (key, t) => st.sel[key] ??= new Set((t.lineup?.players || []).map(p => p.id));
 
+  // «Confirmar probables»: guarda tal cual el once marcado (el probable) de los lados que faltan, sin abrir el partido
+  async function quick(i) {
+    const m = rounds.find(r => r.round === st.round).matches[i], id = mid(m);
+    st.busy = true; say('Guardando…'); draw();
+    const out = [];
+    for (const tid of [m[0], m[1]]) {
+      const t = T[tid], key = id + '|' + tid;
+      if (st.done[key]) continue;
+      const ids = [...sel(key, t)];
+      if (ids.length !== 11) { out.push(`${t.name}: no hay once probable completo, ábrelo y márcalo`); continue; }
+      try {
+        const r = await fetch(`/api/game/admin/official/${encodeURIComponent(id)}/${tid}`, { method: 'PUT', headers: { 'content-type': 'application/json', Authorization: 'Bearer ' + token }, body: JSON.stringify({ players: ids }) });
+        const j = await r.json().catch(() => ({}));
+        if (r.status === 401 || r.status === 403) { token = ''; try { sessionStorage.removeItem('fl-admin-panel'); } catch {} out.push('Clave incorrecta'); break; }
+        if (!r.ok) out.push(`${t.name}: ${j.error || 'error ' + r.status}`); else st.done[key] = true;
+      } catch { out.push('Sin conexión con el servidor'); break; }
+    }
+    st.busy = false; st.open = null;
+    say(out.length ? out.join(' · ') : '✓ Onces confirmados. Si alguno no era el probable, ábrelo y corrígelo.', out.length > 0); draw(); document.querySelector('.of-msg')?.scrollIntoView({ block: 'center' });
+  }
   async function save(matchId, t) {
     const key = matchId + '|' + t.id, ids = [...sel(key, t)];
     if (ids.length !== 11) { say(`Hay ${ids.length} marcados: tienen que ser 11.`, true); return draw(true); }
@@ -59,7 +79,7 @@ ${st.msg ? `<p class="of-msg${st.err ? ' err' : ''}" id="of-msg" role="status">$
 ${autoCard()}
 <div class="roundnav"><button class="btn" type="button" data-d="-1" ${idx <= 0 ? 'disabled' : ''}>‹</button><b>Jornada ${st.round}</b><button class="btn" type="button" data-d="1" ${idx >= rounds.length - 1 ? 'disabled' : ''}>›</button></div>
 ${st.msg && st.open == null ? `<p class="of-msg${st.err ? ' err' : ''}" role="status">${esc(st.msg)}</p>` : ''}
-${ms.map(({ m, i }) => { const open = st.open === i, started = new Date(m[2]) <= now; return `<article class="o-card${open ? ' open' : ''}"><button type="button" class="o-head of-head" data-open="${i}"><span class="o-team"><b>${esc(T[m[0]]?.name)}</b></span><span class="o-mid">${m[4] != null ? `<b class="o-score">${m[4]} – ${m[5]}</b>` : '<b class="o-time">vs</b>'}<small>${esc(when(m[2], { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }))}${started ? '' : ' · sin empezar'}</small></span><span class="o-team"><b>${esc(T[m[1]]?.name)}</b></span></button>${open ? detail(m) : ''}</article>`; }).join('')}`;
+${ms.map(({ m, i }) => { const open = st.open === i, started = new Date(m[2]) <= now; const nd = [m[0], m[1]].filter(t => st.done[mid(m) + '|' + t]).length; return `<article class="o-card${open ? ' open' : ''}"><button type="button" class="o-head of-head" data-open="${i}"><span class="o-team"><b>${esc(T[m[0]]?.name)}</b></span><span class="o-mid">${m[4] != null ? `<b class="o-score">${m[4]} – ${m[5]}</b>` : '<b class="o-time">vs</b>'}<small>${esc(when(m[2], { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }))}${started ? '' : ' · sin empezar'}</small></span><span class="o-team"><b>${esc(T[m[1]]?.name)}</b></span></button><div class="o-quick"><span class="o-st ${nd === 2 ? 'ok' : nd ? 'part' : ''}">${nd === 2 ? '✓ Onces cargados' : nd ? '1 de 2 cargados' : 'Onces sin cargar'}</span>${nd < 2 ? `<button type="button" data-quick="${i}" ${st.busy ? 'disabled' : ''}>⚡ Confirmar probables</button>` : ''}</div>${open ? detail(m) : ''}</article>`; }).join('')}`;
     if (toMsg) document.getElementById('of-msg')?.scrollIntoView({ block: 'center' });
   }
   app.addEventListener('submit', e => { if (e.target.id !== 'lg') return; e.preventDefault(); token = document.getElementById('tk').value.trim(); try { sessionStorage.setItem('fl-admin-panel', token); } catch {} say(''); draw(); });
@@ -67,6 +87,7 @@ ${ms.map(({ m, i }) => { const open = st.open === i, started = new Date(m[2]) <=
   app.addEventListener('click', e => {
     const el = e.target.closest('button'); if (!el) return; const y = scrollY;
     if (el.dataset.auto) return loadAuto(true);
+    if (el.dataset.quick != null) return quick(Number(el.dataset.quick));
     if (el.dataset.d) { const i = rounds.findIndex(r => r.round === st.round) + Number(el.dataset.d); if (rounds[i]) { st.round = rounds[i].round; st.open = null; } }
     else if (el.dataset.open != null) { st.open = st.open === Number(el.dataset.open) ? null : Number(el.dataset.open); st.side = 0; say(''); }
     else if (el.dataset.side) { st.side = Number(el.dataset.side); say(''); }
@@ -76,7 +97,7 @@ ${ms.map(({ m, i }) => { const open = st.open === i, started = new Date(m[2]) <=
   });
   (async () => {
     try {
-      D = await (await fetch('/api/liga', { cache: 'no-store' })).json(); T = Object.fromEntries(D.teams.map(t => [t.id, t])); rounds = D.calendar; setTimeout(() => loadAuto(false), 0);
+      D = await (await fetch('/api/liga', { cache: 'no-store' })).json(); T = Object.fromEntries(D.teams.map(t => [t.id, t])); rounds = D.calendar; setTimeout(async () => { try { const r = await fetch('/api/admin/official-loaded', { headers: { Authorization: 'Bearer ' + token } }); if (r.ok) (await r.json()).keys.forEach(k => { st.done[k] = true; }); } catch {} draw(); loadAuto(false); }, 0);
       const meta = await (await fetch('/api/game/meta')).json(); st.round = meta.ligaClose?.round || rounds[0]?.round; draw();
     } catch { app.innerHTML = '<p class="lead">No se han podido cargar los datos.</p>'; }
   })();
