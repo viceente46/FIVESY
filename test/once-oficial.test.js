@@ -43,9 +43,10 @@ test('los puntos del once suman ya (provisional) y el resultado se añade al ter
   game.setOfficialLineup('3-4', '3', ids('3', 0, 11)); // 11 de 11
   clock = new Date('2026-08-16T19:30:00Z'); // partido en juego, sin resultado
   const live = game.scoreUserInLeague(u, lg.id);
-  assert.ok(live.points > 0, 'el once ya puntúa'); assert.equal(live.entries[0].live, true); assert.equal(live.entries[0].result.points, 0);
+  assert.ok(live.points > 0, 'el once ya puntúa'); const e34 = r => r.entries.find(e => e.matchId === '3-4' && e.teamId === '3');
+  assert.equal(e34(live).live, true); assert.equal(e34(live).result.points, 0);
   doc.matches[1].gh = 2; doc.matches[1].ga = 0; game.syncMatches(doc); // termina 2-0: acierta el 1
   const fin = game.scoreUserInLeague(u, lg.id);
   assert.equal(fin.points, live.points + 20); // +10 del resultado por cada uno de tus 2 clubes del partido, sin perder los del once
-  assert.equal(fin.entries[0].live, false);
+  assert.equal(e34(fin).live, false);
 });
