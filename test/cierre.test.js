@@ -1,3 +1,4 @@
+process.env.CLOSE_LEAD_MIN = '0'; // estos tests miden el cierre «al empezar»; el margen de 2 h se prueba en cierre-2h.test.js
 process.env.GAME_DB = ':memory:';
 const { test } = await import('node:test');
 const assert = (await import('node:assert/strict')).default;
