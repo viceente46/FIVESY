@@ -339,6 +339,17 @@ ${cards ? resting : ''}`;
 
 const breakdown = s => [`Resultado ${s.result.points}`, s.bonus ? `Rareza +${s.bonus}` : '', s.shield ? `🛡️ Escudo +${s.shield}` : '', s.qualify ? `Pase de ronda +${s.qualify.points}` : '', s.lineup ? `Once ${s.lineup.points} (${s.lineup.hits}/11)` : '', s.captain ? 'Capitán ×2' : '', s.turbo ? `🚀 Turbo +${s.turbo}` : ''].filter(Boolean).join(' · ');
 
+// Once oficial publicado: campo con tus aciertos (verde) y fallos (rojo), cuántos has acertado y los puntos que da
+const ofxOpen = new Set();
+function officialBlock(c, m) {
+  if (!c.official) return m.locked && c.lineup ? '<div class="ofx wait">⏳ Once oficial aún sin publicar</div>' : '';
+  if (!c.lineup) return '<div class="ofx wait">Once oficial publicado · tú no hiciste once</div>';
+  const key = `${m.matchId}|${c.teamId}`, open = ofxOpen.has(key), L = c.lineupLive || { hits: 0, points: 0 };
+  const mine = new Set(c.lineup), missed = (squads?.[c.teamId] || []).filter(p => c.official.includes(p.id) && !mine.has(p.id));
+  const body = open ? `${pitchRead(c.teamId, c)}<p class="oflegend"><span class="lg h"></span>Acierto<span class="lg m"></span>Fallo</p>${missed.length ? `<p class="ofmiss"><b>Titulares que no elegiste:</b> ${missed.map(p => esc(surname(p.name))).join(', ')}</p>` : '<p class="ofmiss"><b>¡Los 11 titulares!</b></p>'}` : '';
+  return `<div class="ofx ${L.hits >= 9 ? 'good' : ''}"><button type="button" class="ofxhead" data-act="ofx" data-key="${esc(key)}" aria-expanded="${open}"><span>Once oficial</span><b>${L.hits}/11 aciertos</b><span class="pts ${L.points ? '' : 'zero'}">+${L.points} pts</span><i aria-hidden="true">${open ? '▴' : '▾'}</i></button>${body}</div>`;
+}
+
 function matchCard(m, rules) {
   const state = m.locked ? (m.played ? '' : '<span class="lock on">Cerrado</span>') : '<span class="lock">Abierto hasta el inicio</span>';
   const btn = (k, label) => {
@@ -363,7 +374,7 @@ function matchCard(m, rules) {
     if (cat && !m.locked) boostRow = `<div class="boosts" role="group" aria-label="Potenciadores de ${esc(teamName(c.teamId))}">${Object.keys(cat).map(k => `<button type="button" class="boost${bs.includes(k) ? ' on' : ''}" data-act="boost" data-kind="${k}" data-match="${esc(m.matchId)}" data-team="${esc(c.teamId)}" aria-pressed="${bs.includes(k)}" title="${esc(BOOST_HELP[k])}"><span aria-hidden="true">${BOOST_ICON[k]}</span> ${esc(cat[k].label)} <i>${bs.includes(k) ? 'Activo ✓' : cat[k].cost + ' 🪙'}</i></button>`).join('')}</div>`;
     else if (bs.length) boostRow = `<div class="boosts">${bs.map(k => `<span class="boost on static">${BOOST_ICON[k]} ${esc(k === 'shield' ? 'Escudo' : 'Turbo')}</span>`).join('')}</div>`;
     return `<div class="lrow"><span class="st ${c.lineup ? 'ok' : ''}">${esc(teamName(c.teamId))}: ${label}${bd ? `<small class="bd">${bd}</small>` : ''}</span>
-<span style="display:flex;gap:8px;align-items:center">${right}${capBtn}<a class="btn small ${m.locked || c.lineup ? '' : 'primary'}" href="#/liga/${roundCache.leagueId}/alineacion/${encodeURIComponent(m.matchId)}/${esc(c.teamId)}">${m.locked ? 'Ver' : c.lineup ? 'Editar' : 'Hacer once'}</a></span></div>${boostRow}`;
+<span style="display:flex;gap:8px;align-items:center">${right}${capBtn}<a class="btn small ${m.locked || c.lineup ? '' : 'primary'}" href="#/liga/${roundCache.leagueId}/alineacion/${encodeURIComponent(m.matchId)}/${esc(c.teamId)}">${m.locked ? 'Ver' : c.lineup ? 'Editar' : 'Hacer once'}</a></span></div>${boostRow}${officialBlock(c, m)}`;
   }).join('');
   // Copa: además del 1/X/2 a los 90 minutos, se elige quién pasa de ronda (cuenta la prórroga y los penaltis)
   let qrow = '';
@@ -602,6 +613,7 @@ app.addEventListener('click', async e => {
   const act = el.dataset.act;
   try {
     if (act === 'auth-mode') return viewAuth(el.dataset.mode);
+    if (act === 'ofx') { const k = el.dataset.key; ofxOpen.has(k) ? ofxOpen.delete(k) : ofxOpen.add(k); return route(); }
     if (act === 'avatar-toggle') { avatarOpen = !avatarOpen; return route(); }
     if (act === 'avatar-set') { try { const r = await api('/me/avatar', { method: 'PUT', body: { team: el.dataset.id || null } }); me.avatar = r.avatar; avatarOpen = false; try { sessionStorage.removeItem('fl_acct'); } catch {} window.dispatchEvent(new Event('fl-account')); } catch (e) { toast(e.message, true); } return route(); }
     if (act === 'welcome-ok') { store.set('fl_welcome', ''); return route(); }

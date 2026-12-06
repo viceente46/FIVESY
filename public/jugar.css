@@ -213,3 +213,10 @@ h1.mt { gap: 12px; }
 .myav i { position: absolute; right: -4px; bottom: -4px; width: 22px; height: 22px; border-radius: 50%; background: var(--accent-fill); color: #fff; font-style: normal; font-size: .72rem; display: grid; place-items: center; border: 2px solid var(--bg); }
 .avpick { padding: 16px; border-radius: 18px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); } .avpick h2 { margin: 0 0 4px; } .avgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(56px, 1fr)); gap: 8px; margin-top: 10px; }
 .avgrid button { min-height: 56px; border-radius: 14px; border: 1px solid var(--line); background: var(--bg); display: grid; place-items: center; cursor: pointer; padding: 4px; } .avgrid button[aria-pressed="true"] { border-color: var(--accent-fill); box-shadow: 0 0 0 2px var(--accent-fill); background: var(--accent-soft); } .avgrid .avnone { grid-column: 1 / -1; font: 600 .85rem inherit; color: var(--muted); min-height: 44px; }
+
+.ofx { margin: 4px 0 10px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); overflow: hidden; } .ofx.good { border-color: var(--accent-fill); }
+.ofx.wait { padding: 10px 12px; font-size: .85rem; color: var(--muted); }
+.ofxhead { width: 100%; display: flex; align-items: center; gap: 10px; padding: 10px 12px; background: none; border: 0; cursor: pointer; font: 600 .88rem inherit; color: var(--fg); text-align: left; flex-wrap: wrap; } .ofxhead > b { flex: 1; min-width: 0; } .ofxhead i { font-style: normal; color: var(--muted); }
+.fpitch .fslot.empty { background: none; border: 0; padding: 0; border-radius: 0; color: inherit; }
+.ofx .fpitch.onp { width: calc(100% - 24px); margin: 0 12px; max-width: 380px; } .oflegend { display: flex; align-items: center; gap: 6px; margin: 8px 12px 0; font-size: .8rem; color: var(--muted); } .oflegend .lg { width: 12px; height: 12px; border-radius: 50%; display: inline-block; margin-left: 8px; } .oflegend .lg:first-child { margin-left: 0; } .oflegend .h { background: #3ddc84; } .oflegend .m { background: #ff6b6b; }
+.ofmiss { margin: 6px 12px 12px; font-size: .85rem; }

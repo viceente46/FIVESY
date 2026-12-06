@@ -1,7 +1,7 @@
 import crypto from 'node:crypto';
 import { db, tx } from './db.js';
 import { loadManual } from './manual.js';
-import { scoreClubMatch, coinsFromPoints, maxForRound, maxForRoundV2, maxForRoundCopa, actualResult, BOOSTS, STARTER_COINS } from './scoring.js';
+import { scoreClubMatch, lineupErrors, lineupPoints, lineupPointsV2, coinsFromPoints, maxForRound, maxForRoundV2, maxForRoundCopa, actualResult, BOOSTS, STARTER_COINS } from './scoring.js';
 import { pairings, duelOutcome, DUEL_BYE } from './duels.js';
 import { loadCopa, copaMatchId, COPA_BASE, isCopaRound, copaFile, passOf } from './copa.js';
 import { readJson, writeJson } from './store.js';
@@ -472,11 +472,13 @@ export function roundView(userId, leagueId, round) {
       clubs: [m.home, m.away].filter(t => clubs.includes(t)).map(t => {
         const lp = db.prepare('SELECT players FROM lineup_picks WHERE user_id=? AND match_id=? AND team_id=?').get(userId, m.id, t);
         const lineup = lp ? JSON.parse(lp.players) : null;
-        // La alineación oficial solo se enseña cuando el partido ya está cerrado: antes sería una ventaja injusta
-        const off = isLocked(m) ? db.prepare('SELECT players FROM official_lineups WHERE match_id=? AND team_id=?').get(m.id, t) : null;
+        // El once oficial se enseña cuando tus equipos ya están cerrados (2 h antes del primer partido, y se publica ~1 h antes): no da ventaja
+        const off = lockedFor(userId, m, leagueId) ? db.prepare('SELECT players FROM official_lineups WHERE match_id=? AND team_id=?').get(m.id, t) : null;
         const official = off ? JSON.parse(off.players) : null;
         const scored = m.gh === null ? null : scoreClubMatch({ pick, lineup, official, gh: m.gh, ga: m.ga }, { rules, captain: cap === t, rarity, qualify: copaM ? { pick: qpick, actual: pass } : null, boosts: bst.get(`${m.id}|${t}`) || [] });
-        return { teamId: t, lineup, official, scored, captain: cap === t, boosts: bst.get(`${m.id}|${t}`) || [] };
+        // Aciertos y puntos del once en cuanto hay oficial (aunque el partido no haya terminado)
+        const lineupLive = official && lineup && lineup.length === 11 ? (() => { const e = lineupErrors(lineup, official); return { hits: 11 - e, points: rules === 'v2' ? lineupPointsV2(e) : lineupPoints(e) }; })() : null;
+        return { teamId: t, lineup, official, lineupLive, scored, captain: cap === t, boosts: bst.get(`${m.id}|${t}`) || [] };
       })
     };
   });
