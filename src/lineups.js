@@ -19,37 +19,45 @@ export function teamId(apiTeam, teams) {
   return sc.length && (sc.length === 1 || sc[0].s > sc[1].s) ? sc[0].id : null;
 }
 
-// startXI de la API → ids de nuestra plantilla (por id; si no, por nombre exacto o apellido único). null si no salen los 11.
-export function resolveXI(startXI, squad) {
-  const byId = new Map(squad.map(p => [String(p.id), p.id]));
-  const out = [];
-  for (const { player } of startXI || []) {
-    let id = byId.get(String(player.id));
-    if (!id) {
-      const n = norm(player.name).trim(), last = n.split(/\s+/).pop();
-      const exact = squad.filter(p => norm(p.name).trim() === n);
-      const sur = squad.filter(p => norm(p.name).trim().split(/\s+/).pop() === last);
-      id = (exact.length === 1 ? exact[0] : sur.length === 1 ? sur[0] : null)?.id;
-    }
-    if (id) out.push(String(id));
-  }
-  return out.length === 11 && new Set(out).size === 11 ? out : null;
+// Un jugador de la fuente → jugador de nuestra plantilla: por id, nombre exacto, «inicial + apellido», apellido único o palabra común
+function findPlayer(player, squad, byId) {
+  const hit = byId.get(String(player.id)); if (hit) return hit;
+  const n = norm(player.name).trim(); if (!n) return null;
+  const toks = n.split(/\s+/), last = toks[toks.length - 1], first = toks[0];
+  const nm = p => norm(p.name).trim(), tk = p => nm(p).split(/\s+/);
+  const one = arr => (arr.length === 1 ? arr[0].id : null);
+  return one(squad.filter(p => nm(p) === n))
+    ?? one(squad.filter(p => tk(p).at(-1) === last && tk(p)[0][0] === first[0]))
+    ?? one(squad.filter(p => tk(p).at(-1) === last))
+    ?? (() => { // palabra común larga (p. ej. «Pedri» frente a «Pedri González»); gana quien comparte más
+      const sc = squad.map(p => ({ p, n: tk(p).filter(w => w.length >= 4 && toks.includes(w)).length })).filter(x => x.n > 0).sort((a, b) => b.n - a.n);
+      return sc.length && (sc.length === 1 || sc[0].n > sc[1].n) ? sc[0].p.id : null;
+    })();
 }
+
+// startXI de la fuente → ids de nuestra plantilla. { ids } si salen los 11 distintos; si no, { ids: null, missing: [nombres sin reconocer] }
+export function resolveXIDetailed(startXI, squad) {
+  const byId = new Map(squad.map(p => [String(p.id), p.id]));
+  const ids = [], missing = [];
+  for (const { player } of startXI || []) { const id = findPlayer(player, squad, byId); if (id != null) ids.push(String(id)); else missing.push(player.name || String(player.id)); }
+  return ids.length === 11 && new Set(ids).size === 11 ? { ids } : { ids: null, missing, got: ids.length };
+}
+export const resolveXI = (startXI, squad) => resolveXIDetailed(startXI, squad).ids;
 
 const MIN = 60000;
 // Partidos en ventana: desde 75 min antes hasta 3 h después del inicio
-export function dueMatches(matches, have, now) {
+export function dueMatches(matches, have, now, backMin = 180) {
   return matches.filter(m => {
     const dt = new Date(m.date).getTime() - now;
-    return Number.isFinite(dt) && dt <= 75 * MIN && dt >= -180 * MIN && !(have(m.id, m.home) && have(m.id, m.away));
+    return Number.isFinite(dt) && dt <= 75 * MIN && dt >= -backMin * MIN && !(have(m.id, m.home) && have(m.id, m.away));
   });
 }
 
 // `call(endpoint, params)` devuelve el `response` de la API. Devuelve { at, saved:[], pending:[], errors:[] }
-export async function syncLineups(manual, { call, have, save, now = Date.now(), season, leagueId = '140' }) {
-  const rep = { at: new Date(now).toISOString(), saved: [], pending: [], errors: [], detail: [], due: 0 };
+export async function syncLineups(manual, { call, have, save, now = Date.now(), season, leagueId = '140', backMin = 180, source = 'api-football' }) {
+  const rep = { at: new Date(now).toISOString(), source, saved: [], pending: [], errors: [], detail: [], due: 0 };
   if (process.env.LINEUPS_SYNC === '0') return rep;
-  const due = dueMatches(manual.matches.map(m => ({ ...m, id: `${m.home}-${m.away}` })), have, now);
+  const due = dueMatches(manual.matches.map(m => ({ ...m, id: `${m.home}-${m.away}` })), have, now, backMin);
   rep.due = due.length;
   const days = new Map();
   for (const m of due) {
@@ -64,8 +72,8 @@ export async function syncLineups(manual, { call, have, save, now = Date.now(), 
       for (const side of lu || []) {
         const tid = teamId(side.team, manual.teams);
         if (![m.home, m.away].includes(tid) || have(m.id, tid)) continue;
-        const ids = resolveXI(side.startXI, manual.players.filter(p => p.team === tid));
-        if (!ids) { rep.errors.push(`${m.id}/${tid}: once recibido pero no se identifican los 11 jugadores`); continue; }
+        const { ids, missing, got } = resolveXIDetailed(side.startXI, manual.players.filter(p => p.team === tid));
+        if (!ids) { rep.errors.push(`${m.id}/${tid}: once recibido pero solo se reconocen ${got} de 11 (sin reconocer: ${missing.join(', ')})`); continue; }
         save(m.id, tid, ids); rep.saved.push({ matchId: m.id, teamId: tid }); any = true;
       }
       if (!any && !(have(m.id, m.home) && have(m.id, m.away))) rep.pending.push(m.id);

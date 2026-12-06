@@ -13,6 +13,7 @@ import { serveImage } from './images.js';
 import { quiniela } from './quiniela.js';
 import { syncMatches, hasOfficialLineup, setOfficialLineup, listOfficial } from './game.js';
 import { syncLineups } from './lineups.js';
+import { espnCall } from './lineups-espn.js';
 import { api, callsLeft } from './api.js';
 import { mirrorPanelFile } from './db.js';
 import { loadManual, saveManual, validateManual, seedFromApi, manualToLiga, listBackups, makeBackup, restoreBackup, MANUAL } from './manual.js';
@@ -103,7 +104,7 @@ async function runResultsSync() {
 }
 
 // Onces oficiales: desde ~75 min antes de cada partido se piden a la API hasta que salen
-let syncingLineups = false;
+let syncingLineups = false, apiBadUntil = 0, lastDeep = 0;
 const lineupsFile = () => path.join(DATA, 'lineups-sync.json');
 async function runLineupsSync() {
   if (syncingLineups) return readJson(lineupsFile(), null);
@@ -112,12 +113,22 @@ async function runLineupsSync() {
   try {
     const manual = loadManual();
     if (process.env.LINEUPS_SYNC === '0') st.note = 'Desactivada (LINEUPS_SYNC=0)';
-    else if (!cfg.apiKey) st.note = 'Falta API_FOOTBALL_KEY en el servidor';
     else if (!manual) st.note = 'No hay datos de partidos cargados';
-    else if (st.callsLeft < 12) st.note = `Quedan pocas llamadas a la API hoy (${st.callsLeft})`;
     else {
-      const rep = await syncLineups(manual, { call: api, have: hasOfficialLineup, save: setOfficialLineup, season: cfg.season, leagueId: cfg.leagueId });
-      Object.assign(st, rep, { callsLeft: callsLeft(), keyPresent: true });
+      const src = (process.env.LINEUPS_SOURCE || 'auto').toLowerCase(); // auto | api | espn
+      const common = { have: hasOfficialLineup, save: setOfficialLineup, season: cfg.season, leagueId: cfg.leagueId };
+      let rep = null;
+      const deep = Date.now() - lastDeep > 55 * 60000; // los partidos de hace más de 3 h solo se repasan cada hora
+      // 1) API-Football (si hay clave y no ha fallado hace poco)  2) ESPN, gratis y sin clave (también como respaldo)
+      if (src !== 'espn' && cfg.apiKey && Date.now() > apiBadUntil) {
+        rep = await syncLineups(manual, { ...common, call: api, source: 'API-Football' });
+        const dead = rep.errors.some(e => /suspended|L[ií]mite diario|La API respondi[oó] [45]|access/i.test(e));
+        if (dead && !rep.saved.length) { apiBadUntil = Date.now() + 30 * 60000; st.apiNote = 'API-Football no disponible: ' + rep.errors[0]; rep = null; }
+      }
+      if (!rep && src !== 'api') rep = await syncLineups(manual, { ...common, call: espnCall(), backMin: deep ? 2 * 24 * 60 : 180, source: 'ESPN (gratis)' });
+      if (deep && src !== 'api') lastDeep = Date.now();
+      if (!rep) rep = { at: st.at, source: '—', saved: [], pending: [], errors: ['Sin fuente disponible'], detail: [], due: 0 };
+      Object.assign(st, rep, { callsLeft: cfg.apiKey ? callsLeft() : null });
       if (!rep.due) {
         const next = manual.matches.map(m => new Date(m.date).getTime()).filter(t => t > Date.now()).sort((a, b) => a - b)[0];
         st.note = next ? `Sin partidos en ventana (se mira desde 75 min antes). Próximo partido: ${new Date(next).toLocaleString('es-ES', { weekday: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Madrid' })}` : 'Sin partidos pendientes';

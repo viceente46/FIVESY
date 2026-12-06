@@ -1,11 +1,20 @@
 {
-  "at": "2026-12-06T15:08:27.087Z",
+  "at": "2026-12-06T15:51:12.809Z",
   "keyPresent": false,
   "callsLeft": null,
-  "due": 0,
+  "due": 7,
   "saved": [],
   "pending": [],
-  "errors": [],
+  "errors": [
+    "727-9001: fetch failed",
+    "542-9005: fetch failed",
+    "9006-9004: fetch failed",
+    "529-538: fetch failed",
+    "531-541: fetch failed",
+    "533-548: fetch failed",
+    "728-9002: fetch failed"
+  ],
   "detail": [],
-  "note": "Falta API_FOOTBALL_KEY en el servidor"
+  "note": "",
+  "source": "ESPN (gratis)"
 }

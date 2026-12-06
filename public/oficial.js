@@ -60,9 +60,9 @@ ${st.msg ? `<p class="of-msg${st.err ? ' err' : ''}" id="of-msg" role="status">$
     const a = st.auto;
     if (!a) return '<section class="of-auto"><b>Lectura automática de onces</b><p>Cargando estado…</p></section>';
     const problem = a.note || a.errors?.length;
-    const lines = [a.note, ...(a.errors || []), ...(a.detail || [])].filter(Boolean).map(x => `<li>${esc(x)}</li>`).join('');
+    const lines = [a.note, a.apiNote, ...(a.errors || []), ...(a.detail || [])].filter(Boolean).map(x => `<li>${esc(x)}</li>`).join('');
     return `<section class="of-auto ${problem ? 'bad' : 'ok'}"><div class="of-auto-h"><b>Lectura automática de onces</b><button type="button" data-auto="1" ${st.autoBusy ? 'disabled' : ''}>${st.autoBusy ? 'Comprobando…' : 'Comprobar ahora'}</button></div>
-<p>Última comprobación: <b>${hm(a.at)}</b> · Clave API: <b>${a.keyPresent ? 'sí' : 'NO'}</b>${a.callsLeft != null ? ` · Llamadas hoy: <b>${a.callsLeft}</b>` : ''} · En ventana: <b>${a.due ?? 0}</b> · Cargados ahora: <b>${a.saved?.length || 0}</b>${a.pending?.length ? ` · Sin publicar aún: <b>${a.pending.length}</b>` : ''}</p>${lines ? `<ul>${lines}</ul>` : ''}</section>`;
+<p>Última comprobación: <b>${hm(a.at)}</b> · Fuente: <b>${esc(a.source || '–')}</b>${a.callsLeft != null ? ` · Llamadas API hoy: <b>${a.callsLeft}</b>` : ''} · En ventana: <b>${a.due ?? 0}</b> · Cargados ahora: <b>${a.saved?.length || 0}</b>${a.pending?.length ? ` · Sin publicar aún: <b>${a.pending.length}</b>` : ''}</p>${lines ? `<ul>${lines}</ul>` : ''}</section>`;
   }
   async function loadAuto(run) {
     if (!token) return;
