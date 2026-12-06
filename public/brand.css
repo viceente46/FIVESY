@@ -271,3 +271,9 @@ body.admin header.top { padding: 10px max(16px, env(safe-area-inset-left, 0px));
 .pn small { font-size: .75rem; }
 .page .pitch .chip { gap: 3px; }
 .avw img.ph { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top center; border-radius: 50%; background: var(--surface-2); }
+.acct { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 4px 12px 4px 4px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--fg) !important; font-weight: 700; font-size: .9rem; text-decoration: none !important; }
+.acct:hover { border-color: var(--accent); }
+.acct .av { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(135deg, var(--accent-fill), var(--accent)); color: #fff; font: 800 .95rem var(--font-display, inherit); flex: none; }
+.acct .bal { display: inline-flex; align-items: center; gap: 5px; } .acct .bal img { display: block; } .acct .bal b { font-variant-numeric: tabular-nums; }
+.acct.out { padding-right: 14px; } .acct.out .av { background: var(--surface-2); color: var(--muted); }
+@media (max-width: 380px) { .acct.out .lbl { display: none; } .acct.out { padding-right: 4px; } }
