@@ -13,6 +13,7 @@ import { serveImage } from './images.js';
 import { quiniela } from './quiniela.js';
 import { syncMatches, hasOfficialLineup, setOfficialLineup, listOfficial } from './game.js';
 import { syncLineups } from './lineups.js';
+import { refreshNews, pickNews } from './news.js';
 import { api, callsLeft } from './api.js';
 import { mirrorPanelFile } from './db.js';
 import { loadManual, saveManual, validateManual, seedFromApi, manualToLiga, listBackups, makeBackup, restoreBackup, MANUAL } from './manual.js';
@@ -103,6 +104,22 @@ async function runResultsSync() {
 }
 
 // Onces oficiales: desde ~75 min antes de cada partido se piden a la API hasta que salen
+// Actualidad (RSS de la prensa deportiva): se refresca cada NEWS_MINUTES (20 por defecto); NEWS=0 lo desactiva
+const newsFile = () => path.join(DATA, 'news.json');
+let newsDoc = null, refreshingNews = false;
+async function runNews() {
+  if (refreshingNews || process.env.NEWS === '0') return newsDoc;
+  refreshingNews = true;
+  try {
+    const manual = loadManual(); if (!manual) return newsDoc;
+    newsDoc = await refreshNews({ teams: manual.teams, previous: (newsDoc || readJson(newsFile(), null))?.items || [] });
+    try { writeJson(newsFile(), newsDoc); } catch {}
+    if (newsDoc.errors.length) console.log('[noticias]', newsDoc.errors.join(' | '));
+  } catch (e) { console.error('[noticias]', e.message); }
+  finally { refreshingNews = false; }
+  return newsDoc;
+}
+
 let syncingLineups = false;
 const lineupsFile = () => path.join(DATA, 'lineups-sync.json');
 async function runLineupsSync() {
@@ -149,6 +166,11 @@ const server = http.createServer(async (req, res) => {
   try {
     const url = new URL(req.url, 'http://localhost');
 
+    if (req.method === 'GET' && url.pathname === '/api/news') {
+      const doc = newsDoc || readJson(newsFile(), null) || { items: [], updated: null, errors: [] };
+      const teams = (url.searchParams.get('team') || '').split(',').filter(Boolean).slice(0, 12);
+      return send(res, 200, { updated: doc.updated, items: pickNews(doc, { teams, limit: Number(url.searchParams.get('limit')) || 20 }).map(({ title, link, at, source, teams: t, img }) => ({ title, link, at, source, teams: t, img })) });
+    }
     if (req.method === 'GET' && url.pathname === '/api/liga') {
       const manual = loadManual();
       if (manual) {
@@ -335,6 +357,10 @@ if (process.env.RESULTS_SYNC !== '0') {
   const tickR = () => runResultsSync().then(r => { if (r?.applied.length) console.log(`[resultados] ${r.applied.length} resultados nuevos`); else if (r?.errors.length) console.log('[resultados]', r.errors.join(' | ')); });
   setTimeout(tickR, 45_000);
   setInterval(tickR, Number(process.env.RESULTS_SYNC_MINUTES || 15) * 60000);
+}
+if (process.env.NEWS !== '0') {
+  setTimeout(runNews, 20_000);
+  setInterval(runNews, Number(process.env.NEWS_MINUTES || 20) * 60000);
 }
 if (process.env.LINEUPS_SYNC !== '0') {
   const tickL = () => runLineupsSync().then(r => { if (r?.saved.length) console.log(`[onces] ${r.saved.length} onces oficiales cargados`); else if (r?.errors.length) console.log('[onces]', r.errors.join(' | ')); });
