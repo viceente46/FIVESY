@@ -260,6 +260,7 @@ export function communityLineup(matchId, teamId) {
 }
 
 // ---------- Alineaciones oficiales (admin) ----------
+export const listOfficial = () => db.prepare('SELECT match_id, team_id FROM official_lineups').all().map(r => `${r.match_id}|${r.team_id}`);
 export const hasOfficialLineup = (matchId, teamId) => !!db.prepare('SELECT 1 FROM official_lineups WHERE match_id=? AND team_id=?').get(matchId, String(teamId));
 export function setOfficialLineup(matchId, teamId, players) {
   const m = matchRow(matchId);

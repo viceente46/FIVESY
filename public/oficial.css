@@ -6,3 +6,6 @@
 
 .of-auto { margin: 10px 0; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); font-size: .85rem; } .of-auto.bad { border-color: #ff6b6b; background: color-mix(in srgb, #ff6b6b 8%, var(--surface)); } .of-auto.ok { border-color: var(--accent-fill); }
 .of-auto-h { display: flex; justify-content: space-between; align-items: center; gap: 10px; } .of-auto-h button { border: 1px solid var(--line); background: var(--bg); border-radius: 10px; padding: 7px 12px; font: 700 .82rem inherit; cursor: pointer; color: var(--fg); } .of-auto p { margin: 8px 0 0; } .of-auto ul { margin: 8px 0 0; padding-left: 18px; }
+
+.o-quick { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 0 14px 12px; flex-wrap: wrap; } .o-st { font-size: .8rem; font-weight: 700; color: var(--muted); } .o-st.ok { color: var(--ok); } .o-st.part { color: #c77d00; }
+.o-quick button { border: 0; background: var(--accent-fill); color: #fff; border-radius: 10px; padding: 8px 12px; font: 700 .82rem inherit; cursor: pointer; } .o-quick button:disabled { opacity: .5; }
