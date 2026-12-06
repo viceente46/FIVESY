@@ -129,20 +129,74 @@ export async function fetchRound(n) {
   const tpl = process.env.CALENDAR_SOURCE || 'https://futbolweb.net/calendario-laliga-2026-2027/jornada/{n}';
   const url = tpl.replace('{n}', String(n));
   if (!/^(https:\/\/|http:\/\/(localhost|127\.0\.0\.1))/.test(url)) throw new Error('CALENDAR_SOURCE debe empezar por https://');
-  const res = await fetch(url, { headers: { 'User-Agent': 'FantasyLiga/1.0 (calendar sync)', 'Accept-Language': 'es' }, signal: AbortSignal.timeout(20000) });
+  const res = await fetch(url, { headers: { 'User-Agent': 'FantasyLiga/1.0 (calendar sync)', 'Accept-Language': 'es' }, signal: AbortSignal.timeout(20000) }).catch(e => { throw new Error(`No se pudo abrir la web del calendario (${e.cause?.code || e.cause?.message || e.name}: ${e.message})`); });
   if (!res.ok) throw new Error(`La web del calendario respondió ${res.status} en la jornada ${n}`);
   return res.text();
+}
+
+
+// ESPN publica la hora real (en UTC) de cada partido. Es la fuente principal; futbolweb queda de respaldo.
+const ymd = d => d.toISOString().slice(0, 10).replace(/-/g, '');
+export async function fetchEspnEvents(from, to) {
+  const url = process.env.ESPN_SCOREBOARD || 'https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard';
+  const res = await fetch(`${url}?dates=${ymd(from)}-${ymd(to)}&limit=100`, { headers: { 'User-Agent': 'Mozilla/5.0 (FantasyLiga)' }, signal: AbortSignal.timeout(20000) })
+    .catch(e => { throw new Error(`No se pudo abrir ESPN (${e.cause?.code || e.cause?.message || e.name})`); });
+  if (!res.ok) throw new Error(`ESPN respondió ${res.status}`);
+  return (await res.json()).events || [];
+}
+const madridHM = iso => new Intl.DateTimeFormat('es-ES', { timeZone: 'Europe/Madrid', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date(iso));
+// Cambios de hora a partir de los eventos de ESPN: solo partidos que ya existen y no se han jugado.
+export function planFromEspn(manual, events) {
+  const changes = [], unmatched = [];
+  for (const ev of events || []) {
+    const comp = ev.competitions?.[0];
+    const h = comp?.competitors?.find(c => c.homeAway === 'home')?.team, a = comp?.competitors?.find(c => c.homeAway === 'away')?.team;
+    const iso = ev.date && !isNaN(new Date(ev.date)) ? new Date(ev.date).toISOString() : null;
+    if (!h || !a || !iso) continue;
+    const hid = guessTeam(h.displayName || h.name, manual.teams), aid = guessTeam(a.displayName || a.name, manual.teams);
+    if (!hid || !aid) { unmatched.push(`${h.displayName} - ${a.displayName}`); continue; }
+    const ex = manual.matches.find(m => String(m.home) === hid && String(m.away) === aid && (m.gh === null || m.gh === undefined));
+    if (!ex) continue;
+    const st = ev.status?.type?.name || '';
+    if (/POSTPONED|CANCELED|SUSPENDED/.test(st) || madridHM(iso) === '00:00') continue; // sin hora real: no se toca
+    const sameRound = ex.round != null;
+    if (sameRound && (ex.date !== iso || ex.tbc)) {
+      const label = `${manual.teams.find(t => String(t.id) === hid).name} - ${manual.teams.find(t => String(t.id) === aid).name}`;
+      changes.push({ kind: 'update', label, id: ex.id, date: iso, tbc: false, from: ex.date, wasTbc: !!ex.tbc, round: ex.round, source: 'espn' });
+    }
+  }
+  return { changes, unmatched: [...new Set(unmatched)] };
+}
+// Una jornada donde todos los partidos tienen el mismo día y hora es una hora de relleno, no la real
+export function looksPlaceholder(rows) {
+  return rows.length >= 5 && new Set(rows.map(r => `${r.y}-${r.mo}-${r.d} ${r.hh}:${r.mm}`)).size === 1;
 }
 
 // Revisa varias jornadas. Si apply es true y todo se leyó bien, guarda los cambios.
 export async function syncCalendar(manual, { apply = false, onlySafe = false, count = 3 } = {}) {
   const report = { at: new Date().toISOString(), ok: true, rounds: [], message: '', applied: null };
   const plans = [];
-  for (const r of roundsToCheck(manual, count)) {
+  const covered = new Set();
+  const rounds = roundsToCheck(manual, count);
+  // 1) ESPN: horas reales
+  try {
+    const dates = manual.matches.filter(m => rounds.includes(m.round) && m.date).map(m => new Date(m.date).getTime());
+    if (dates.length) {
+      const ev = await fetchEspnEvents(new Date(Math.min(...dates) - 2 * 864e5), new Date(Math.max(...dates) + 2 * 864e5));
+      const plan = planFromEspn(manual, ev);
+      plan.changes.forEach(c => covered.add(c.id));
+      report.rounds.push({ round: 'ESPN', found: ev.length, changes: plan.changes, ...(plan.unmatched.length ? { note: `Equipos sin reconocer en ESPN: ${plan.unmatched.join(', ')}` } : {}) });
+      plans.push({ round: 'ESPN', changes: plan.changes });
+    }
+  } catch (e) { report.rounds.push({ round: 'ESPN', error: e.message }); }
+  // 2) futbolweb: respaldo (y partidos nuevos)
+  for (const r of rounds) {
     let html;
     try { html = await fetchRound(r); } catch (e) { report.rounds.push({ round: r, error: e.message }); report.ok = false; continue; }
     const parsed = parseRoundHtml(html, manual.season);
+    if (looksPlaceholder(parsed.rows)) { report.rounds.push({ round: r, error: 'La web da la misma hora a todos los partidos: es una hora de relleno, se ignora.' }); continue; }
     const plan = planUpdate(manual, r, parsed);
+    plan.changes = plan.changes.filter(c => c.kind !== 'update' || !covered.has(c.id));
     const expected = manual.matches.filter(m => m.round === r).length || 10;
     if (parsed.rows.length < expected) { report.rounds.push({ round: r, error: `Solo se leyeron ${parsed.rows.length} partidos (se esperaban ${expected}). La web puede haber cambiado de formato.` }); report.ok = false; continue; }
     if (plan.unmatched.length) { report.rounds.push({ round: r, error: `Equipos sin reconocer: ${plan.unmatched.join(', ')}. Créalos o renómbralos en la pestaña Equipos.`, unmatched: plan.unmatched }); report.ok = false; continue; }
