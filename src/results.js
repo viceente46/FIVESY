@@ -15,8 +15,9 @@ export function parseResults(html, teams) {
   const bag = teams.map(t => ({ id: t.id, words: new Set(wordsOf(t.name)) }));
   const side = ws => {
     const words = ws.filter(w => !STOP.has(w)).map(w => ALIAS[w] || w);
-    const scored = bag.map(t => ({ id: t.id, n: words.filter(w => t.words.has(w)).length })).filter(x => x.n > 0).sort((a, b) => b.n - a.n);
-    return scored.length && (scored.length === 1 || scored[0].n > scored[1].n) ? scored[0].id : null;
+    // Gana el equipo cuyo nombre queda más cubierto («Barcelona» = Barça entero, pero solo la mitad del «Espanyol de Barcelona»)
+    const scored = bag.map(t => { const n = words.filter(w => t.words.has(w)).length; return { id: t.id, n, r: n / (t.words.size || 1) }; }).filter(x => x.n > 0).sort((a, b) => b.r - a.r || b.n - a.n);
+    return scored.length && (scored.length === 1 || scored[0].r > scored[1].r || scored[0].n > scored[1].n) ? scored[0].id : null;
   };
   const out = [];
   tokens.forEach((tk, i) => {
