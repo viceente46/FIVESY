@@ -15,7 +15,7 @@ try {
   if (/^[A-Z0-9]{4,12}$/.test(inv)) { localStorage.setItem('fl_join', inv); history.replaceState(null, '', location.pathname + location.hash); }
 } catch {}
 let token = store.get('fl_token');
-let me = null, leagues = [], meta = null, squads = null, codes = {};
+let me = null, leagues = [], meta = null, squads = null, codes = {}, avatarOpen = false;
 const st = { tab: 'jornada', round: null, mode: 'crear', code: '' };
 let roundCache = null; // { leagueId, round, data }
 
@@ -113,6 +113,7 @@ const POS_NAME = { POR: 'Porteros', DEF: 'Defensas', MED: 'Centrocampistas', DEL
 function logout(silent) {
   if (token && !silent) api('/logout', { method: 'POST' }).catch(() => {});
   token = null; me = null; leagues = []; roundCache = null; store.del('fl_token');
+  try { sessionStorage.removeItem('fl_acct'); } catch {} window.dispatchEvent(new Event('fl-account'));
   location.hash = '#/';
   route();
 }
@@ -163,6 +164,7 @@ async function submitAuth(form) {
     const r = await api(mode === 'registro' ? '/register' : '/login', { method: 'POST', body: d });
     token = r.token; store.set('fl_token', token); me = null;
     if (mode === 'registro') store.set('fl_welcome', '1');
+    try { sessionStorage.removeItem('fl_acct'); } catch {} window.dispatchEvent(new Event('fl-account'));
     location.hash = '#/'; route();
   } catch (e) { viewAuth(mode, e.message); }
 }
@@ -175,7 +177,8 @@ function viewHome() {
 <span class="sub">${l.members} ${l.members === 1 ? 'participante' : 'participantes'} · código ${esc(l.code)}</span>
 <span class="tags">${l.clubs.map(c => `<span class="tg">${crest(c)}${esc(teamName(c))}</span>`).join('')}</span></a></li>`).join('');
   app.innerHTML = `
-<div class="mtop"><h1>Hola, ${esc(me.name)}</h1><button class="btn small" data-act="logout" type="button">Salir</button></div>
+<div class="mtop"><button type="button" class="myav" data-act="avatar-toggle" aria-expanded="${avatarOpen}" aria-label="Cambiar avatar">${me.avatar ? crest(me.avatar, 'md') : `<span class="myav-i">${esc(initials(me.name))}</span>`}<i aria-hidden="true">✎</i></button><h1>Hola, ${esc(me.name)}</h1><button class="btn small" data-act="logout" type="button">Salir</button></div>
+${avatarOpen ? `<section class="avpick"><h2>Tu avatar</h2><p class="sub">Elige el escudo que te representa. Sale en la cabecera junto a tus Fives.</p><div class="avgrid">${meta.teams.map(t => `<button type="button" data-act="avatar-set" data-id="${esc(t.id)}" aria-pressed="${me.avatar === t.id}" aria-label="${esc(t.name)}">${crest(t.id, 'md')}</button>`).join('')}<button type="button" class="avnone" data-act="avatar-set" data-id="" aria-pressed="${!me.avatar}">Solo mi inicial</button></div></section>` : ''}
 ${welcome}
 ${leagues.length ? `<section><h2>Tus ligas</h2><ul class="lcards">${cards}</ul></section>` : `
 <div class="panel intro"><h2>Cómo se juega</h2><ol>
@@ -599,6 +602,8 @@ app.addEventListener('click', async e => {
   const act = el.dataset.act;
   try {
     if (act === 'auth-mode') return viewAuth(el.dataset.mode);
+    if (act === 'avatar-toggle') { avatarOpen = !avatarOpen; return route(); }
+    if (act === 'avatar-set') { try { const r = await api('/me/avatar', { method: 'PUT', body: { team: el.dataset.id || null } }); me.avatar = r.avatar; avatarOpen = false; try { sessionStorage.removeItem('fl_acct'); } catch {} window.dispatchEvent(new Event('fl-account')); } catch (e) { toast(e.message, true); } return route(); }
     if (act === 'welcome-ok') { store.set('fl_welcome', ''); return route(); }
     if (act === 'logout') return logout();
     if (act === 'to-join') { st.mode = 'unirse'; picked = new Set(); return; }

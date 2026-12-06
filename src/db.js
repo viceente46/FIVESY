@@ -77,6 +77,10 @@ if (!db.prepare('PRAGMA table_info(leagues)').all().some(c => c.name === 'rules'
   db.exec("ALTER TABLE leagues ADD COLUMN rules TEXT NOT NULL DEFAULT 'v1'");
 }
 
+if (!db.prepare('PRAGMA table_info(users)').all().some(c => c.name === 'avatar')) {
+  db.exec('ALTER TABLE users ADD COLUMN avatar TEXT');
+}
+
 if (!db.prepare('PRAGMA table_info(matches)').all().some(c => c.name === 'pass')) {
   db.exec('ALTER TABLE matches ADD COLUMN pass TEXT');
 }

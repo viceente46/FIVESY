@@ -35,3 +35,12 @@ test('el panel de inicio junta jornada, ranking, alertas y partidos próximos', 
   clock = new Date('2026-08-15T18:00:00Z'); // cerrado: ya no hay alertas que accionar en el cliente, pero los datos siguen
   assert.equal(game.homeView(a, lg.id).close.closed, true);
 });
+
+test('avatar: escudo de un club o volver a la inicial; no admite clubes inventados', () => {
+  const u = game.register({ email: 'av@x.com', name: 'Avi', password: 'secreto123' });
+  assert.equal(u.user.avatar, null);
+  assert.deepEqual(game.setAvatar(u.user.id, '1'), { ok: true, avatar: '1' });
+  assert.equal(game.userFromToken(u.token).avatar, '1');
+  assert.throws(() => game.setAvatar(u.user.id, '999'), { status: 400 });
+  assert.equal(game.setAvatar(u.user.id, '').avatar, null);
+});
