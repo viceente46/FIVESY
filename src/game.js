@@ -1,5 +1,6 @@
 import crypto from 'node:crypto';
 import { db, tx } from './db.js';
+import { track, cleanSrc } from './analytics.js';
 import { loadManual } from './manual.js';
 import { scoreClubMatch, lineupErrors, lineupPoints, lineupPointsV2, coinsFromPoints, maxForRound, maxForRoundV2, maxForRoundCopa, actualResult, BOOSTS, STARTER_COINS } from './scoring.js';
 import { pairings, duelOutcome, DUEL_BYE } from './duels.js';
@@ -123,14 +124,15 @@ function newSession(userId) {
   return token;
 }
 
-export function register({ email, name, password }) {
+export function register({ email, name, password, src }) {
   email = String(email || '').trim().toLowerCase();
   name = String(name || '').trim();
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || email.length > 120) fail(400, 'Email no válido');
   if (name.length < 2 || name.length > 30) fail(400, 'El nombre debe tener entre 2 y 30 caracteres');
   if (typeof password !== 'string' || password.length < 8 || password.length > 200) fail(400, 'La contraseña debe tener al menos 8 caracteres');
   if (db.prepare('SELECT 1 FROM users WHERE email=?').get(email)) fail(409, 'Ya existe una cuenta con ese email');
-  const r = db.prepare('INSERT INTO users (email, name, pass_hash, created_at) VALUES (?,?,?,?)').run(email, name, hashPass(password), nowIso());
+  const r = db.prepare('INSERT INTO users (email, name, pass_hash, created_at, src) VALUES (?,?,?,?,?)').run(email, name, hashPass(password), nowIso(), cleanSrc(src));
+  try { track(db, 'signup', src); } catch {}
   const id = Number(r.lastInsertRowid);
   return { token: newSession(id), user: { id, name, email, avatar: null } };
 }

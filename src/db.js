@@ -49,6 +49,7 @@ CREATE TABLE IF NOT EXISTS official_lineups (
   match_id TEXT NOT NULL REFERENCES matches(id) ON DELETE CASCADE, team_id TEXT NOT NULL,
   players TEXT NOT NULL, PRIMARY KEY (match_id, team_id)
 );
+CREATE TABLE IF NOT EXISTS visits (day TEXT NOT NULL, src TEXT NOT NULL, kind TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (day, src, kind));
 CREATE TABLE IF NOT EXISTS applied_patches (id TEXT PRIMARY KEY, at TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS probable_state (team_id TEXT PRIMARY KEY, sig TEXT NOT NULL, based_on TEXT);
 CREATE TABLE IF NOT EXISTS card_events (match_id TEXT NOT NULL, player_id TEXT NOT NULL, kind TEXT NOT NULL, minute INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (match_id, player_id, kind, minute));
@@ -82,6 +83,10 @@ if (!db.prepare('PRAGMA table_info(leagues)').all().some(c => c.name === 'rules'
 
 if (!db.prepare('PRAGMA table_info(users)').all().some(c => c.name === 'avatar')) {
   db.exec('ALTER TABLE users ADD COLUMN avatar TEXT');
+}
+
+if (!db.prepare('PRAGMA table_info(users)').all().some(c => c.name === 'src')) {
+  db.exec('ALTER TABLE users ADD COLUMN src TEXT');
 }
 
 if (!db.prepare('PRAGMA table_info(matches)').all().some(c => c.name === 'pass')) {

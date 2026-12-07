@@ -19,6 +19,8 @@ import { syncLineups } from './lineups.js';
 import { refreshNews, pickNews } from './news.js';
 import { loadHorarios, applyHorarios } from './horarios.js';
 import { espnCall } from './lineups-espn.js';
+import { track, trackFromClient, stats as visitStats, cleanSrc } from './analytics.js';
+import { db as appDb } from './db.js';
 import { api, callsLeft } from './api.js';
 import { mirrorPanelFile, patchDone, markPatch } from './db.js';
 import { loadEstados, applyEstados } from './estados.js';
@@ -43,6 +45,9 @@ function send(res, code, body, type = 'application/json; charset=utf-8') {
   res.writeHead(code, { 'Content-Type': type, 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' });
   res.end(typeof body === 'string' || Buffer.isBuffer(body) ? body : JSON.stringify(body));
 }
+
+const trackHits = new Map();
+setInterval(() => { const now = Date.now(); for (const [ip, h] of trackHits) if (!h.some(t => now - t < 60000)) trackHits.delete(ip); }, 120000).unref();
 
 function isAdmin(req) {
   if (!cfg.adminToken) return false;
@@ -255,6 +260,23 @@ const server = http.createServer(async (req, res) => {
 
     if (url.pathname.startsWith('/api/game/') && await handleGame(req, res, url, { isAdmin })) return;
 
+    // ---- Enlaces cortos y analítica propia (sin cookies ni datos personales) ----
+    { const m = url.pathname.match(/^\/r\/([A-Za-z0-9_-]{1,24})$/);
+      if (m && req.method === 'GET') {
+        const src = cleanSrc(m[1]); try { track(appDb, 'click', src); } catch {}
+        res.writeHead(302, { Location: '/jugar?src=' + src, 'Cache-Control': 'no-store' }); return res.end();
+      } }
+    if (url.pathname === '/api/track' && req.method === 'POST') {
+      const ip = req.socket.remoteAddress || '?', now = Date.now(), h = (trackHits.get(ip) || []).filter(t => now - t < 60000);
+      if (h.length >= 20) return send(res, 429, { error: 'Demasiadas peticiones' });
+      h.push(now); trackHits.set(ip, h);
+      try { const b = await readBody(req, 500); return send(res, 200, { ok: trackFromClient(appDb, String(b.kind), b.src) }); } catch { return send(res, 400, { error: 'Petición no válida' }); }
+    }
+    if (url.pathname === '/api/admin/stats' && req.method === 'GET') {
+      if (!isAdmin(req)) return send(res, 401, { error: 'No autorizado' });
+      return send(res, 200, visitStats(appDb, url.searchParams.get('days')));
+    }
+
     // ---- Panel de administración ----
     if (url.pathname === '/api/admin/manual' && req.method === 'GET') {
       if (!isAdmin(req)) return send(res, 401, { error: 'No autorizado' });
@@ -389,7 +411,7 @@ const server = http.createServer(async (req, res) => {
         if (page.location) { res.writeHead(page.status, { Location: page.location }); return res.end(); }
         return send(res, page.status, page.body, page.type);
       }
-      const rel = url.pathname === '/' ? '/index.html' : url.pathname === '/jugar' ? '/jugar.html' : url.pathname === '/alineaciones' ? '/alineaciones.html' : url.pathname === '/onces' ? '/onces.html' : url.pathname === '/oficial' ? '/oficial.html' : decodeURIComponent(url.pathname);
+      const rel = url.pathname === '/' ? '/index.html' : url.pathname === '/jugar' ? '/jugar.html' : url.pathname === '/alineaciones' ? '/alineaciones.html' : url.pathname === '/onces' ? '/onces.html' : url.pathname === '/oficial' ? '/oficial.html' : url.pathname === '/stats' ? '/stats.html' : decodeURIComponent(url.pathname);
       const file = path.join(PUBLIC, rel);
       if (!file.startsWith(PUBLIC + path.sep)) return send(res, 403, 'Prohibido', 'text/plain; charset=utf-8');
       if (!fs.existsSync(file) || !fs.statSync(file).isFile()) return send(res, 404, 'No encontrado', 'text/plain; charset=utf-8');

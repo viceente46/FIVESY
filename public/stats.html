@@ -1,0 +1,17 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Fivesy · Estadísticas</title>
+<style>body{font:15px system-ui,sans-serif;margin:0;padding:20px;max-width:760px;margin-inline:auto;background:#0a1a14;color:#eaf3ee}h1{font-size:22px}h2{font-size:15px;color:#27ff9b;margin:22px 0 6px;text-transform:uppercase;letter-spacing:.08em}.k{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}.c{background:#12291f;border-radius:12px;padding:12px}.c b{display:block;font-size:28px}table{width:100%;border-collapse:collapse}td,th{padding:6px 8px;border-bottom:1px solid #1d3a2d;text-align:right}th:first-child,td:first-child{text-align:left}input,button{font:inherit;padding:8px;border-radius:8px;border:1px solid #27ff9b;background:#12291f;color:#fff}button{background:#27ff9b;color:#05140d;font-weight:700}small{color:#9fb6aa}</style></head><body>
+<h1>Estadísticas de Fivesy</h1><div id="login"><p>Introduce el token de administrador (no se guarda en el servidor).</p><input id="t" type="password" placeholder="ADMIN_TOKEN"> <button id="go">Ver</button></div><div id="out"></div>
+<script>
+var out=document.getElementById('out'),T=sessionStorage.getItem('adm')||'';
+function card(l,v){return '<div class="c"><b>'+v+'</b>'+l+'</div>'}
+function load(){fetch('/api/admin/stats?days=30',{headers:{Authorization:'Bearer '+T}}).then(function(r){if(r.status==401){sessionStorage.removeItem('adm');throw 0}return r.json()}).then(function(s){
+document.getElementById('login').hidden=true;var t=s.total,g=s.game;
+var h='<h2>Últimos '+s.days+' días</h2><div class="k">'+card('clics en el enlace',t.click||0)+card('visitas (1/día/navegador)',t.visit||0)+card('instalaciones',t.install||0)+card('abren la app instalada',t.open_app||0)+card('altas',t.signup||0)+'</div>';
+h+='<h2>Jugadores</h2><div class="k">'+card('registrados',g.users)+card('con onces o pronósticos',g.withPicks)+card('activos 7 días',g.active7d)+card('ligas',g.leagues)+'</div>';
+h+='<h2>Por origen</h2><table><tr><th>Origen</th><th>Clics</th><th>Visitas</th><th>Instal.</th><th>Altas</th></tr>';
+Object.keys(s.bySrc).forEach(function(k){var v=s.bySrc[k];h+='<tr><td>'+k.replace(/[<>&]/g,'')+'</td><td>'+(v.click||0)+'</td><td>'+(v.visit||0)+'</td><td>'+(v.install||0)+'</td><td>'+(v.signup||0)+'</td></tr>'});
+h+='</table><h2>Por día</h2><table><tr><th>Día</th><th>Visitas</th><th>Instal.</th><th>Altas</th></tr>';
+Object.keys(s.byDay).sort().reverse().forEach(function(d){var v=s.byDay[d];h+='<tr><td>'+d+'</td><td>'+(v.visit||0)+'</td><td>'+(v.install||0)+'</td><td>'+(v.signup||0)+'</td></tr>'});
+out.innerHTML=h+'</table><p><small>Contadores anónimos: sin cookies ni IP. Las visitas cuentan 1 por navegador y día.</small></p>'}).catch(function(){document.getElementById('login').hidden=false;out.innerHTML='<p>Token no válido.</p>'})}
+document.getElementById('go').onclick=function(){T=document.getElementById('t').value;sessionStorage.setItem('adm',T);load()};if(T)load();
+</script></body></html>

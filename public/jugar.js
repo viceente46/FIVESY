@@ -161,6 +161,7 @@ ${installCard()}`;
 async function submitAuth(form) {
   const mode = form.dataset.mode;
   const d = Object.fromEntries(new FormData(form));
+  try { d.src = localStorage.getItem('fl_src') || ''; } catch {}
   const btn = form.querySelector('button[type=submit]'); btn.disabled = true;
   try {
     const r = await api(mode === 'registro' ? '/register' : '/login', { method: 'POST', body: d });
