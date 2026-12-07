@@ -18,6 +18,9 @@ import { fetchCardRows, computeCards } from './cards.js';
 import { syncLineups } from './lineups.js';
 import { refreshNews, pickNews } from './news.js';
 import { loadHorarios, applyHorarios } from './horarios.js';
+import { espnCall } from './lineups-espn.js';
+import { track, trackFromClient, stats as visitStats, cleanSrc } from './analytics.js';
+import { db as appDb } from './db.js';
 import { api, callsLeft } from './api.js';
 import { mirrorPanelFile, patchDone, markPatch } from './db.js';
 import { loadEstados, applyEstados } from './estados.js';
@@ -42,6 +45,9 @@ function send(res, code, body, type = 'application/json; charset=utf-8') {
   res.writeHead(code, { 'Content-Type': type, 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' });
   res.end(typeof body === 'string' || Buffer.isBuffer(body) ? body : JSON.stringify(body));
 }
+
+const trackHits = new Map();
+setInterval(() => { const now = Date.now(); for (const [ip, h] of trackHits) if (!h.some(t => now - t < 60000)) trackHits.delete(ip); }, 120000).unref();
 
 function isAdmin(req) {
   if (!cfg.adminToken) return false;
@@ -125,7 +131,7 @@ async function runNews() {
   return newsDoc;
 }
 
-let syncingLineups = false;
+let syncingLineups = false, apiBadUntil = 0, lastDeep = 0;
 const lineupsFile = () => path.join(DATA, 'lineups-sync.json');
 async function runLineupsSync() {
   if (syncingLineups) return readJson(lineupsFile(), null);
@@ -134,12 +140,22 @@ async function runLineupsSync() {
   try {
     const manual = loadManual();
     if (process.env.LINEUPS_SYNC === '0') st.note = 'Desactivada (LINEUPS_SYNC=0)';
-    else if (!cfg.apiKey) st.note = 'Falta API_FOOTBALL_KEY en el servidor';
     else if (!manual) st.note = 'No hay datos de partidos cargados';
-    else if (st.callsLeft < 12) st.note = `Quedan pocas llamadas a la API hoy (${st.callsLeft})`;
     else {
-      const rep = await syncLineups(manual, { call: api, have: hasOfficialLineup, save: setOfficialLineup, season: cfg.season, leagueId: cfg.leagueId });
-      Object.assign(st, rep, { callsLeft: callsLeft(), keyPresent: true });
+      const src = (process.env.LINEUPS_SOURCE || 'auto').toLowerCase(); // auto | api | espn
+      const common = { have: hasOfficialLineup, save: setOfficialLineup, season: cfg.season, leagueId: cfg.leagueId };
+      let rep = null;
+      const deep = Date.now() - lastDeep > 55 * 60000; // los partidos de hace más de 3 h solo se repasan cada hora
+      // 1) API-Football (si hay clave y no ha fallado hace poco)  2) ESPN, gratis y sin clave (también como respaldo)
+      if (src !== 'espn' && cfg.apiKey && Date.now() > apiBadUntil) {
+        rep = await syncLineups(manual, { ...common, call: api, source: 'API-Football' });
+        const dead = rep.errors.some(e => /suspended|L[ií]mite diario|La API respondi[oó] [45]|access/i.test(e));
+        if (dead && !rep.saved.length) { apiBadUntil = Date.now() + 30 * 60000; st.apiNote = 'API-Football no disponible: ' + rep.errors[0]; rep = null; }
+      }
+      if (!rep && src !== 'api') rep = await syncLineups(manual, { ...common, call: espnCall(), backMin: deep ? 2 * 24 * 60 : 180, source: 'ESPN (gratis)' });
+      if (deep && src !== 'api') lastDeep = Date.now();
+      if (!rep) rep = { at: st.at, source: '—', saved: [], pending: [], errors: ['Sin fuente disponible'], detail: [], due: 0 };
+      Object.assign(st, rep, { callsLeft: cfg.apiKey ? callsLeft() : null });
       if (rep.saved?.length) runProbables();
       if (!rep.due) {
         const next = manual.matches.map(m => new Date(m.date).getTime()).filter(t => t > Date.now()).sort((a, b) => a - b)[0];
@@ -243,6 +259,23 @@ const server = http.createServer(async (req, res) => {
     }
 
     if (url.pathname.startsWith('/api/game/') && await handleGame(req, res, url, { isAdmin })) return;
+
+    // ---- Enlaces cortos y analítica propia (sin cookies ni datos personales) ----
+    { const m = url.pathname.match(/^\/r\/([A-Za-z0-9_-]{1,24})$/);
+      if (m && req.method === 'GET') {
+        const src = cleanSrc(m[1]); try { track(appDb, 'click', src); } catch {}
+        res.writeHead(302, { Location: '/jugar?src=' + src, 'Cache-Control': 'no-store' }); return res.end();
+      } }
+    if (url.pathname === '/api/track' && req.method === 'POST') {
+      const ip = req.socket.remoteAddress || '?', now = Date.now(), h = (trackHits.get(ip) || []).filter(t => now - t < 60000);
+      if (h.length >= 20) return send(res, 429, { error: 'Demasiadas peticiones' });
+      h.push(now); trackHits.set(ip, h);
+      try { const b = await readBody(req, 500); return send(res, 200, { ok: trackFromClient(appDb, String(b.kind), b.src) }); } catch { return send(res, 400, { error: 'Petición no válida' }); }
+    }
+    if (url.pathname === '/api/admin/stats' && req.method === 'GET') {
+      if (!isAdmin(req)) return send(res, 401, { error: 'No autorizado' });
+      return send(res, 200, visitStats(appDb, url.searchParams.get('days')));
+    }
 
     // ---- Panel de administración ----
     if (url.pathname === '/api/admin/manual' && req.method === 'GET') {
@@ -378,7 +411,7 @@ const server = http.createServer(async (req, res) => {
         if (page.location) { res.writeHead(page.status, { Location: page.location }); return res.end(); }
         return send(res, page.status, page.body, page.type);
       }
-      const rel = url.pathname === '/' ? '/index.html' : url.pathname === '/jugar' ? '/jugar.html' : url.pathname === '/alineaciones' ? '/alineaciones.html' : url.pathname === '/onces' ? '/onces.html' : url.pathname === '/oficial' ? '/oficial.html' : decodeURIComponent(url.pathname);
+      const rel = url.pathname === '/' ? '/index.html' : url.pathname === '/jugar' ? '/jugar.html' : url.pathname === '/alineaciones' ? '/alineaciones.html' : url.pathname === '/onces' ? '/onces.html' : url.pathname === '/oficial' ? '/oficial.html' : url.pathname === '/stats' ? '/stats.html' : decodeURIComponent(url.pathname);
       const file = path.join(PUBLIC, rel);
       if (!file.startsWith(PUBLIC + path.sep)) return send(res, 403, 'Prohibido', 'text/plain; charset=utf-8');
       if (!fs.existsSync(file) || !fs.statSync(file).isFile()) return send(res, 404, 'No encontrado', 'text/plain; charset=utf-8');
