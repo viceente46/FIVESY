@@ -48,5 +48,14 @@ test('detecta titulares de posibles fichajes y los filtra', async () => {
   assert.equal(isRumor('Real Madrid: sorpresa en el once para el derbi'), false);
   assert.equal(isRumor('Pellegrini habla de la salida de balón'), false);
   const doc = { items: [{ title: 'Oferta por un delantero', link: 'https://a/1', at: new Date().toISOString(), teams: [] }, { title: 'Crónica del derbi', link: 'https://a/2', at: new Date().toISOString(), teams: [] }] };
-  assert.deepEqual(pickNews(doc, { rumores: true }).map(i => i.title), ['Oferta por un delantero']);
+  assert.deepEqual(pickNews(doc, { rumores: true }).filter(i => !i.seed).map(i => i.title), ['Oferta por un delantero']);
+});
+test('la sección de rumores nunca queda vacía: capa amplia y rumores destacados', async () => {
+  const { pickNews } = await import('../src/news.js');
+  const now = new Date().toISOString();
+  const doc = { items: [{ title: 'Crónica del derbi', link: 'https://a/1', at: now, teams: [] }] };
+  const r = pickNews(doc, { rumores: true });
+  assert.ok(r.length >= 3 && r.every(i => i.link.startsWith('https://')));
+  const doc2 = { items: [{ title: 'El futuro de Isco en el Betis', link: 'https://a/2', at: now, teams: [] }] };
+  assert.equal(pickNews(doc2, { rumores: true })[0].title, 'El futuro de Isco en el Betis');
 });

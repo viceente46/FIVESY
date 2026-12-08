@@ -6,6 +6,7 @@ const FEEDS = [
   { name: 'Mundo Deportivo', url: 'https://www.mundodeportivo.com/feed/rss/futbol' },
   { name: 'Sport', url: 'https://www.sport.es/es/rss/last-news/news.xml' }
 ];
+import { readFileSync } from 'node:fs';
 const DAY = 86400000;
 
 const ENT = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' };
@@ -73,7 +74,7 @@ export async function refreshNews({ teams, fetcher = fetch, now = Date.now(), pr
   const seen = new Set(), merged = [];
   for (const it of [...items, ...previous]) {
     const k = it.link.split('?')[0];
-    if (seen.has(k) || now - new Date(it.at).getTime() > 7 * DAY || new Date(it.at).getTime() > now + 6 * 3600000) continue;
+    if (seen.has(k) || now - new Date(it.at).getTime() > (isRumor(it.title) ? 14 : 7) * DAY || new Date(it.at).getTime() > now + 6 * 3600000) continue;
     seen.add(k); merged.push(it);
   }
   merged.sort((a, b) => b.at.localeCompare(a.at));
@@ -85,4 +86,19 @@ const RUMOR = /\b(fichaj\w*|fichar\w*|ficha por|traspas\w*|clausula|cesion|cedid
 export const isRumor = title => RUMOR.test(norm(title));
 
 // Filtro de la API: por equipo(s), máximo n; rumores: solo titulares de posibles fichajes
-export const pickNews = (doc, { teams = [], limit = 20, rumores = false } = {}) => (doc?.items || []).filter(i => (!teams.length || i.teams.some(t => teams.includes(t))) && (!rumores || i.rumor || isRumor(i.title))).slice(0, Math.min(50, Math.max(1, limit)));
+// Segunda capa, más amplia: titulares sobre el futuro, el mercado o el próximo mercado de invierno (para que la sección no quede vacía)
+const WEAK = /\b(futuro|renovar|renovacion|contrato|enero|invierno|mercado|llegada|llegar|refuerzo|salir|dejar|objetivo|prioridad|candidato|suena|tienta|quiere|lista de|descarte)\b/;
+const isWeak = title => WEAK.test(norm(title));
+let SEEDS = []; try { SEEDS = JSON.parse(readFileSync(new URL('./rumores-semilla.json', import.meta.url), 'utf8')); } catch {}
+
+export function pickNews(doc, { teams = [], limit = 20, rumores = false } = {}) {
+  const n = Math.min(50, Math.max(1, limit));
+  const byTeam = (doc?.items || []).filter(i => !teams.length || i.teams.some(t => teams.includes(t)));
+  if (!rumores) return byTeam.slice(0, n);
+  const strong = byTeam.filter(i => i.rumor || isRumor(i.title)), got = new Set(strong.map(i => i.link));
+  const out = [...strong];
+  for (const i of byTeam) if (out.length < Math.min(n, 8) && !got.has(i.link) && isWeak(i.title)) { out.push(i); got.add(i.link); } // relleno con la capa amplia
+  // Si aun así hay pocos, se añaden rumores destacados guardados en el repositorio (sin fecha: pueden no ser de hoy)
+  if (!teams.length) for (const sd of SEEDS) if (out.length < Math.min(n, 5) && !got.has(sd.link)) out.push({ ...sd, seed: true });
+  return out.slice(0, n);
+}

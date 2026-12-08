@@ -67,7 +67,7 @@
   function fichajes() {
     if (!rumors) return '';
     const list = rumors.items, shown = list.slice(0, rumMax);
-    const body = shown.length ? shown.map(i => { const t = i.teams[0]; return `<a class="h-new" href="${esc(i.link)}" target="_blank" rel="noopener noreferrer">${t ? crest(t, 'md') : '<span class="h-new-ico" aria-hidden="true">🔁</span>'}<span class="h-new-t"><b>${esc(i.title)}</b><small>${esc(i.source)} · ${ago(i.at)}${t ? ' · ' + esc(tname(t)) : ''}</small></span></a>`; }).join('') : '<p class="h-empty">Ahora mismo no hay rumores de fichajes en la prensa.</p>';
+    const body = shown.length ? shown.map(i => { const t = i.teams[0]; return `<a class="h-new" href="${esc(i.link)}" target="_blank" rel="noopener noreferrer">${t ? crest(t, 'md') : '<span class="h-new-ico" aria-hidden="true">🔁</span>'}<span class="h-new-t"><b>${esc(i.title)}</b><small>${esc(i.source)} · ${i.at ? ago(i.at) : 'destacado'}${t ? ' · ' + esc(tname(t)) : ''}</small></span></a>`; }).join('') : '<p class="h-empty">Cargando rumores…</p>';
     return `<section class="h-card"><div class="h-head"><h3>Posibles fichajes</h3><span class="h-pill">rumores</span></div>${body}${list.length > rumMax ? '<button type="button" class="h-more" data-rum="more">Ver más rumores</button>' : ''}<p class="sub" style="margin:8px 0 0">Titulares de la prensa deportiva. Son rumores, no fichajes confirmados: pulsa para leerlos en el medio.</p></section>`;
   }
   const ago = iso => { const m = Math.max(1, Math.round((Date.now() - new Date(iso)) / 60000)); return m < 60 ? `hace ${m} min` : m < 1440 ? `hace ${Math.round(m / 60)} h` : `hace ${Math.round(m / 1440)} d`; };
