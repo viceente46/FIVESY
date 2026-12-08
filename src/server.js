@@ -237,7 +237,7 @@ const server = http.createServer(async (req, res) => {
     if (req.method === 'GET' && url.pathname === '/api/news') {
       const doc = newsDoc || readJson(newsFile(), null) || { items: [], updated: null, errors: [] };
       const teams = (url.searchParams.get('team') || '').split(',').filter(Boolean).slice(0, 12);
-      return send(res, 200, { updated: doc.updated, items: pickNews(doc, { teams, limit: Number(url.searchParams.get('limit')) || 20, rumores: url.searchParams.get('rumores') === '1' }).map(({ title, link, at, source, teams: t, img }) => ({ title, link, at, source, teams: t, img })) });
+      return send(res, 200, { updated: doc.updated, items: pickNews(doc, { teams, limit: Number(url.searchParams.get('limit')) || 20, rumores: url.searchParams.get('rumores') === '1' }).map(({ title, link, at, source, teams: t, img, seed }) => ({ title, link, at, source, teams: t, img, seed })) });
     }
     if (req.method === 'GET' && url.pathname === '/api/liga') {
       const manual = loadManual();
