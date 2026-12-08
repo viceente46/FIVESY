@@ -2,7 +2,9 @@
 // pulsa y va a la web del medio. Se etiqueta cada titular con los equipos de LaLiga que nombra.
 const FEEDS = [
   { name: 'Marca', url: 'https://e00-marca.uecdn.es/rss/futbol/primera-division.xml', all: true },
-  { name: 'AS', url: 'https://feeds.as.com/mrss-s/pages/as/site/as.com/section/futbol/portada/' }
+  { name: 'AS', url: 'https://feeds.as.com/mrss-s/pages/as/site/as.com/section/futbol/portada/' },
+  { name: 'Mundo Deportivo', url: 'https://www.mundodeportivo.com/feed/rss/futbol' },
+  { name: 'Sport', url: 'https://www.sport.es/es/rss/last-news/news.xml' }
 ];
 const DAY = 86400000;
 
@@ -75,7 +77,7 @@ export async function refreshNews({ teams, fetcher = fetch, now = Date.now(), pr
     seen.add(k); merged.push(it);
   }
   merged.sort((a, b) => b.at.localeCompare(a.at));
-  return { updated: new Date(now).toISOString(), errors, items: merged.slice(0, 200) };
+  return { updated: new Date(now).toISOString(), errors, items: merged.slice(0, 300) };
 }
 
 // ¿El titular habla de un posible fichaje, traspaso, cláusula o salida? (heurística por palabras; son rumores de prensa, no hechos)
