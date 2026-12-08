@@ -41,3 +41,12 @@ test('si un medio falla, se anota y se conserva lo anterior', async () => {
   const doc = await refreshNews({ teams, fetcher: async () => ({ ok: false, status: 503 }), now: NOW, previous: prev, feeds: [{ name: 'Marca', url: 'x', all: true }] });
   assert.equal(doc.errors.length, 1); assert.equal(doc.items.length, 1);
 });
+test('detecta titulares de posibles fichajes y los filtra', async () => {
+  const { isRumor, pickNews } = await import('../src/news.js');
+  assert.equal(isRumor('El Betis negocia por un extremo para suceder a Abde'), true);
+  assert.equal(isRumor('La cláusula de 60 millones de Abde'), true);
+  assert.equal(isRumor('Real Madrid: sorpresa en el once para el derbi'), false);
+  assert.equal(isRumor('Pellegrini habla de la salida de balón'), false);
+  const doc = { items: [{ title: 'Oferta por un delantero', link: 'https://a/1', at: new Date().toISOString(), teams: [] }, { title: 'Crónica del derbi', link: 'https://a/2', at: new Date().toISOString(), teams: [] }] };
+  assert.deepEqual(pickNews(doc, { rumores: true }).map(i => i.title), ['Oferta por un delantero']);
+});

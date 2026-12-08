@@ -78,5 +78,9 @@ export async function refreshNews({ teams, fetcher = fetch, now = Date.now(), pr
   return { updated: new Date(now).toISOString(), errors, items: merged.slice(0, 200) };
 }
 
-// Filtro de la API: por equipo(s), máximo n
-export const pickNews = (doc, { teams = [], limit = 20 } = {}) => (doc?.items || []).filter(i => !teams.length || i.teams.some(t => teams.includes(t))).slice(0, Math.min(50, Math.max(1, limit)));
+// ¿El titular habla de un posible fichaje, traspaso, cláusula o salida? (heurística por palabras; son rumores de prensa, no hechos)
+const RUMOR = /\b(fichaj\w*|fichar\w*|ficha por|traspas\w*|clausula|cesion|cedid[oa]|sondea\w*|sondeo|oferta\w* por|ofrece|pretend\w*|interesa\w*|interes por|negocia\w*|mercado de fichajes|refuerzo\w*|sustituto|relevo de|pone precio|se va|se marcha|adios|operacion salida|salida del|quiere fichar|apunta a)\b/;
+export const isRumor = title => RUMOR.test(norm(title));
+
+// Filtro de la API: por equipo(s), máximo n; rumores: solo titulares de posibles fichajes
+export const pickNews = (doc, { teams = [], limit = 20, rumores = false } = {}) => (doc?.items || []).filter(i => (!teams.length || i.teams.some(t => teams.includes(t))) && (!rumores || i.rumor || isRumor(i.title))).slice(0, Math.min(50, Math.max(1, limit)));
