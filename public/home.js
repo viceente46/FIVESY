@@ -62,7 +62,14 @@
     return `<section class="h-card warn"><div class="h-head"><h3>Ojo con tus onces</h3><span class="h-pill bad">${data.alerts.length}</span></div>${shown.map(a => `<div class="h-alert"><span class="h-ico">${a.status === 'baja' ? '🚑' : '⚠️'}</span><span><b>${esc(surname(a.player))}</b> <small>${esc(tname(a.team))} · ${a.status === 'baja' ? 'es baja' : 'es duda'}</small></span></div>`).join('')}<p class="sub" style="margin:4px 0 0">${extra > 0 ? `y ${extra} más. ` : ''}Están en tus onces: cámbialos antes del cierre.</p></section>`;
   }
   // Actualidad: titulares de la prensa deportiva (RSS). Enlace al medio; filtro «Mis equipos» / «Todas»
-  let news = null, newsAll = false, newsMax = 5;
+  let news = null, newsAll = false, newsMax = 5, rumors = null, rumMax = 4;
+  // Posibles fichajes: titulares de la prensa sobre fichajes, traspasos y cláusulas. Son rumores, no fichajes confirmados
+  function fichajes() {
+    if (!rumors) return '';
+    const list = rumors.items, shown = list.slice(0, rumMax);
+    const body = shown.length ? shown.map(i => { const t = i.teams[0]; return `<a class="h-new" href="${esc(i.link)}" target="_blank" rel="noopener noreferrer">${t ? crest(t, 'md') : '<span class="h-new-ico" aria-hidden="true">🔁</span>'}<span class="h-new-t"><b>${esc(i.title)}</b><small>${esc(i.source)} · ${ago(i.at)}${t ? ' · ' + esc(tname(t)) : ''}</small></span></a>`; }).join('') : '<p class="h-empty">Ahora mismo no hay rumores de fichajes en la prensa.</p>';
+    return `<section class="h-card"><div class="h-head"><h3>Posibles fichajes</h3><span class="h-pill">rumores</span></div>${body}${list.length > rumMax ? '<button type="button" class="h-more" data-rum="more">Ver más rumores</button>' : ''}<p class="sub" style="margin:8px 0 0">Titulares de la prensa deportiva. Son rumores, no fichajes confirmados: pulsa para leerlos en el medio.</p></section>`;
+  }
   const ago = iso => { const m = Math.max(1, Math.round((Date.now() - new Date(iso)) / 60000)); return m < 60 ? `hace ${m} min` : m < 1440 ? `hace ${Math.round(m / 60)} h` : `hace ${Math.round(m / 1440)} d`; };
   function noticias() {
     if (!news) return '';
@@ -89,7 +96,7 @@
   const more = () => `<section class="h-links"><a href="/onces"><b>Onces probables</b><small>Bajas, dudas y novedades</small></a><a href="/equipos"><b>Equipos</b><small>Plantillas de LaLiga</small></a></section>`;
 
   function draw() {
-    app.innerHTML = `${hero()}${data?.league ? leaguePills() + jornada() + alerts() + duel() + ranking() + last() : guide()}${noticias()}${today()}${more()}`;
+    app.innerHTML = `${hero()}${data?.league ? leaguePills() + jornada() + alerts() + duel() + ranking() + last() : guide()}${noticias()}${fichajes()}${today()}${more()}`;
     clearInterval(timer);
     const cd = document.getElementById('gh-cd');
     if (cd) { const tick = () => { const ms = new Date(cd.dataset.at) - Date.now(); if (ms <= 0) { clearInterval(timer); load(true); } else cd.textContent = left(ms); }; tick(); timer = setInterval(tick, 1000); }
@@ -104,8 +111,9 @@
       draw();
     } catch { app.innerHTML = '<p class="lead">No se ha podido cargar el panel. <a href="/jugar">Ir a Jugar</a></p>'; }
   }
-  async function loadNews() { try { news = await (await fetch('/api/news?limit=40')).json(); draw(); } catch {} }
+  async function loadNews() { try { news = await (await fetch('/api/news?limit=40')).json(); } catch {} try { rumors = await (await fetch('/api/news?rumores=1&limit=30')).json(); } catch {} draw(); }
   app.addEventListener('click', e => {
+    const r = e.target.closest('[data-rum]'); if (r) { const y = scrollY; rumMax += 10; draw(); scrollTo(0, y); return; }
     const n = e.target.closest('[data-news]'); if (n) { const y = scrollY; if (n.dataset.news === 'more') newsMax += 10; else { newsAll = n.dataset.news === 'all'; newsMax = 5; } draw(); scrollTo(0, y); return; }
     const b = e.target.closest('[data-liga]'); if (b) { liga = b.dataset.liga; load(); }
   });
