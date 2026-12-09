@@ -43,9 +43,9 @@ test('comprar, devolver y límites', () => {
   const sc = BOOSTS.shield.cost;
   assert.equal(buy('shield').wallet.balance, STARTER_COINS - sc);
   assert.throws(() => buy('shield'), { status: 409 }); // repetido
-  assert.throws(() => buy('turbo'), { status: 402 }); // el turbo cuesta los 10 Fives de bienvenida enteros
-  buy('shield', '3-4', '3'); // 10 − 5 − 5 = 0
-  assert.equal(game.wallet(ana, lg.id).balance, 0);
+  assert.equal(game.wallet(ana, lg.id).balance, 0); // el escudo se lleva los 10 Fives de bienvenida enteros
+  assert.throws(() => buy('turbo'), { status: 402 });
+  assert.throws(() => buy('shield', '3-4', '3'), { status: 402 });
   assert.throws(() => buy('shield', '1-2', '2'), { status: 402 }); // sin saldo
   assert.throws(() => buy('turbo', '1-2', '6'), { status: 400 }); // club que no es suyo
   assert.throws(() => buy('mago'), { status: 400 });
@@ -76,7 +76,7 @@ test('el saldo suma lo ganado, el escudo puntúa y tras el inicio no se toca', (
   assert.equal(s.points, 40);
   const w = game.wallet(bea, lg.id);
   assert.equal(w.earned, 4); assert.equal(w.spent, BOOSTS.shield.cost); assert.equal(w.balance, STARTER_COINS + 4 - BOOSTS.shield.cost);
-  // El turbo cuesta 10: con 9 no llega; hay que ganarlo
+  // El turbo cuesta 20: con 4 Fives no llega; hay que ganarlo
   assert.throws(() => game.buyBoost(bea, lg.id, { matchId: '2-1', teamId: '1', kind: 'turbo' }), { status: 402 });
 });
 
