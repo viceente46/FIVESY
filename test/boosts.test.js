@@ -40,10 +40,12 @@ test('comprar, devolver y límites', () => {
   assert.equal(game.wallet(ana, lg.id).balance, STARTER_COINS);
   const buy = (kind, matchId = '1-2', teamId = '1') => game.buyBoost(ana, lg.id, { matchId, teamId, kind });
 
-  assert.equal(buy('shield').wallet.balance, STARTER_COINS - 2);
+  const sc = BOOSTS.shield.cost;
+  assert.equal(buy('shield').wallet.balance, STARTER_COINS - sc);
   assert.throws(() => buy('shield'), { status: 409 }); // repetido
-  buy('turbo'); buy('shield', '3-4', '3'); buy('shield', '3-4', '4'); // 10 − 2 − 4 − 2 − 2 = 0
-  assert.equal(game.wallet(ana, lg.id).balance, 0);
+  assert.equal(game.wallet(ana, lg.id).balance, 0); // el escudo se lleva los 10 Fives de bienvenida enteros
+  assert.throws(() => buy('turbo'), { status: 402 });
+  assert.throws(() => buy('shield', '3-4', '3'), { status: 402 });
   assert.throws(() => buy('shield', '1-2', '2'), { status: 402 }); // sin saldo
   assert.throws(() => buy('turbo', '1-2', '6'), { status: 400 }); // club que no es suyo
   assert.throws(() => buy('mago'), { status: 400 });
@@ -51,7 +53,7 @@ test('comprar, devolver y límites', () => {
   assert.equal(game.roundView(ana, lg.id, 1).wallet.balance, 0);
 
   const back = game.refundBoost(ana, lg.id, { matchId: '1-2', teamId: '1', kind: 'shield' });
-  assert.equal(back.wallet.balance, 2); // reembolso completo del escudo
+  assert.equal(back.wallet.balance, sc); // reembolso completo del escudo
   assert.throws(() => game.refundBoost(ana, lg.id, { matchId: '1-2', teamId: '1', kind: 'shield' }), { status: 404 });
 
 });
@@ -73,10 +75,9 @@ test('el saldo suma lo ganado, el escudo puntúa y tras el inicio no se toca', (
   // 1-2: club 1 = resultado 0 + once 16 + escudo 4 = 20 · club 2 = 0 · 3-4: 10 + 10 = 20
   assert.equal(s.points, 40);
   const w = game.wallet(bea, lg.id);
-  assert.equal(w.earned, 4); assert.equal(w.spent, 2); assert.equal(w.balance, STARTER_COINS + 4 - 2);
-  // Con 5 monedas ya se puede comprar un turbo en la jornada 2, y solo uno
-  game.buyBoost(bea, lg.id, { matchId: '2-1', teamId: '1', kind: 'turbo' });
-  assert.throws(() => game.buyBoost(bea, lg.id, { matchId: '2-1', teamId: '2', kind: 'turbo' }), { status: 409 });
+  assert.equal(w.earned, 4); assert.equal(w.spent, BOOSTS.shield.cost); assert.equal(w.balance, STARTER_COINS + 4 - BOOSTS.shield.cost);
+  // El turbo cuesta 20: con 4 Fives no llega; hay que ganarlo
+  assert.throws(() => game.buyBoost(bea, lg.id, { matchId: '2-1', teamId: '1', kind: 'turbo' }), { status: 402 });
 });
 
 test('las ligas antiguas no tienen potenciadores', () => {

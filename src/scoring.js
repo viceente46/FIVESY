@@ -63,8 +63,8 @@ export function rarityPoints(correct, share, voters) {
 //  · Turbo: suma un 50 % más a lo que puntúe ese club en ese partido (capitán incluido). Máximo uno por jornada.
 export const STARTER_COINS = 10;  // Fives de bienvenida en cada liga
 export const BOOSTS = {
-  shield: { cost: 2, label: 'Escudo', consolation: 4 },
-  turbo: { cost: 4, label: 'Turbo', share: 0.5, perRound: 1 }
+  shield: { cost: 10, label: 'Escudo', consolation: 4 },
+  turbo: { cost: 20, label: 'Turbo', share: 0.5, perRound: 1 }
 };
 
 // Puntos de un club en un partido para un usuario.
