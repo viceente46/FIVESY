@@ -265,8 +265,8 @@ const RULES_V2 = `<ul><li><b>Resultado 1/X/2:</b> 10 puntos si aciertas (se cuen
 <li><b>Duelos:</b> cada jornada te enfrentas a otro miembro de la liga. Gana quien sume más puntos: 3 por victoria, 1 por empate, 1 si descansas.</li>
 <li><b>Copa del Rey:</b> competición aparte, con su ranking. Solo puntúan tus clubes que juegan esa ronda; los que aún no entran o han caído descansan. El 1/X/2 es el resultado a los <b>90 minutos</b>: si hay empate es «X». Además eliges <b>quién pasa de ronda</b> (+5): cuenta lo que pase en la prórroga y los penaltis.</li>
 <li><b>Fives:</b> la moneda de Fivesy. Empiezas con 10 en cada liga y ganas 1 por cada 10 puntos (virtuales, sin valor real).</li>
-<li><b>🛡️ Escudo (2 Fives):</b> si fallas el 1/X/2 de ese partido, te llevas 4 puntos de consolación.</li>
-<li><b>🚀 Turbo (4 Fives):</b> +50 % sobre lo que puntúe ese club en ese partido (también sobre el capitán). Solo uno por jornada.</li>
+<li><b>🛡️ Escudo (5 Fives):</b> si fallas el 1/X/2 de ese partido, te llevas 4 puntos de consolación.</li>
+<li><b>🚀 Turbo (10 Fives):</b> +50 % sobre lo que puntúe ese club en ese partido (también sobre el capitán). Solo uno por jornada.</li>
 <li>Los potenciadores se activan antes del inicio del partido y, mientras siga abierto, puedes quitarlos y recuperas los Fives.</li></ul>`;
 const RULES_V1 = `<ul><li>Resultado acertado: 10 puntos por club. Once: hasta 4 puntos por club según los fallos.</li><li>Monedas: 1 por cada 10 puntos.</li></ul>`;
 
