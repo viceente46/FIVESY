@@ -250,7 +250,8 @@ async function viewLeague(id) {
 ${!v2 && league.owner ? `<div class="panel upgrade"><p class="sub" style="margin:0">Esta liga usa las <b>reglas antiguas</b>. Las nuevas puntúan cada acierto del once, añaden capitán y bonus por rareza.</p><button class="btn primary small" type="button" data-act="upgrade" data-id="${league.id}">Pasar a reglas nuevas</button></div>` : ''}
 <details class="panel rules"><summary>Reglas de puntuación (${v2 ? 'nuevas' : 'antiguas'})</summary>${v2 ? RULES_V2 : RULES_V1}</details>
 <div class="seg" role="group" aria-label="Secciones">${tabs.map(([k, l]) => `<button type="button" data-act="tab" data-tab="${k}" aria-pressed="${st.tab === k}">${l}</button>`).join('')}</div>
-<div id="tab"><p class="sub">Cargando…</p></div>`;
+<div id="tab"><p class="sub">Cargando…</p></div>
+<div class="panel" style="margin-top:28px"><p class="sub" style="margin:0 0 8px">${league.owner ? 'Eres el creador de esta liga. Si la eliminas, desaparece para todos los jugadores.' : 'Si sales, pierdes tus clubes, capitán y potenciadores de esta liga.'}</p><button class="btn small" type="button" data-act="${league.owner ? 'delete-league' : 'leave-league'}" data-id="${league.id}" data-name="${esc(league.name)}" style="color:#ff6b5e;border-color:#ff6b5e">${league.owner ? 'Eliminar liga' : 'Salir de la liga'}</button></div>`;
   if (st.tab === 'duelos') return tabDuelos(id);
   if (st.tab === 'onces') return tabOnces(id);
   if (st.tab === 'ranking') return tabRanking(id);
@@ -675,6 +676,16 @@ app.addEventListener('click', async e => {
       await api(`/leagues/${roundCache.leagueId}/captain`, { method: 'PUT', body: { round: roundCache.round, teamId: el.dataset.team } });
       roundCache = null; const y = window.scrollY; await tabJornada(Number(location.hash.split('/')[2])); window.scrollTo(0, y);
       toast('Capitán elegido'); return;
+    }
+    if (act === 'delete-league') {
+      if (!confirm(`¿Eliminar «${el.dataset.name}» para siempre? Desaparece para todos los jugadores y no se puede deshacer.`)) return;
+      await api(`/leagues/${el.dataset.id}`, { method: 'DELETE' });
+      await loadMe(); location.hash = '#/'; toast('Liga eliminada'); return route();
+    }
+    if (act === 'leave-league') {
+      if (!confirm(`¿Salir de «${el.dataset.name}»? Perderás tus clubes, capitán y potenciadores de esta liga.`)) return;
+      await api(`/leagues/${el.dataset.id}/leave`, { method: 'POST' });
+      await loadMe(); location.hash = '#/'; toast('Has salido de la liga'); return route();
     }
     if (act === 'upgrade') {
       if (!confirm('Los puntos de la liga se recalcularán con las reglas nuevas. ¿Continuar?')) return;

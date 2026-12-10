@@ -72,6 +72,8 @@ export async function handleGame(req, res, url, { isAdmin }) {
     if (m === 'PUT' && p === '/api/game/me/avatar') return json(res, 200, game.setAvatar(user.id, (await readBody(req)).team)), true;
     if (m === 'POST' && p === '/api/game/logout') { game.logout(bearer(req)); return json(res, 200, { ok: true }), true; }
     if (m === 'POST' && p === '/api/game/leagues') return json(res, 201, game.createLeague(user.id, await readBody(req))), true;
+    if (m === 'DELETE' && (r = p.match(/^\/api\/game\/leagues\/(\d+)$/))) return json(res, 200, game.deleteLeague(user.id, Number(r[1]))), true;
+    if (m === 'POST' && (r = p.match(/^\/api\/game\/leagues\/(\d+)\/leave$/))) return json(res, 200, game.leaveLeague(user.id, Number(r[1]))), true;
     if (m === 'POST' && p === '/api/game/leagues/join') return json(res, 200, game.joinLeague(user.id, await readBody(req))), true;
     if (m === 'GET' && (r = p.match(/^\/api\/game\/leagues\/(\d+)\/ranking$/))) return json(res, 200, { ranking: game.leagueRanking(user.id, Number(r[1]), {}, ['liga', 'copa'].includes(url.searchParams.get('comp')) ? url.searchParams.get('comp') : 'all') }), true;
     if (m === 'GET' && (r = p.match(/^\/api\/game\/leagues\/(\d+)\/rounds\/(\d+)$/))) return json(res, 200, game.roundView(user.id, Number(r[1]), Number(r[2]))), true;
