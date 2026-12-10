@@ -1,7 +1,12 @@
 {
- "id": "2026-12-07-bajas-j16",
- "nota": "Bajas por lesión (y Buonanotte, sancionado J15-17) al 7-dic-2026. Se aplica una sola vez al arrancar; después manda lo que edites en el panel.",
+ "id": "2026-12-10-parte-j16",
+ "nota": "Parte médico y sancionados J16 (10-dic-2026). Fuentes: FútbolFantasy (lesionados), Comuniate y Jornada Perfecta (sancionados). Estados: se aplican una vez al arrancar; después manda el panel. Sanciones: tarjeta roja/amarilla visible hasta que su equipo juegue la ronda indicada.",
+ "ronda": 16,
  "baja": [
+  {
+   "id": "608",
+   "name": "L. Boyé"
+  },
   {
    "id": "332645",
    "name": "Mikel Rodríguez"
@@ -11,48 +16,72 @@
    "name": "Gorka Guruzeta"
   },
   {
-   "id": "287680",
-   "name": "Maroan Sannadi"
-  },
-  {
-   "id": "8492",
-   "name": "Alexander Sørloth"
-  },
-  {
    "id": "18767",
    "name": "Ademola Lookman"
+  },
+  {
+   "id": "133609",
+   "name": "Pedri"
+  },
+  {
+   "id": "386828",
+   "name": "Lamine Yamal"
+  },
+  {
+   "id": "568001",
+   "name": "X. Espart"
+  },
+  {
+   "id": "338958",
+   "name": "R. Bardghji"
+  },
+  {
+   "id": "538",
+   "name": "F. de Jong"
+  },
+  {
+   "id": "1578",
+   "name": "G. Lo Celso"
+  },
+  {
+   "id": "47445",
+   "name": "Iago Aspas"
+  },
+  {
+   "id": "182661",
+   "name": "Álvaro Núñez"
+  },
+  {
+   "id": "910096",
+   "name": "Bright Ede"
   },
   {
    "id": "910109",
    "name": "Noé Carrillo"
   },
   {
-   "id": "910016",
-   "name": "Facundo Buonanotte"
+   "id": "910125",
+   "name": "Gabriel Moscardó"
   },
   {
    "id": "910119",
    "name": "Álex Calatrava"
   },
   {
-   "id": "910125",
-   "name": "Gabriel Moscardó"
+   "id": "910135",
+   "name": "Kike García"
   },
   {
    "id": "403554",
    "name": "Christantus Uche"
   },
   {
-   "id": "733",
-   "name": "Dani Carvajal"
+   "id": "910042",
+   "name": "Oriol Rey"
   },
   {
    "id": "910040",
    "name": "Jeremy Toljan"
-  },
-  {
-   "id": "910042",
-   "name": "Oriol Rey"
   },
   {
    "id": "910030",
@@ -63,6 +92,10 @@
    "name": "Dotor"
   },
   {
+   "id": "910079",
+   "name": "Lobete"
+  },
+  {
    "id": "910061",
    "name": "Rafita Garrido"
   },
@@ -71,16 +104,12 @@
    "name": "Aarón Ochoa"
   },
   {
-   "id": "910079",
-   "name": "Lobete"
-  },
-  {
-   "id": "428586",
-   "name": "R. Yeboah"
-  },
-  {
    "id": "910140",
    "name": "Mantilla"
+  },
+  {
+   "id": "910143",
+   "name": "Pablo Ramón"
   },
   {
    "id": "910155",
@@ -95,96 +124,258 @@
    "name": "Pablo García"
   },
   {
-   "id": "910143",
-   "name": "Pablo Ramón"
+   "id": "1847",
+   "name": "Luiz Felipe"
   },
   {
    "id": "11379",
    "name": "A. Batalla"
   },
   {
-   "id": "1847",
-   "name": "Luiz Felipe"
-  },
-  {
-   "id": "1578",
-   "name": "G. Lo Celso"
-  },
-  {
    "id": "910162",
    "name": "Rodrygo Goes"
-  },
-  {
-   "id": "341640",
-   "name": "Raúl Asencio"
-  },
-  {
-   "id": "2449",
-   "name": "Y. Herrera"
   },
   {
    "id": "47317",
    "name": "Barrenetxea"
   },
   {
-   "id": "433",
-   "name": "Marcão"
+   "id": "2449",
+   "name": "Y. Herrera"
   },
   {
    "id": "195923",
    "name": "José Ángel Carmona"
   },
   {
-   "id": "119213",
-   "name": "Alfon González"
+   "id": "4458",
+   "name": "A. Dieng"
   },
   {
    "id": "162127",
    "name": "Diego López"
   },
   {
-   "id": "4458",
-   "name": "A. Dieng"
+   "id": "463280",
+   "name": "A. Diatta"
   },
   {
    "id": "294824",
    "name": "N. Saliba"
   },
   {
-   "id": "463280",
-   "name": "A. Diatta"
+   "id": "8492",
+   "name": "Alexander Sørloth"
   },
   {
-   "id": "133609",
-   "name": "Pedri"
-  },
-  {
-   "id": "2282",
-   "name": "A. Christensen"
-  },
-  {
-   "id": "568001",
-   "name": "X. Espart"
-  },
-  {
-   "id": "538",
-   "name": "F. de Jong"
-  },
-  {
-   "id": "386828",
-   "name": "Lamine Yamal"
-  },
-  {
-   "id": "338958",
-   "name": "R. Bardghji"
+   "id": "332305",
+   "name": "Unai Eguíluz"
   },
   {
    "id": "550547",
    "name": "H. Abdelkarim"
   },
   {
-   "id": "332305",
-   "name": "Unai Eguíluz"
+   "id": "119213",
+   "name": "Alfon González"
+  }
+ ],
+ "duda": [
+  {
+   "id": "162170",
+   "name": "Hugo Novoa"
+  },
+  {
+   "id": "47278",
+   "name": "Dani Vivian"
+  },
+  {
+   "id": "287680",
+   "name": "Maroan Sannadi"
+  },
+  {
+   "id": "182219",
+   "name": "Alejandro Baena Rodríguez"
+  },
+  {
+   "id": "2282",
+   "name": "A. Christensen"
+  },
+  {
+   "id": "195100",
+   "name": "Natan"
+  },
+  {
+   "id": "9971",
+   "name": "Antony"
+  },
+  {
+   "id": "910027",
+   "name": "Yago Santiago"
+  },
+  {
+   "id": "910015",
+   "name": "Rubén Sánchez"
+  },
+  {
+   "id": "910023",
+   "name": "Adam Boayar"
+  },
+  {
+   "id": "910120",
+   "name": "Urko González de Zárate"
+  },
+  {
+   "id": "910117",
+   "name": "Roger Hinojo"
+  },
+  {
+   "id": "733",
+   "name": "Dani Carvajal"
+  },
+  {
+   "id": "46813",
+   "name": "A. Abqar"
+  },
+  {
+   "id": "18794",
+   "name": "Kiko Femenía"
+  },
+  {
+   "id": "47448",
+   "name": "Aitor Fernández"
+  },
+  {
+   "id": "47574",
+   "name": "Moi Gómez"
+  },
+  {
+   "id": "181259",
+   "name": "Abel Bretones"
+  },
+  {
+   "id": "428586",
+   "name": "R. Yeboah"
+  },
+  {
+   "id": "341640",
+   "name": "Raúl Asencio"
+  },
+  {
+   "id": "756",
+   "name": "F. Valverde"
+  },
+  {
+   "id": "162175",
+   "name": "Jesús Vázquez"
+  },
+  {
+   "id": "336671",
+   "name": "Renato Veiga"
+  },
+  {
+   "id": "51016",
+   "name": "T. Buchanan"
+  },
+  {
+   "id": "47250",
+   "name": "D. Dakonam"
+  }
+ ],
+ "ok": [
+  {
+   "id": "1439",
+   "name": "Héctor Bellerín"
+  },
+  {
+   "id": "1697",
+   "name": "Pablo Fornals"
+  },
+  {
+   "id": "748",
+   "name": "Dani Ceballos"
+  },
+  {
+   "id": "333502",
+   "name": "Miguel Román"
+  },
+  {
+   "id": "910006",
+   "name": "Matías Dituro"
+  },
+  {
+   "id": "910114",
+   "name": "Roberto Fernández"
+  },
+  {
+   "id": "484474",
+   "name": "J. Valou"
+  },
+  {
+   "id": "21004",
+   "name": "L. Agoumé"
+  },
+  {
+   "id": "104821",
+   "name": "Jon Guridi"
+  },
+  {
+   "id": "433",
+   "name": "Marcão"
+  },
+  {
+   "id": "22254",
+   "name": "Y. Fofana"
+  }
+ ],
+ "sanciones": [
+  {
+   "id": "910016",
+   "name": "Facundo Buonanotte",
+   "code": "R",
+   "note": "Roja directa en Copa (3 partidos): cumple el 2.º"
+  },
+  {
+   "id": "910112",
+   "name": "Omar El Hilali",
+   "code": "R",
+   "note": "Roja directa por penalti evitando ocasión"
+  },
+  {
+   "id": "316516",
+   "name": "S. Boselli",
+   "code": "R",
+   "note": "Doble amarilla"
+  },
+  {
+   "id": "1271",
+   "name": "A. Tchouaméni",
+   "code": "R",
+   "note": "Roja directa (VAR)"
+  },
+  {
+   "id": "187987",
+   "name": "Ramón Terrats",
+   "code": "Y5",
+   "note": "Quinta amarilla"
+  },
+  {
+   "id": "910143",
+   "name": "Pablo Ramón",
+   "code": "Y5",
+   "note": "Quinta amarilla"
+  },
+  {
+   "id": "47314",
+   "name": "Zubeldia",
+   "code": "Y5",
+   "note": "Quinta amarilla"
+  },
+  {
+   "id": "47285",
+   "name": "Unai López",
+   "code": "Y5",
+   "note": "Quinta amarilla"
   }
  ]
 }

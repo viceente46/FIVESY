@@ -23,7 +23,7 @@ import { track, trackFromClient, stats as visitStats, cleanSrc } from './analyti
 import { db as appDb } from './db.js';
 import { api, callsLeft } from './api.js';
 import { mirrorPanelFile, patchDone, markPatch } from './db.js';
-import { loadEstados, applyEstados } from './estados.js';
+import { loadEstados, applyEstados, activeSanciones } from './estados.js';
 import { loadManual, saveManual, validateManual, seedFromApi, manualToLiga, listBackups, makeBackup, restoreBackup, MANUAL } from './manual.js';
 
 const PUBLIC = path.join(ROOT, 'public');
@@ -169,11 +169,12 @@ async function runLineupsSync() {
 }
 
 // Datos para mostrar: porcentajes recalculados y tarjetas (copia; no toca manual.json)
+let estadosMemo;
 let cardMemo = { at: 0, n: -1, val: {} };
 function live(manual) {
   const rows = cardRows();
   if (Date.now() - cardMemo.at > 60_000 || cardMemo.n !== rows.length) cardMemo = { at: Date.now(), n: rows.length, val: computeCards(manual, rows) };
-  return liveManual(manual, { cards: cardMemo.val, recent: recentStarts() });
+  return liveManual(manual, { cards: { ...cardMemo.val, ...activeSanciones(manual, (estadosMemo ??= loadEstados() || {})) }, recent: recentStarts() });
 }
 // Tarjetas desde ESPN (CARDS_SYNC=0 lo desactiva). La primera vez (o con full) lee toda la temporada; luego los últimos días.
 let cardsBusy = false;
@@ -439,7 +440,7 @@ try {
   const patch = loadEstados();
   if (patch?.id && !patchDone(patch.id)) {
     const m = loadManual();
-    if (m) { const n = applyEstados(m, patch); if (n) { makeBackup(true); saveManual(validateManual(m)); keep('manual.json'); } markPatch(patch.id); console.log(`[estados] ${n} jugadores marcados como baja (${patch.id})`); }
+    if (m) { const n = applyEstados(m, patch); if (n) { makeBackup(true); saveManual(validateManual(m)); keep('manual.json'); } markPatch(patch.id); console.log(`[estados] ${n} jugadores actualizados (${patch.id})`); if (n) { try { runProbables(); } catch {} } }
   }
 } catch (e) { console.error('[estados]', e.message); }
 try { syncMatches(); } catch (e) { console.error('[juego] no se pudo sincronizar el calendario', e.message); }
