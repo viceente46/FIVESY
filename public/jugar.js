@@ -174,7 +174,7 @@ async function submitAuth(form) {
 
 // ---------- Inicio: mis ligas ----------
 function viewHome() {
-  const welcome = store.get('fl_welcome') ? `<aside class="welcome" role="status"><img src="/fives.svg" alt="" width="64" height="64"><div><b>¡Bienvenido a Fivesy!</b><p>Te regalamos <b>10 Fives</b>, la moneda de Fivesy, en cada liga en la que juegues. Ganas más con tus puntos y los usas en 🛡️ Escudo y 🚀 Turbo.</p><button type="button" class="btn" data-act="welcome-ok">Genial</button></div></aside>` : '';
+  const welcome = store.get('fl_welcome') ? `<aside class="welcome" role="status"><img src="/fives.svg" alt="" width="64" height="64"><div><b>¡Bienvenido a Fivesy!</b><p>Los <b>Fives</b> son la moneda de Fivesy. Cada liga empieza en 0 y ganas 1 por cada 10 puntos que sumes en ella. Los usas en 🛡️ Escudo y 🚀 Turbo.</p><button type="button" class="btn" data-act="welcome-ok">Genial</button></div></aside>` : '';
   const cards = leagues.map(l => `
 <li><a class="lcard" href="#/liga/${l.id}"><b>${esc(l.name)}</b>
 <span class="sub">${l.members} ${l.members === 1 ? 'participante' : 'participantes'} · código ${esc(l.code)}</span>
