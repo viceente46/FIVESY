@@ -86,3 +86,19 @@ test('las ligas antiguas no tienen potenciadores', () => {
   assert.throws(() => game.buyBoost(cris, lg.id, { matchId: '2-1', teamId: '1', kind: 'shield' }), { status: 400 });
   assert.equal(game.wallet(cris, lg.id).starter, 0);
 });
+
+test('eliminar liga: solo el creador; salir: solo los demás; se limpian sus datos', () => {
+  const own = game.register({ email: 'own@x.com', name: 'Own', password: 'secreto123' }).user.id;
+  const fri = game.register({ email: 'fri@x.com', name: 'Fri', password: 'secreto123' }).user.id;
+  const lg = game.createLeague(own, { name: 'Borrar', clubs: ['1', '2', '3', '4', '5'] });
+  game.joinLeague(fri, { code: lg.code, clubs: ['1', '2', '3', '4', '5'] });
+  assert.throws(() => game.deleteLeague(fri, lg.id), { status: 403 });
+  assert.throws(() => game.leaveLeague(own, lg.id), { status: 409 });
+  game.leaveLeague(fri, lg.id);
+  assert.throws(() => game.wallet(fri, lg.id), { status: 403 });
+  assert.equal(game.myLeagues(fri).length, 0);
+  assert.throws(() => game.leaveLeague(fri, lg.id), { status: 403 });
+  game.deleteLeague(own, lg.id);
+  assert.equal(game.myLeagues(own).some(l => l.id === lg.id), false);
+  assert.throws(() => game.deleteLeague(own, lg.id), { status: 404 });
+});

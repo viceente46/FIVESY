@@ -206,6 +206,30 @@ export function joinLeague(userId, { code, clubs }) {
   return { id: league.id, name: league.name };
 }
 
+// Borra la liga entera (solo su creador): miembros, clubes, capitanes y potenciadores. Las predicciones son del usuario y no se tocan.
+export function deleteLeague(userId, leagueId) {
+  const l = db.prepare('SELECT * FROM leagues WHERE id=?').get(leagueId);
+  if (!l) fail(404, 'Liga no encontrada');
+  if (l.owner_id !== userId) fail(403, 'Solo el creador puede eliminar la liga');
+  tx(() => {
+    db.prepare('DELETE FROM league_clubs WHERE league_id=?').run(leagueId);
+    db.prepare('DELETE FROM leagues WHERE id=?').run(leagueId); // el resto cae en cascada
+  });
+  return { ok: true };
+}
+
+// Salir de una liga (cualquiera menos el creador, que debe eliminarla). Pierde sus clubes, capitanes y potenciadores de esa liga.
+export function leaveLeague(userId, leagueId) {
+  const l = db.prepare('SELECT * FROM leagues WHERE id=?').get(leagueId);
+  if (!l) fail(404, 'Liga no encontrada');
+  requireMember(leagueId, userId);
+  if (l.owner_id === userId) fail(409, 'Eres el creador: elimina la liga en lugar de salir');
+  tx(() => {
+    for (const t of ['league_clubs', 'captains', 'boosts', 'league_members']) db.prepare(`DELETE FROM ${t} WHERE league_id=? AND user_id=?`).run(leagueId, userId);
+  });
+  return { ok: true };
+}
+
 export function myLeagues(userId) {
   return db.prepare(`SELECT l.id, l.name, l.code, l.season, l.rules, (l.owner_id = ?) AS owner,
       (SELECT COUNT(*) FROM league_members WHERE league_id=l.id) AS members
