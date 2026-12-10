@@ -61,7 +61,7 @@ export function rarityPoints(correct, share, voters) {
 // Se compran con monedas antes de que empiece el partido y se pueden devolver (reembolso completo) mientras siga abierto.
 //  · Escudo: si fallas el 1/X/2 de ese partido, te llevas 4 puntos de consolación (cuentan para el capitán).
 //  · Turbo: suma un 50 % más a lo que puntúe ese club en ese partido (capitán incluido). Máximo uno por jornada.
-export const STARTER_COINS = 10;  // Fives de bienvenida en cada liga
+export const STARTER_COINS = 0;  // Cada liga empieza con 0 Fives: se ganan con los puntos de esa liga
 export const BOOSTS = {
   shield: { cost: 10, label: 'Escudo', consolation: 4 },
   turbo: { cost: 20, label: 'Turbo', share: 0.5, perRound: 1 }

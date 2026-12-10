@@ -344,7 +344,11 @@ export function scoreUserInLeague(userId, leagueId, opts = {}) {
   const caps = new Map(db.prepare('SELECT round, team_id FROM captains WHERE league_id=? AND user_id=?').all(leagueId, userId).map(c => [c.round, c.team_id]));
   const bst = boostMap(leagueId, userId);
   const entries = [];
+  // Una liga nueva empieza de cero: solo cuentan los partidos que empiezan después de entrar en ella
+  const joined = db.prepare('SELECT joined_at FROM league_members WHERE league_id=? AND user_id=?').get(leagueId, userId)?.joined_at;
+  const since = joined ? new Date(joined).getTime() : 0;
   for (const m of clubMatches(clubs)) {
+    if (since && new Date(m.kickoff).getTime() < since) continue;
     // Sin resultado (aplazado o aún sin terminar) solo puntúa el once de los clubes con once oficial ya cargado (provisional)
     const played = m.gh !== null;
     if (!played && ![m.home, m.away].some(t => clubs.includes(t) && db.prepare('SELECT 1 FROM official_lineups WHERE match_id=? AND team_id=?').get(m.id, t))) continue;
@@ -376,7 +380,7 @@ function boostMap(leagueId, userId) {
 }
 const spentCoins = (leagueId, userId) => db.prepare('SELECT COALESCE(SUM(cost),0) AS n FROM boosts WHERE league_id=? AND user_id=?').get(leagueId, userId).n;
 
-// Cartera de una liga: monedas de bienvenida (solo reglas v2) + 1 por cada 10 puntos − lo gastado
+// Cartera de una liga: empieza en 0 (solo reglas v2) + 1 por cada 10 puntos ganados en esa liga − lo gastado
 export function wallet(userId, leagueId) {
   requireMember(leagueId, userId);
   const v2 = leagueRules(leagueId) === 'v2';
