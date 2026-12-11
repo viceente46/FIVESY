@@ -1,4 +1,4 @@
-import { roleOf, placeXI, bestXI, ROLES } from './roles.js';
+import { roleOf, placeXI, bestXI, roleFromCoord, ROLES } from './roles.js';
 // Páginas públicas renderizadas en el servidor: cada equipo, jornada y partido tiene su URL,
 // su título, su descripción y su HTML con contenido, para que buscadores y redes sociales lo lean.
 
@@ -55,11 +55,15 @@ const squadOf = (M, t) => M.m.players.filter(p => p.team === t.id);
 function xi(M, t) {
   const squad = squadOf(M, t);
   const byId = new Map(squad.map(p => [p.id, p]));
-  let ps;
-  if (t.lineup?.players?.length === 11 && t.lineup.players.every(s => byId.has(s.id))) ps = t.lineup.players.map(s => byId.get(s.id));
-  else ps = bestXI(squad, t.formation);
-  const placed = placeXI(ps);
-  const list = placed.players.map(s => ({ p: byId.get(s.id), x: s.x, y: s.y, role: s.role })).filter(o => o.p);
+  let list;
+  if (t.lineup?.players?.length === 11 && t.lineup.players.every(s => byId.has(s.id))) {
+    // Once guardado (a mano en el panel o calculado): se respeta donde está colocado cada jugador y su rol sale de ese sitio
+    list = t.lineup.players.map(s => ({ p: byId.get(s.id), x: s.x, y: s.y, role: roleFromCoord(byId.get(s.id).pos, s.x, s.y) }));
+    list.formation = placeXI(list.map(o => ({ id: o.p.id, pos: o.p.pos, role: o.role }))).formation;
+    return list;
+  }
+  const placed = placeXI(bestXI(squad, t.formation));
+  list = placed.players.map(s => ({ p: byId.get(s.id), x: s.x, y: s.y, role: s.role })).filter(o => o.p);
   list.formation = placed.formation;
   return list;
 }
