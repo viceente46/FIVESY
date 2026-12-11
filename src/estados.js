@@ -28,3 +28,14 @@ export function activeSanciones(manual, patch, now = Date.now()) {
   }
   return out;
 }
+
+// Parche de posiciones (una sola vez por id): { id, pos: [{ id, pos: 'POR'|'DEF'|'MED'|'DEL' }] }
+export function loadPosiciones(file = new URL('./posiciones.json', import.meta.url)) { return loadEstados(file); }
+export function applyPosiciones(manual, patch) {
+  let n = 0;
+  for (const b of patch?.pos || []) {
+    const p = manual?.players?.find(x => x.id === String(b.id));
+    if (p && ['POR', 'DEF', 'MED', 'DEL'].includes(b.pos) && p.pos !== b.pos) { p.pos = b.pos; n++; }
+  }
+  return n;
+}

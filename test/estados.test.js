@@ -33,3 +33,9 @@ test('el parche real carga y sus ids existen en la liga', async () => {
   const all = [...p.baja, ...p.duda, ...p.ok].map(x => x.id);
   assert.equal(new Set(all).size, all.length, 'sin duplicados entre listas');
 });
+import { applyPosiciones } from '../src/estados.js';
+test('applyPosiciones cambia la posición y ignora valores raros', () => {
+  const m = { players: [{ id: '1', pos: 'MED' }, { id: '2', pos: 'DEF' }] };
+  assert.equal(applyPosiciones(m, { pos: [{ id: '1', pos: 'DEL' }, { id: '2', pos: 'XX' }, { id: '9', pos: 'DEL' }] }), 1);
+  assert.deepEqual(m.players.map(p => p.pos), ['DEL', 'DEF']);
+});

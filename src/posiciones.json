@@ -1,0 +1,5 @@
+{
+ "id": "2026-12-11-pos-giuliano",
+ "nota": "Cambios de posición. Se aplican una sola vez al arrancar; después manda el panel.",
+ "pos": [{ "id": "323935", "name": "Giuliano Simeone Baldini", "pos": "DEL" }]
+}
