@@ -23,7 +23,7 @@ import { track, trackFromClient, stats as visitStats, cleanSrc } from './analyti
 import { db as appDb } from './db.js';
 import { api, callsLeft } from './api.js';
 import { mirrorPanelFile, patchDone, markPatch } from './db.js';
-import { loadEstados, applyEstados, activeSanciones, loadPosiciones, applyPosiciones } from './estados.js';
+import { loadEstados, applyEstados, activeSanciones, loadPosiciones, applyPosiciones, loadRoles, applyRoles, relayoutLineups } from './estados.js';
 import { loadManual, saveManual, validateManual, seedFromApi, manualToLiga, listBackups, makeBackup, restoreBackup, MANUAL } from './manual.js';
 
 const PUBLIC = path.join(ROOT, 'public');
@@ -450,6 +450,17 @@ try {
     if (m) { const n = applyPosiciones(m, pp); if (n) { makeBackup(true); saveManual(validateManual(m)); keep('manual.json'); } markPatch(pp.id); console.log(`[posiciones] ${n} jugadores cambiados de posición (${pp.id})`); if (n) { try { runProbables(); } catch {} } }
   }
 } catch (e) { console.error('[posiciones]', e.message); }
+try {
+  const rp = loadRoles();
+  if (rp?.id && !patchDone(rp.id)) {
+    const m = loadManual();
+    if (m) {
+      const n = applyRoles(m, rp), l = relayoutLineups(m);
+      makeBackup(true); saveManual(validateManual(m)); keep('manual.json'); markPatch(rp.id);
+      console.log(`[roles] ${n} jugadores con rol y ${l} onces recolocados (${rp.id})`);
+    }
+  }
+} catch (e) { console.error('[roles]', e.message); }
 try { syncMatches(); } catch (e) { console.error('[juego] no se pudo sincronizar el calendario', e.message); }
 
 server.listen(cfg.port, () => {

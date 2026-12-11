@@ -1,3 +1,4 @@
+import { roleOf, placeXI, bestXI, ROLES } from './roles.js';
 // Páginas públicas renderizadas en el servidor: cada equipo, jornada y partido tiene su URL,
 // su título, su descripción y su HTML con contenido, para que buscadores y redes sociales lo lean.
 
@@ -50,19 +51,16 @@ function buildModel(m) {
 const nextOf = (M, t, n = 3) => M.matches.filter(x => (x.home === t.id || x.away === t.id) && x.st === 'NS').sort((a, b) => a.date.localeCompare(b.date)).slice(0, n);
 const squadOf = (M, t) => M.m.players.filter(p => p.team === t.id);
 
-// Once que se muestra: el que has colocado en el panel; si no, los mejores por porcentaje en 4-3-3
+// Once que se muestra: el once guardado (o, si no hay, el mejor por roles). Siempre se coloca según el rol de cada uno.
 function xi(M, t) {
   const squad = squadOf(M, t);
   const byId = new Map(squad.map(p => [p.id, p]));
-  if (t.lineup?.players?.length === 11) {
-    const list = t.lineup.players.map(s => ({ p: byId.get(s.id), x: s.x, y: s.y })).filter(o => o.p);
-    if (list.length === 11) return list;
-  }
-  const list = [];
-  for (const [pos, n, y] of [['POR', 1, 90], ['DEF', 4, 70], ['MED', 3, 45], ['DEL', 3, 18]]) {
-    const best = squad.filter(p => p.pos === pos && p.status !== 'baja' && !p.susp).sort((a, b) => b.pct - a.pct).slice(0, n);
-    best.forEach((p, i) => list.push({ p, x: best.length === 1 ? 50 : 12 + (76 * i) / (best.length - 1), y }));
-  }
+  let ps;
+  if (t.lineup?.players?.length === 11 && t.lineup.players.every(s => byId.has(s.id))) ps = t.lineup.players.map(s => byId.get(s.id));
+  else ps = bestXI(squad, t.formation);
+  const placed = placeXI(ps);
+  const list = placed.players.map(s => ({ p: byId.get(s.id), x: s.x, y: s.y, role: s.role })).filter(o => o.p);
+  list.formation = placed.formation;
   return list;
 }
 
@@ -73,11 +71,12 @@ const statusLabel = { ok: 'Disponible', duda: 'Duda', baja: 'Baja' };
 // ---------- Piezas HTML ----------
 const eyebrow = M => `LaLiga${M.m.season ? ' · ' + M.m.season : ''}`;
 
+const PITCH_SVG = '<svg class="lines" viewBox="0 0 68 105" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width=".45"><rect x=".6" y=".6" width="66.8" height="103.8"/><line x1=".6" y1="52.5" x2="67.4" y2="52.5"/><circle cx="34" cy="52.5" r="9.15"/><rect x="13.8" y=".6" width="40.4" height="16.5"/><rect x="24.8" y=".6" width="18.4" height="5.5"/><rect x="13.8" y="87.9" width="40.4" height="16.5"/><rect x="24.8" y="98.9" width="18.4" height="5.5"/><path d="M26.7 17.1a9.15 9.15 0 0 0 14.6 0"/><path d="M26.7 87.9a9.15 9.15 0 0 1 14.6 0"/></g><g fill="currentColor"><circle cx="34" cy="52.5" r=".7"/><circle cx="34" cy="11.6" r=".6"/><circle cx="34" cy="93.4" r=".6"/></g></svg>';
 function pitch(list, label) {
   if (!list.length) return '<div class="empty">La plantilla de este equipo todavía no está cargada.</div>';
-  const chips = list.map(({ p, x, y }) =>
-    `<div class="chip s-${esc(p.status)}" style="left:${x}%;top:${y}%">${face(p)}<b>${esc(shortName(p.name))}</b><i>${Math.round(p.pct || 0)}%</i></div>`).join('');
-  return `<div class="pitch" role="img" aria-label="${esc(label)}"><span class="mid"></span><span class="box top"></span><span class="box bot"></span>${chips}</div>`;
+  const chips = list.map(({ p, x, y, role }) =>
+    `<div class="jug s-${esc(p.status)}" style="left:${x}%;top:${y}%">${face(p)}<em class="rol" title="${esc(ROLES[role]?.label || '')}">${esc(ROLES[role]?.short || '')}</em><b>${esc(shortName(p.name))}</b><i>${Math.round(p.pct || 0)}%</i></div>`).join('');
+  return `<div class="campo" role="img" aria-label="${esc(label)}">${PITCH_SVG}${chips}</div>`;
 }
 
 function fixtureRow(M, x) {
@@ -93,7 +92,7 @@ function bench(M, t, list) {
 }
 
 // ---------- Maquetación común ----------
-function layout({ title, desc, path, body, jsonld, active = '' }, M) {
+function layout({ title, desc, path, body, jsonld, active = '', head = '', foot = '' }, M) {
   const url = site() ? site() + path : '';
   const nav = [['/', 'Inicio', 'inicio'], ['/equipos', 'Equipos', 'equipos'], [`/jornada/${M.current}`, 'Jornada', 'jornada'], ['/jugar', 'Jugar', 'jugar']];
   const links = nav.map(([h, l, k]) => `<a href="${h}"${k === active ? ' aria-current="page"' : ''}>${l}</a>`).join('');
@@ -109,14 +108,14 @@ ${url ? `<link rel="canonical" href="${esc(url)}">` : ''}
 <meta name="twitter:card" content="summary">
 <link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/icon-192.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
-<link rel="stylesheet" href="/site.css"><link rel="stylesheet" href="/nav.css"><link rel="stylesheet" href="/brand.css">
+<link rel="stylesheet" href="/site.css"><link rel="stylesheet" href="/nav.css"><link rel="stylesheet" href="/brand.css"><link rel="stylesheet" href="/campo.css">${head}
 ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld).replace(/</g, '\\u003c')}</script>` : ''}
 </head><body>
 <header class="top"><a class="brand" href="/"><img class="logo" src="/fivesy-mark.svg" alt=""><span class="wordmark">Fivesy</span></a><div class="top-actions"><nav class="sitenav" aria-label="Principal">${links}</nav><button type="button" class="themebtn" data-theme-toggle aria-label="Cambiar entre tema claro y oscuro" aria-pressed="false"><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></div></header>
 <main class="page">${body}</main>
 <footer class="foot"><img class="logo" src="/fivesy-mark.svg" alt=""><span>Datos orientativos de alineaciones probables. Actualizado ${esc(fmtUpdated(M.updatedAt))}.</span></footer>
 <nav class="bn" aria-label="Principal">${links}</nav>
-<script>var o=document.querySelector('.rc.on');if(o&&o.scrollIntoView)o.scrollIntoView({inline:'center',block:'nearest'});if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(function(){});</script>
+${foot}<script>var o=document.querySelector('.rc.on');if(o&&o.scrollIntoView)o.scrollIntoView({inline:'center',block:'nearest'});if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(function(){});</script>
 </body></html>`;
 }
 
@@ -183,16 +182,35 @@ ${rows}${ms.length ? '</ul>' : '<p class="prose">No hay partidos en esta jornada
   return layout({ title, desc, path: `/jornada/${n}`, body, active: 'jornada' }, M);
 }
 
+const POS_ORDER = ['POR', 'DEF', 'MED', 'DEL'];
+function teamData(M, t) {
+  const list = xi(M, t), squad = squadOf(M, t);
+  const inXi = new Set(list.map(o => o.p.id));
+  const one = (p, extra = {}) => ({ id: p.id, n: shortName(p.name), full: p.name, role: extra.role || roleOf(p), pct: Math.round(p.pct || 0), st: p.status, card: p.card || null, ph: p.photo ? 1 : 0, susp: p.susp ? 1 : 0, ...extra });
+  const bench = {};
+  for (const k of POS_ORDER) bench[k] = squad.filter(p => p.pos === k).sort((a, b) => b.pct - a.pct).map(p => ({ ...one(p), xi: inXi.has(p.id) ? 1 : 0 }));
+  return {
+    id: t.id, slug: t.slug, name: t.name, code: t.code, formation: list.formation,
+    avg: avgPct(list), outs: squad.filter(p => p.status === 'baja' || p.susp).length, doubts: squad.filter(p => p.status === 'duda').length,
+    xi: list.map(o => one(o.p, { role: o.role, x: o.x, y: o.y })), bench,
+    next: nextOf(M, t, 3).map(x => { const r = M.byId[x.home === t.id ? x.away : x.home]; return { url: `/partido/${x.slug}`, rival: r.name, rid: r.id, home: x.home === t.id ? 1 : 0, round: x.round, when: fmtWhen(x) }; })
+  };
+}
 function teamsPage(M) {
-  const cards = M.teams.map(t => {
-    const nx = nextOf(M, t, 1)[0];
-    const r = nx ? M.byId[nx.home === t.id ? nx.away : nx.home] : null;
-    return `<li><a class="card" href="/equipo/${t.slug}">${crest(t)}<span><b>${esc(t.name)}</b><small>${nx ? `Próx.: ${nx.home === t.id ? '' : '@ '}${esc(r.name)}` : 'Sin partido'}</small></span></a></li>`;
-  }).join('');
+  const data = { roles: Object.fromEntries(Object.entries(ROLES).map(([k, v]) => [k, [v.short, v.label]])), teams: M.teams.map(t => teamData(M, t)) };
+  const cards = M.teams.map(t => `<li><a class="card" href="/equipo/${t.slug}">${crest(t)}<span><b>${esc(t.name)}</b></span></a></li>`).join('');
+  const first = M.teams[0];
+  const body = `<p class="eyebrow">${esc(eyebrow(M))}</p><h1>Equipos de LaLiga</h1>
+<p class="lead">Elige un equipo y mira su once probable sobre el campo, con cada jugador en su posición. <a href="/onces">Ver los onces probables de la jornada</a>.</p>
+<div id="eq" class="eq" data-first="${esc(first?.slug || '')}">
+  <nav class="eq-nav" id="eq-nav" aria-label="Elegir equipo">${M.teams.map(t => `<a class="eq-t" href="/equipo/${t.slug}" data-slug="${t.slug}" title="${esc(t.name)}">${crest(t, 'md')}<span>${esc(t.name.replace(/^(Real |RCD |RC |CF )/, '').replace(/ (CF|UD|de Barcelona|La Coruña|de Santander)$/, ''))}</span></a>`).join('')}</nav>
+  <div id="eq-view" class="eq-view"><noscript><ul class="grid">${cards}</ul></noscript></div>
+</div>
+<script type="application/json" id="eq-data">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
   return layout({
     title: 'Alineaciones probables de los 20 equipos de LaLiga | Fivesy',
-    desc: 'Once probable, bajas y dudas de todos los equipos de Primera División, actualizado cada jornada.',
-    path: '/equipos', active: 'equipos', body: `<p class="eyebrow">${esc(eyebrow(M))}</p><h1>Equipos de LaLiga</h1><p class="lead">Elige un equipo para ver su once probable, bajas y próximos partidos. <a href="/onces">Ver los onces probables de la jornada</a>.</p><ul class="grid">${cards}</ul>`
+    desc: 'Once probable sobre el campo, bajas, dudas y sancionados de todos los equipos de Primera División, actualizado cada jornada.',
+    path: '/equipos', active: 'equipos', body, foot: '<script src="/equipos.js" defer></script>'
   }, M);
 }
 
@@ -208,7 +226,7 @@ export function sitemap(M) {
 
 // Devuelve { status, type, body } o null si la ruta no es de estas páginas
 export function renderPage(pathname, manual) {
-  if (!/^\/(equipos|equipo\/|jornada(\/|$)|partido\/|sitemap\.xml$|robots\.txt$)/.test(pathname)) return null;
+  if (!/^\/(equipos$|equipo\/|jornada(\/|$)|partido\/|sitemap\.xml$|robots\.txt$)/.test(pathname)) return null;
   const txt = 'text/plain; charset=utf-8';
   if (pathname === '/robots.txt') {
     return { status: 200, type: txt, body: `User-agent: *\nAllow: /\nDisallow: /admin.html\nDisallow: /api/\n${site() ? `Sitemap: ${site()}/sitemap.xml\n` : ''}` };

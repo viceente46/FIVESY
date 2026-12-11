@@ -39,3 +39,30 @@ export function applyPosiciones(manual, patch) {
   }
   return n;
 }
+
+// Parche de roles (una sola vez por id): { id, roles: { idJugador: 'LTI' | 'CEN' | … } }. Después recoloca los onces guardados según el rol.
+import { ROLE_KEYS, placeXI } from './roles.js';
+import { FORMATIONS } from './manual.js';
+export function loadRoles(file = new URL('./roles.json', import.meta.url)) { return loadEstados(file); }
+export function applyRoles(manual, patch) {
+  let n = 0;
+  for (const [id, role] of Object.entries(patch?.roles || {})) {
+    const p = manual?.players?.find(x => x.id === String(id));
+    if (p && ROLE_KEYS.includes(role) && p.role !== role) { p.role = role; n++; }
+  }
+  return n;
+}
+// Vuelve a colocar cada once guardado según los roles de sus jugadores (y pone su formación)
+export function relayoutLineups(manual) {
+  let n = 0;
+  const byId = Object.fromEntries((manual?.players || []).map(p => [p.id, p]));
+  for (const t of manual?.teams || []) {
+    const ps = (t.lineup?.players || []).map(s => byId[s.id]).filter(Boolean);
+    if (ps.length !== 11) continue;
+    const r = placeXI(ps);
+    t.lineup = { players: r.players.map(({ id, x, y }) => ({ id, x, y })) };
+    if (FORMATIONS.includes(r.formation)) t.formation = r.formation;
+    n++;
+  }
+  return n;
+}
