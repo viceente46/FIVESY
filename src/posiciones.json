@@ -1,5 +1,21 @@
 {
- "id": "2026-12-11-pos-giuliano",
+ "id": "2026-12-11-pos-giuliano-guler-diomande",
  "nota": "Cambios de posición. Se aplican una sola vez al arrancar; después manda el panel.",
- "pos": [{ "id": "323935", "name": "Giuliano Simeone Baldini", "pos": "DEL" }]
+ "pos": [
+  {
+   "id": "323935",
+   "name": "Giuliano Simeone Baldini",
+   "pos": "DEL"
+  },
+  {
+   "id": "291964",
+   "name": "A. Güler",
+   "pos": "DEL"
+  },
+  {
+   "id": "513776",
+   "name": "Y. Diomande",
+   "pos": "DEL"
+  }
+ ]
 }
