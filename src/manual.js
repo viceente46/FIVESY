@@ -3,13 +3,14 @@ import fs from 'node:fs';
 import { DATA, CACHE } from './config.js';
 import { readJson, writeJson } from './store.js';
 import { standings } from './table.js';
+import { ROLE_KEYS } from './roles.js';
 
 // Datos manuales: lo que el administrador escribe y coloca a mano en el panel.
 // Cuando existe data/manual.json, la web usa estos datos en lugar de los de la API.
 export const MANUAL = path.join(DATA, 'manual.json');
 export const POS = ['POR', 'DEF', 'MED', 'DEL'];
 export const STATUS = ['ok', 'duda', 'baja'];
-export const FORMATIONS = ['4-3-3', '4-4-2', '3-5-2', '5-3-2', '4-5-1', '3-4-3'];
+export const FORMATIONS = ['4-3-3', '4-4-2', '4-2-3-1', '3-5-2', '5-3-2', '4-5-1', '3-4-3'];
 
 const ROW_Y = { POR: 90, DEF: 70, MED: 45, DEL: 18 };
 const coord = v => Math.round(Math.max(0, Math.min(100, Number(v))) * 10) / 10;
@@ -94,6 +95,7 @@ export function validateManual(input) {
       team,
       name,
       pos: POS.includes(p.pos) ? p.pos : 'MED',
+      ...(ROLE_KEYS.includes(p.role) ? { role: p.role } : {}),
       pct: intIn(p.pct, 0, 100, 0),
       status: STATUS.includes(p.status) ? p.status : 'ok',
       photo
@@ -175,7 +177,7 @@ export function manualToLiga(m) {
   const teams = m.teams.map(t => {
     const players = m.players
       .filter(p => p.team === t.id)
-      .map(p => [p.name, p.pos, 0, 0, 0, 0, p.status, p.photo, p.id, p.pct, p.card || null]);
+      .map(p => [p.name, p.pos, 0, 0, 0, 0, p.status, p.photo, p.id, p.pct, p.card || null, p.role || null]);
     const next = upcoming
       .filter(x => x.home === t.id || x.away === t.id)
       .slice(0, 3)

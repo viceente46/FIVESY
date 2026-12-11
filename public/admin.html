@@ -354,6 +354,9 @@ function avatar(p, cls = '') {
   return `<span class="av ${cls}" style="background:hsl(${hash(p.name) % 360} 42% 38%)">${esc(ini)}</span>`;
 }
 const teamSelect = () => `<select id="teamsel" aria-label="Equipo">${D().teams.map(t => `<option value="${t.id}"${t.id === S.team ? ' selected' : ''}>${esc(t.name)}</option>`).join('')}</select>`;
+const ROLEN = { POR: 'Portero', LTI: 'Lateral izq.', CEN: 'Central', LTD: 'Lateral der.', MCD: 'Mediocentro def. (MCD)', MC: 'Mediocentro (MC)', MCO: 'Mediapunta (MCO)', EXI: 'Extremo izq.', EXD: 'Extremo der.', DC: 'Delantero centro' };
+const DEFROLE = { POR: 'POR', DEF: 'CEN', MED: 'MC', DEL: 'DC' };
+const roleSelect = (p, attrs) => `<select ${attrs}>${Object.keys(ROLEN).map(k => `<option value="${k}"${k === (p.role || DEFROLE[p.pos]) ? ' selected' : ''}>${ROLEN[k]}</option>`).join('')}</select>`;
 const posSelect = (val, attrs) => `<select ${attrs}>${POS.map(k => `<option value="${k}"${k === val ? ' selected' : ''}>${POSN[k]}</option>`).join('')}</select>`;
 const statusSelect = (val, attrs) => `<select ${attrs}>${Object.keys(STAT).map(k => `<option value="${k}"${k === val ? ' selected' : ''}>${STAT[k]}</option>`).join('')}</select>`;
 const banner = () => (S.err ? `<div class="notice bad" role="alert">${esc(S.err)}</div>` : '') + (S.info ? `<div class="notice good" role="status">${esc(S.info)}</div>` : '');
@@ -438,6 +441,7 @@ function renderSquad() {
     <td>${avatar(p, 'sm')}</td>
     <td><input type="text" value="${esc(p.name)}" maxlength="60" data-ent="player" data-id="${p.id}" data-f="name" aria-label="Nombre"></td>
     <td>${posSelect(p.pos, `data-ent="player" data-id="${p.id}" data-f="pos" aria-label="Posición"`)}</td>
+    <td>${roleSelect(p, `data-ent="player" data-id="${p.id}" data-f="role" aria-label="Rol en el campo"`)}</td>
     <td>${statusSelect(p.status, `data-ent="player" data-id="${p.id}" data-f="status" aria-label="Estado"`)}</td>
     <td><div class="pc"><input type="range" min="0" max="100" value="${p.pct}" data-pctr="${p.id}" aria-label="Porcentaje de ${esc(p.name)}"><input type="number" min="0" max="100" value="${p.pct}" data-pct="${p.id}" aria-label="Porcentaje"><span>%</span></div></td>
     <td><select data-ent="player" data-id="${p.id}" data-f="team" aria-label="Equipo">${D().teams.map(x => `<option value="${x.id}"${x.id === p.team ? ' selected' : ''}>${esc(x.name)}</option>`).join('')}</select></td>
@@ -457,8 +461,8 @@ function renderSquad() {
         <label class="f" for="np-pct">Porcentaje<input type="number" id="np-pct" min="0" max="100" value="60"></label>
         <button class="btn primary" type="button" data-act="add-player">Añadir</button>
       </div></div>
-    <div class="card scrollx"><table class="tbl"><thead><tr><th></th><th>Nombre</th><th>Posición</th><th>Estado</th><th>Porcentaje</th><th>Equipo</th><th></th></tr></thead>
-      <tbody>${rows || '<tr><td colspan="7" class="hint">Este equipo no tiene jugadores. Añádelos arriba.</td></tr>'}</tbody></table></div>`;
+    <div class="card scrollx"><table class="tbl"><thead><tr><th></th><th>Nombre</th><th>Posición</th><th>Rol en el campo</th><th>Estado</th><th>Porcentaje</th><th>Equipo</th><th></th></tr></thead>
+      <tbody>${rows || '<tr><td colspan="8" class="hint">Este equipo no tiene jugadores. Añádelos arriba.</td></tr>'}</tbody></table></div>`;
 }
 
 /* ---------- Pestaña: Equipos ---------- */
