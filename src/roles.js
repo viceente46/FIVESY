@@ -22,13 +22,14 @@ export const posOfRole = r => ROLES[r]?.pos || 'MED';
 export function roleFromCoord(pos, x, y) {
   if (pos === 'POR') return 'POR';
   const left = x <= 27, right = x >= 73;
-  if (pos === 'DEF') return left ? 'LTI' : right ? 'LTD' : 'CEN';
-  if (y >= 60 && (left || right)) return left ? 'LTI' : 'LTD'; // carrilero
-  if (left && y <= 36) return 'EXI';
-  if (right && y <= 36) return 'EXD';
+  if (y >= 50 && (left || right)) return left ? 'LTI' : 'LTD'; // laterales y carrileros
+  if (pos === 'DEF' && y >= 60) return 'CEN';
   if (left || right) return left ? 'EXI' : 'EXD';
-  if (pos === 'DEL') return y > 26 ? 'MCO' : 'DC';
-  return y >= 50 ? 'MCD' : y >= 38 ? 'MC' : 'MCO';
+  // Por el centro manda dónde está colocado (un defensa adelantado juega de medio; un medio muy arriba, de delantero)
+  if (y >= 50) return 'MCD';
+  if (y >= 38) return 'MC';
+  if (y >= 24) return 'MCO';
+  return 'DC';
 }
 
 // Reparte n jugadores de una misma línea a lo ancho dentro de [a, b]

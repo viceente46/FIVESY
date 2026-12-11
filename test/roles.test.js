@@ -71,3 +71,12 @@ test('/equipos lleva los datos de los 20 equipos y /equipos.js no lo captura la 
   assert.equal(renderPage('/equipos.js', m), null);
   assert.equal(renderPage('/equipo/barcelona', m).status, 200);
 });
+test('la web respeta el once colocado a mano y etiqueta el rol según el sitio', () => {
+  const m = structuredClone(man); applyRoles(m, loadRoles());
+  const t = m.teams[0], first = t.lineup.players[1];
+  first.x = 50; first.y = 33; // lo arrastran a la mediapunta desde el panel
+  const r = renderPage('/equipos', m);
+  const json = JSON.parse(r.body.match(/id="eq-data">([\s\S]*?)<\/script>/)[1]);
+  const mov = json.teams[0].xi.find(p => p.id === first.id);
+  assert.equal(mov.x, 50); assert.equal(mov.y, 33); assert.equal(mov.role, 'MCO');
+});

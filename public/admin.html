@@ -262,6 +262,7 @@ function ensureState() {
   if (!S.team || !team(S.team)) S.team = D().teams[0] ? D().teams[0].id : null;
 }
 
+let RM = null; import('/roles.js').then(m => { RM = m; }).catch(() => {});
 // La alineación es una lista de hasta 11 jugadores con posición libre en el campo
 // (x, y en %: x 0 izquierda, y 0 ataque arriba, y 100 portería propia abajo)
 const XR = [10, 90], YR = [7, 93];
@@ -302,6 +303,15 @@ function dropOn(t, id, occId) {
   if (me) { [me.x, o.x] = [o.x, me.x]; [me.y, o.y] = [o.y, me.y]; } else o.id = id;
 }
 // Reordena a los jugadores colocados según el sistema elegido (porteros, defensas, medios y delanteros por filas)
+// Con roles: recoloca el once según el rol de cada jugador (lateral a la banda, central en medio, extremo arriba…)
+function layoutByRole(t) {
+  if (!RM) return false;
+  const ps = lineupOf(t).map(q => player(q.id)).filter(Boolean);
+  if (ps.length !== 11) return false;
+  const r = RM.placeXI(ps);
+  t.lineup = { players: r.players.map(({ id, x, y }) => ({ id, x, y })) };
+  return true;
+}
 function layout(t) {
   const slots = formSlots(t.formation);
   lineupOf(t).map(q => ({ q, p: player(q.id) }))
@@ -309,6 +319,10 @@ function layout(t) {
     .forEach((o, i) => { o.q.x = slots[i].x; o.q.y = slots[i].y; });
 }
 function autofill(t) {
+  if (RM) {
+    const xi = RM.bestXI(teamPlayers(t.id).map(p => ({ ...p })), t.formation, p => p.status === 'baja');
+    if (xi.length === 11) { t.lineup = { players: RM.placeXI(xi).players.map(({ id, x, y }) => ({ id, x, y })) }; return; }
+  }
   const slots = formSlots(t.formation);
   const pool = teamPlayers(t.id).filter(p => p.status !== 'baja').sort((a, b) => b.pct - a.pct);
   const used = new Set();
@@ -904,6 +918,7 @@ document.addEventListener('change', e => {
   else if (f === 'name' || f === 'code') { const v = el.value.trim(); if (!v) { render(); return; } obj[f] = f === 'code' ? v.toUpperCase().slice(0, 4) : v.slice(0, 60); }
   else obj[f] = el.value;
   if (ent === 'player' && f === 'status') { if (obj.status === 'baja') obj.pct = 0; }
+  if (ent === 'player' && f === 'role') { const t = team(obj.team); if (t && lineupOf(t).some(q => q.id === obj.id)) layoutByRole(t); }
   // Solo se redibuja al elegir en un desplegable: si se redibujara al salir de un campo de texto, se perdería el clic en el botón siguiente
   touch(); if (el.tagName === 'SELECT') render();
 });
