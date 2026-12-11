@@ -59,3 +59,14 @@
 .eq-view.swap > * { animation: eq-fade .35s ease both; }
 @keyframes eq-fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .eq-view.swap > * { animation: none; } }
+
+/* Edición de posiciones (solo con la clave de administración) */
+.eq-edit { margin: 0 0 14px; padding: 12px 14px; border: 1px dashed var(--line); border-radius: 12px; display: flex; flex-direction: column; gap: 8px; }
+.eq-edit.on { border: 2px solid #27d780; background: rgba(39,215,128,.08); }
+.eq-edit p { margin: 0; font-size: .85rem; color: var(--muted); }
+.eq-btns { display: flex; flex-wrap: wrap; gap: 8px; } .eq-login { display: flex; gap: 8px; } .eq-login input { flex: 1; min-width: 0; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--fg); font: inherit; }
+.eb { padding: 8px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); font: 600 .85rem var(--font-body); cursor: pointer; }
+.eb.pri { background: #1fbf6e; border-color: #1fbf6e; color: #04210f; }
+.eq-msg.bad { color: var(--bad); } .eq-msg:empty { display: none; }
+.campo.editing .jug { cursor: grab; touch-action: none; user-select: none; }
+.campo.editing .jug.drag { cursor: grabbing; z-index: 5; } .campo.editing .jug.drag .face { transform: scale(1.25); box-shadow: 0 10px 24px rgba(0,0,0,.5); }
