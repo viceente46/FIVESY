@@ -24,7 +24,7 @@ import { db as appDb } from './db.js';
 import { api, callsLeft } from './api.js';
 import { mirrorPanelFile, patchDone, markPatch } from './db.js';
 import { loadEstados, applyEstados, activeSanciones, loadPosiciones, applyPosiciones, loadRoles, applyRoles, relayoutLineups } from './estados.js';
-import { loadManual, saveManual, validateManual, seedFromApi, manualToLiga, listBackups, makeBackup, restoreBackup, MANUAL } from './manual.js';
+import { loadManual, cleanLineup, saveManual, validateManual, seedFromApi, manualToLiga, listBackups, makeBackup, restoreBackup, MANUAL } from './manual.js';
 
 const PUBLIC = path.join(ROOT, 'public');
 const LIGA = path.join(DATA, 'liga.json');
@@ -300,6 +300,24 @@ const server = http.createServer(async (req, res) => {
       saveManual(doc); keep('manual.json');
       syncMatches(doc);
       return send(res, 200, { ok: true, updatedAt: doc.updatedAt });
+    }
+
+    // Guarda el once de un equipo tal y como se ha colocado en la pestaña Equipos
+    if (url.pathname === '/api/admin/lineup' && req.method === 'PUT') {
+      if (!isAdmin(req)) return send(res, 401, { error: 'No autorizado' });
+      try {
+        const body = await readBody(req, 20_000);
+        const cur = loadManual();
+        const t = cur?.teams.find(x => x.id === String(body.teamId));
+        if (!t) return send(res, 404, { error: 'Equipo no encontrado' });
+        const owner = Object.fromEntries(cur.players.map(p => [p.id, p.team]));
+        const L = cleanLineup({ players: body.players }, t.id, owner);
+        if (!L || L.players.length !== 11) return send(res, 400, { error: 'El once debe tener 11 jugadores de este equipo' });
+        t.lineup = L;
+        const doc = validateManual(cur);
+        makeBackup(); saveManual(doc); keep('manual.json');
+        return send(res, 200, { ok: true, updatedAt: doc.updatedAt });
+      } catch (e) { return send(res, 400, { error: e.message }); }
     }
 
     if (url.pathname === '/api/admin/backups' && req.method === 'GET') {
