@@ -913,6 +913,13 @@ document.addEventListener('change', e => {
       obj.gh = null; obj.ga = null;
       document.querySelectorAll(`[data-ent="match"][data-id="${id}"][data-f="gh"],[data-ent="match"][data-id="${id}"][data-f="ga"]`).forEach(i => { i.value = ''; });
     } else obj[f] = Math.max(0, Math.min(30, Math.round(Number(el.value))));
+    // El resultado se manda aparte y de inmediato: así no se pierde si el servidor actualizó datos mientras el panel estaba abierto
+    if (ent === 'match' && ((Number.isInteger(obj.gh) && Number.isInteger(obj.ga)) || (obj.gh === null && obj.ga === null))) {
+      call('PUT', '/api/admin/match-result', { id: obj.id, gh: obj.gh, ga: obj.ga })
+        .then(r => { S.doc.updatedAt = r.updatedAt; S.save = 'saved'; S.saveMsg = ''; clearTimeout(timer); paintSave(); })
+        .catch(e => { S.save = 'error'; S.saveMsg = e.message; paintSave(); });
+      return;
+    }
   }
   else if (f === 'rank') obj.rank = Math.max(1, Math.min(60, Math.round(Number(el.value)) || 10));
   else if (f === 'name' || f === 'code') { const v = el.value.trim(); if (!v) { render(); return; } obj[f] = f === 'code' ? v.toUpperCase().slice(0, 4) : v.slice(0, 60); }

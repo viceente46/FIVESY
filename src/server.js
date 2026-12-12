@@ -302,6 +302,28 @@ const server = http.createServer(async (req, res) => {
       return send(res, 200, { ok: true, updatedAt: doc.updatedAt });
     }
 
+    // Resultado de un partido: se guarda solo ese dato, sin depender de que el panel tenga la última versión
+    if (url.pathname === '/api/admin/match-result' && req.method === 'PUT') {
+      if (!isAdmin(req)) return send(res, 401, { error: 'No autorizado' });
+      let doc;
+      try {
+        const body = await readBody(req, 2_000);
+        const cur = loadManual();
+        const m = cur?.matches.find(x => String(x.id) === String(body.id));
+        if (!m) return send(res, 404, { error: 'Partido no encontrado' });
+        const clear = body.gh === null || body.gh === '' || body.ga === null || body.ga === '';
+        if (clear) { m.gh = null; m.ga = null; }
+        else {
+          const gh = Number(body.gh), ga = Number(body.ga);
+          if (![gh, ga].every(v => Number.isInteger(v) && v >= 0 && v <= 30)) return send(res, 400, { error: 'Goles no válidos (0 a 30)' });
+          m.gh = gh; m.ga = ga;
+        }
+        doc = validateManual(cur);
+      } catch (e) { return send(res, 400, { error: e.message }); }
+      makeBackup(); saveManual(doc); keep('manual.json'); syncMatches(doc);
+      return send(res, 200, { ok: true, updatedAt: doc.updatedAt });
+    }
+
     if (url.pathname === '/api/admin/backups' && req.method === 'GET') {
       if (!isAdmin(req)) return send(res, 401, { error: 'No autorizado' });
       return send(res, 200, { backups: listBackups() });
