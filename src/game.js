@@ -2,7 +2,7 @@ import crypto from 'node:crypto';
 import { db, tx } from './db.js';
 import { track, cleanSrc } from './analytics.js';
 import { loadManual } from './manual.js';
-import { scoreClubMatch, lineupErrors, lineupPoints, lineupPointsV2, coinsFromPoints, maxForRound, maxForRoundV2, maxForRoundCopa, actualResult, BOOSTS, STARTER_COINS } from './scoring.js';
+import { scoreClubMatch, lineupErrors, lineupPoints, lineupPointsV2, coinsFromPoints, maxForRound, maxForRoundV2, maxForRoundCopa, QUALIFY_MAX, actualResult, BOOSTS, STARTER_COINS } from './scoring.js';
 import { pairings, duelOutcome, DUEL_BYE } from './duels.js';
 import { loadCopa, copaMatchId, COPA_BASE, isCopaRound, copaFile, passOf } from './copa.js';
 import { readJson, writeJson } from './store.js';
@@ -254,9 +254,15 @@ export function savePrediction(userId, { matchId, teamId, pick, lineup, qualify 
     }
     if (qualify !== undefined) {
       if (!isCopaRound(m.round)) fail(400, 'Solo en la Copa se elige quién pasa de ronda');
-      if (!['home', 'away'].includes(qualify)) fail(400, 'Quién pasa debe ser «home» o «away»');
+      if (qualify !== null && !['home', 'away'].includes(qualify)) fail(400, 'Quién pasa debe ser «home» o «away»');
+      if (qualify === null) db.prepare('DELETE FROM qualify_picks WHERE user_id=? AND match_id=?').run(userId, matchId);
+      else {
+        const has = db.prepare('SELECT 1 FROM qualify_picks WHERE user_id=? AND match_id=?').get(userId, matchId);
+        const used = db.prepare('SELECT COUNT(*) n FROM qualify_picks q JOIN matches x ON x.id=q.match_id WHERE q.user_id=? AND x.round=?').get(userId, m.round).n;
+        if (!has && used >= QUALIFY_MAX) fail(409, `Solo puedes apostar por quién pasa en ${QUALIFY_MAX} partidos por ronda. Quita una apuesta para cambiarla.`);
       db.prepare(`INSERT INTO qualify_picks (user_id, match_id, side, updated_at) VALUES (?,?,?,?)
         ON CONFLICT(user_id, match_id) DO UPDATE SET side=excluded.side, updated_at=excluded.updated_at`).run(userId, matchId, qualify, nowIso());
+      }
     }
     if (lineup !== undefined) {
       if (![m.home, m.away].includes(String(teamId))) fail(400, 'Ese equipo no juega este partido');
@@ -547,7 +553,7 @@ export function roundView(userId, leagueId, round) {
   const entries = out.flatMap(x => x.clubs.map(c => ({ ok: !!(x.pick && c.lineup) })));
   const at = closeAt(userId, round, leagueId);
   const close = { liga: !isCopaRound(round), at, closed: at ? deps.now() >= new Date(at) : false, done: entries.filter(e => e.ok).length, total: entries.length, byRound: closeByRound() };
-  return { close, wallet: rules === 'v2' ? wallet(userId, leagueId) : null, round: Number(round), comp: isCopaRound(round) ? 'copa' : 'liga', label: isCopaRound(round) ? (deps.copa()?.rounds?.[String(Number(round) - COPA_BASE)] || null) : null, rules, captain: cap, resting, clubsPlaying, maxPoints: rules === 'v2' ? (isCopaRound(round) ? maxForRoundCopa(clubsPlaying) : maxForRoundV2(clubsPlaying)) : maxForRound(clubsPlaying), matches: out };
+  return { close, wallet: rules === 'v2' ? wallet(userId, leagueId) : null, round: Number(round), comp: isCopaRound(round) ? 'copa' : 'liga', label: isCopaRound(round) ? (deps.copa()?.rounds?.[String(Number(round) - COPA_BASE)] || null) : null, rules, captain: cap, qualifyUsed: isCopaRound(round) ? db.prepare('SELECT COUNT(*) n FROM qualify_picks q JOIN matches x ON x.id=q.match_id WHERE q.user_id=? AND x.round=?').get(userId, Number(round)).n : 0, qualifyMax: QUALIFY_MAX, resting, clubsPlaying, maxPoints: rules === 'v2' ? (isCopaRound(round) ? maxForRoundCopa(clubsPlaying) : maxForRoundV2(clubsPlaying)) : maxForRound(clubsPlaying), matches: out };
 }
 
 // Onces y pronósticos de todos los miembros en una jornada. Solo se enseña lo que ya está cerrado para cada uno
