@@ -72,6 +72,10 @@ export const BOOSTS = {
 // opts: { rules: 'v1'|'v2', penalty, captain: boolean, rarity: { share, voters } }
 // Copa: acertar quién pasa de ronda (también con prórroga o penaltis)
 export const QUALIFY_POINTS = 5;
+// Fallar quién pasa resta puntos (solo si se había elegido a alguien; sin elección no suma ni resta)
+export const QUALIFY_PENALTY = 10;
+// Solo se puede apostar por quién pasa en este número de partidos por ronda de Copa
+export const QUALIFY_MAX = 2;
 
 export function scoreClubMatch({ pick, lineup, official, gh, ga }, { rules = 'v1', penalty = false, captain = false, rarity = null, qualify = null, boosts = [] } = {}) {
   const actual = actualResult(gh, ga);
@@ -84,7 +88,7 @@ export function scoreClubMatch({ pick, lineup, official, gh, ga }, { rules = 'v1
     const pen = !v2 && penalty ? lineupPenalty(errors) : 0;
     lineupPart = { errors, hits: 11 - errors, points: v2 ? lineupPointsV2(errors) : lineupPoints(errors), penalty: pen };
   }
-  const qual = v2 && qualify && qualify.actual ? { pick: qualify.pick || null, actual: qualify.actual, points: qualify.pick === qualify.actual ? QUALIFY_POINTS : 0 } : null;
+  const qual = v2 && qualify && qualify.actual ? { pick: qualify.pick || null, actual: qualify.actual, points: qualify.pick === qualify.actual ? QUALIFY_POINTS : qualify.pick ? -QUALIFY_PENALTY : 0 } : null;
   const shield = v2 && boosts.includes('shield') && pick && actual && result.points === 0 ? BOOSTS.shield.consolation : 0;
   const base = result.points + bonus + shield + (qual ? qual.points : 0) + (lineupPart ? lineupPart.points + lineupPart.penalty : 0);
   const mult = v2 && captain ? V2.captainMultiplier : 1;
@@ -97,7 +101,7 @@ export const maxForRound = clubsPlaying => clubsPlaying * (RESULT_POINTS + LINEU
 
 // Máximo v2 de una jornada (sin contar el bonus por rareza): 10 + 16 por club y un capitán que duplica uno.
 // Copa: como la Liga más 5 por acertar quién pasa
-export const maxForRoundCopa = clubsPlaying => (clubsPlaying ? (RESULT_POINTS + 11 + V2.bonus11 + QUALIFY_POINTS) * (clubsPlaying + 1) : 0);
+export const maxForRoundCopa = clubsPlaying => (clubsPlaying ? (RESULT_POINTS + 11 + V2.bonus11) * (clubsPlaying + 1) + QUALIFY_POINTS * (Math.min(QUALIFY_MAX, clubsPlaying) + 1) : 0);
 export const maxForRoundV2 = clubsPlaying => (clubsPlaying ? (RESULT_POINTS + 11 + V2.bonus11) * (clubsPlaying + 1) : 0);
 
 // Monedas virtuales (apartado 5.1): 1 moneda por cada 10 puntos; el resto se conserva.

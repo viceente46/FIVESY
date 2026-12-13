@@ -24,7 +24,8 @@ test('puntos por acertar quién pasa, solo con reglas v2', () => {
   const s = scoreClubMatch({ pick: 'X', lineup: off, official: off, gh: 1, ga: 1 }, { rules: 'v2', qualify: { pick: 'away', actual: 'away' } });
   assert.equal(s.qualify.points, QUALIFY_POINTS);
   assert.equal(s.total, 10 + 16 + 5);
-  assert.equal(scoreClubMatch({ pick: 'X', lineup: off, official: off, gh: 1, ga: 1 }, { rules: 'v2', qualify: { pick: 'home', actual: 'away' } }).total, 26);
+  assert.equal(scoreClubMatch({ pick: 'X', lineup: off, official: off, gh: 1, ga: 1 }, { rules: 'v2', qualify: { pick: 'home', actual: 'away' } }).total, 16); // fallar quién pasa: -10
+  assert.equal(scoreClubMatch({ pick: 'X', lineup: off, official: off, gh: 1, ga: 1 }, { rules: 'v2', qualify: { pick: null, actual: 'away' } }).total, 26); // sin elegir: ni suma ni resta
   assert.equal(scoreClubMatch({ pick: 'X', lineup: off, official: off, gh: 1, ga: 1 }, { rules: 'v2', qualify: { pick: 'away', actual: null } }).qualify, null); // pase aún sin decidir
   assert.equal(scoreClubMatch({ pick: 'X', lineup: off, official: off, gh: 1, ga: 1 }, { rules: 'v1', qualify: { pick: 'away', actual: 'away' } }).total, 14);
   assert.equal(maxForRoundCopa(2), 31 * 3);
@@ -68,9 +69,9 @@ test('flujo de Copa: empate a los 90, pasa el visitante por penaltis, eliminado 
   v = game.roundView(ana, lg.id, 102);
   assert.equal(v.matches[0].pass, 'away');
   assert.equal(v.matches[0].clubs[0].scored.total, 10 + 16 + 5);
-  assert.equal(game.roundView(bea, lg.id, 102).matches[0].clubs[0].scored.total, 0 + 16); // Bea falla resultado y pase
+  assert.equal(game.roundView(bea, lg.id, 102).matches[0].clubs[0].scored.total, 0 + 16 - 10); // Bea falla resultado y pase: -10
   // Ranking por competición
-  assert.deepEqual(game.leagueRanking(ana, lg.id, {}, 'copa').map(r => [r.name, r.points]), [['Ana', 31], ['Bea', 16]]);
+  assert.deepEqual(game.leagueRanking(ana, lg.id, {}, 'copa').map(r => [r.name, r.points]), [['Ana', 31], ['Bea', 6]]);
   assert.deepEqual(game.leagueRanking(ana, lg.id, {}, 'liga').map(r => r.points), [0, 0]);
   assert.equal(game.leagueRanking(ana, lg.id)[0].points, 31);
   // El Club 2 todavía no ha jugado: en espera; el 1 sigue vivo
@@ -81,4 +82,24 @@ test('flujo de Copa: empate a los 90, pasa el visitante por penaltis, eliminado 
   game.setCopaResult('copa2-9102-2', 3, 0);
   // En la ronda siguiente: el Club 2 está eliminado, el resto espera su turno
   assert.deepEqual(game.roundView(ana, lg.id, 103).resting.map(c => [c.id, c.status]), [['1', 'espera'], ['2', 'eliminado'], ['3', 'espera'], ['4', 'espera'], ['5', 'espera']]);
+});
+
+test('apuesta de pase: solo 2 por ronda, se puede quitar y mover', () => {
+  copa.teams.push({ id: '9103', name: 'Rival C' });
+  copa.matches.push({ round: 3, home: '9101', away: '1', date: '2026-12-15T20:00:00Z' }, { round: 3, home: '9102', away: '2', date: '2026-12-15T20:00:00Z' }, { round: 3, home: '9103', away: '3', date: '2026-12-15T20:00:00Z' });
+  clock = new Date('2026-12-09T09:00:00Z');
+  game.syncMatches(doc);
+  const u = game.register({ email: 'c@x.com', name: 'Cris', password: 'secreto123' }).user.id;
+  const lg = game.createLeague(u, { name: 'Apuestas', clubs: ['1', '2', '3', '4', '5'] });
+  const [a, b, c] = ['copa3-9101-1', 'copa3-9102-2', 'copa3-9103-3'];
+  game.savePrediction(u, { matchId: a, qualify: 'home' });
+  game.savePrediction(u, { matchId: b, qualify: 'away' });
+  assert.equal(game.roundView(u, lg.id, 103).qualifyUsed, 2);
+  assert.equal(game.roundView(u, lg.id, 103).qualifyMax, 2);
+  assert.throws(() => game.savePrediction(u, { matchId: c, qualify: 'home' }), { status: 409 }); // la tercera no cabe
+  game.savePrediction(u, { matchId: a, qualify: 'away' }); // cambiar de lado una ya hecha sí se puede
+  game.savePrediction(u, { matchId: a, qualify: null }); // quitarla libera la apuesta
+  assert.equal(game.roundView(u, lg.id, 103).qualifyUsed, 1);
+  game.savePrediction(u, { matchId: c, qualify: 'home' });
+  assert.equal(game.roundView(u, lg.id, 103).qualifyUsed, 2);
 });

@@ -265,7 +265,7 @@ const RULES_V2 = `<ul><li><b>Resultado 1/X/2:</b> 10 puntos si aciertas (se cuen
 <li><b>Rareza:</b> +5 si aciertas un resultado que acertó menos del 25% de los votantes (mínimo 5 votantes).</li>
 <li><b>Capitán:</b> eliges un club por jornada y todo lo que puntúa en su partido cuenta ×2. Se puede cambiar hasta que empiece su partido.</li>
 <li><b>Duelos:</b> cada jornada te enfrentas a otro miembro de la liga. Gana quien sume más puntos: 3 por victoria, 1 por empate, 1 si descansas.</li>
-<li><b>Copa del Rey:</b> competición aparte, con su ranking. Solo puntúan tus clubes que juegan esa ronda; los que aún no entran o han caído descansan. El 1/X/2 es el resultado a los <b>90 minutos</b>: si hay empate es «X». Además eliges <b>quién pasa de ronda</b> (+5): cuenta lo que pase en la prórroga y los penaltis.</li>
+<li><b>Copa del Rey:</b> competición aparte, con su ranking. Solo puntúan tus clubes que juegan esa ronda; los que aún no entran o han caído descansan. El 1/X/2 es el resultado a los <b>90 minutos</b>: si hay empate es «X». Además eliges <b>quién pasa de ronda</b> (+5 si aciertas, −10 si fallas; si no eliges, 0): cuenta lo que pase en la prórroga y los penaltis.</li>
 <li><b>Fives:</b> la moneda de Fivesy. Empiezas con 10 en cada liga y ganas 1 por cada 10 puntos (virtuales, sin valor real).</li>
 <li><b>🛡️ Escudo (10 Fives):</b> si fallas el 1/X/2 de ese partido, te llevas 4 puntos de consolación.</li>
 <li><b>🚀 Turbo (20 Fives):</b> +50 % sobre lo que puntúe ese club en ese partido (también sobre el capitán). Solo uno por jornada.</li>
@@ -336,13 +336,13 @@ ${walletBar(d.wallet)}
 ${closeBar(d.close)}
 <p class="summary"><span>Juegan <b>${d.clubsPlaying}</b> de tus 5 clubes</span><span>Máximo <b>${d.maxPoints}</b> puntos${d.rules === 'v2' ? ' (sin rareza)' : ''}</span></p>
 ${d.rules === 'v2' && d.clubsPlaying ? `<p class="sub capnote">${d.captain ? `Capitán: <b>${esc(teamName(d.captain))}</b> (puntos ×2)` : 'Elige un capitán con el botón «C»: sus puntos valen doble.'}</p>` : ''}
-${copa ? '<p class="sub capnote">Partido único. El 1/X/2 cuenta a los 90 minutos; si hay prórroga o penaltis, no cambia el 1/X/2 pero sí quién pasa (+5 si lo aciertas).</p>' : ''}
+${copa ? '<p class="sub capnote">Partido único. El 1/X/2 cuenta a los 90 minutos; si hay prórroga o penaltis, no cambia el 1/X/2 pero sí quién pasa (+5 si lo aciertas, −10 si fallas).</p>' : ''}
 ${cards || '<div class="panel"><p class="sub" style="margin:0">Ninguno de tus clubes juega en esta ronda.</p></div>'}
 ${cards ? resting : ''}`;
   startCountdown();
 }
 
-const breakdown = s => [s.live ? 'Resultado pendiente' : `Resultado ${s.result.points}`, s.bonus ? `Rareza +${s.bonus}` : '', s.shield ? `🛡️ Escudo +${s.shield}` : '', s.qualify ? `Pase de ronda +${s.qualify.points}` : '', s.lineup ? `Once ${s.lineup.points} (${s.lineup.hits}/11)` : '', s.captain ? 'Capitán ×2' : '', s.turbo ? `🚀 Turbo +${s.turbo}` : ''].filter(Boolean).join(' · ');
+const breakdown = s => [s.live ? 'Resultado pendiente' : `Resultado ${s.result.points}`, s.bonus ? `Rareza +${s.bonus}` : '', s.shield ? `🛡️ Escudo +${s.shield}` : '', s.qualify ? `Pase de ronda ${s.qualify.points > 0 ? '+' : s.qualify.points < 0 ? '−' : ''}${Math.abs(s.qualify.points)}` : '', s.lineup ? `Once ${s.lineup.points} (${s.lineup.hits}/11)` : '', s.captain ? 'Capitán ×2' : '', s.turbo ? `🚀 Turbo +${s.turbo}` : ''].filter(Boolean).join(' · ');
 
 // Once oficial publicado: campo con tus aciertos (verde) y fallos (rojo), cuántos has acertado y los puntos que da
 const ofxClosed = new Set(), ofxMine = new Set(); // ofxMine: claves en las que se ve «Mi once» en vez del oficial
@@ -400,10 +400,13 @@ function matchCard(m, rules) {
       const sel = m.qualifyPick === side;
       let cls = 'pbtn';
       if (m.pass) { if (m.pass === side) cls += ' right'; else if (sel) cls += ' wrong'; }
-      return `<button type="button" class="${cls}" data-act="qualify" data-match="${esc(m.matchId)}" data-side="${side}" aria-pressed="${sel}" ${m.locked ? 'disabled' : ''}><b>${esc(team.name)}</b><small>pasa de ronda</small></button>`;
+      const full = !m.qualifyPick && roundCache.data.qualifyUsed >= roundCache.data.qualifyMax;
+      return `<button type="button" class="${cls}${sel ? ' bet' : ''}${full ? ' full' : ''}" data-act="qualify" data-match="${esc(m.matchId)}" data-side="${side}" aria-pressed="${sel}" ${m.locked ? 'disabled' : ''}><b>${esc(team.name)}</b><small>${full ? '🔒 sin apuestas libres' : sel ? '⚔️ apuesta hecha · toca para quitar' : 'pasa de ronda'}</small></button>`;
     };
     const note = m.pass ? `Pasa: <b>${esc((m.pass === 'home' ? m.home : m.away).name)}</b>` : (m.played ? 'Empate a los 90: pasará el que gane la prórroga o los penaltis' : '');
-    qrow = `<div class="qlabel">¿Quién pasa de ronda? <span class="sub">+5 puntos</span></div><div class="picks two" role="group" aria-label="Quién pasa">${qbtn('home', m.home)}${qbtn('away', m.away)}</div>${note ? `<p class="sub qnote">${note}</p>` : ''}`;
+    const used = roundCache.data.qualifyUsed || 0, max = roundCache.data.qualifyMax || 2;
+    const pips = Array.from({ length: max }, (_, i) => `<i class="pip${i < used ? ' on' : ''}"></i>`).join('');
+    qrow = `<div class="qbet${used >= max ? ' spent' : ''}"><span class="qpips" aria-hidden="true">${pips}</span><span class="qtxt"><b>⚔️ Apuesta de pase</b> <span class="sub">${max - used > 0 ? `Te quedan ${max - used} de ${max} esta ronda` : `Has usado tus ${max} apuestas`} · +5 si aciertas · −10 si fallas</span></span></div><div class="qlabel">¿Quién pasa de ronda? <span class="sub">opcional</span></div><div class="picks two" role="group" aria-label="Quién pasa">${qbtn('home', m.home)}${qbtn('away', m.away)}</div>${note ? `<p class="sub qnote">${note}</p>` : ''}`;
   }
   return `<article class="mcard${m.copa ? ' copa' : ''}"><div class="mtop"><span class="mtitle mt">${crest(m.home.id)}${esc(m.home.name)} – ${crest(m.away.id)}${esc(m.away.name)}</span>${state}</div>
 <div class="mwhen">${m.played ? `<span class="final">${m.score[0]}–${m.score[1]}</span> · ` : ''}${esc(when(m.kickoff, m.played))}</div>
@@ -655,11 +658,15 @@ app.addEventListener('click', async e => {
       st.comp = el.dataset.comp; st.round = null; return route();
     }
     if (act === 'qualify') {
-      await api('/predictions', { method: 'PUT', body: { matchId: el.dataset.match, qualify: el.dataset.side } });
       const mm = roundCache.data.matches.find(x => x.matchId === el.dataset.match);
-      if (mm) mm.qualifyPick = el.dataset.side;
+      const had = !!(mm && mm.qualifyPick), remove = had && mm.qualifyPick === el.dataset.side; // tocar la apuesta hecha la quita
+      if (el.classList.contains('full')) { el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); toast('Solo 2 apuestas por ronda: quita una para cambiarla'); return; }
+      try { await api('/predictions', { method: 'PUT', body: { matchId: el.dataset.match, qualify: remove ? null : el.dataset.side } }); }
+      catch (e) { el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); toast(e.message || 'No se pudo guardar'); return; }
+      if (mm) mm.qualifyPick = remove ? null : el.dataset.side;
+      const d = roundCache.data; d.qualifyUsed = Math.max(0, (d.qualifyUsed || 0) + (remove ? -1 : (had ? 0 : 1)));
       const y = window.scrollY; renderJornada(roundCache.data, roundCache.round); window.scrollTo(0, y);
-      toast('Guardado'); return;
+      toast(remove ? 'Apuesta quitada' : 'Apuesta hecha ⚔️'); return;
     }
     if (act === 'onc-user') { oncCache.user = Number(el.dataset.user); const y = window.scrollY; renderOnces(); window.scrollTo(0, y); return; }
     if (act === 'onc-club') { oncCache.club[el.dataset.match] = el.dataset.team; const y = window.scrollY; renderOnces(); window.scrollTo(0, y); return; }
