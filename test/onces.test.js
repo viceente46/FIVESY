@@ -21,12 +21,15 @@ test('los onces de los demás solo se ven cuando la jornada se ha cerrado', () =
   game.joinLeague(b, { code: lg.code, clubs: ['1', '2', '3', '4', '6'] });
   game.savePrediction(b, { matchId: '1-2', pick: '2' });
   game.savePrediction(b, { matchId: '1-2', teamId: '1', lineup: squad('1') });
+  game.setCaptain(b, lg.id, 1, '1');
 
   let d = game.leagueRoundPicks(a, lg.id, 1); // abierta: no se ve nada de Beto
   const beto = () => d.members.find(m => m.name === 'Beto');
   assert.equal(d.members[0].userId, a);
   assert.ok(beto().matches.every(m => m.hidden && m.pick === undefined && !m.clubs.some(c => c.lineup)));
   assert.equal(JSON.stringify(d).includes(squad('1')[0]), false);
+  assert.equal(beto().captain, null); // el capitán no se filtra antes de empezar
+  assert.equal(beto().captainHidden, true);
 
   clock = new Date('2026-08-15T17:30:00Z'); // empieza la jornada: todo cerrado
   d = game.leagueRoundPicks(a, lg.id, 1);
@@ -35,6 +38,8 @@ test('los onces de los demás solo se ven cuando la jornada se ha cerrado', () =
   assert.equal(m.pick, '2');
   assert.deepEqual(m.clubs.find(c => c.teamId === '1').lineup, squad('1'));
   assert.equal(d.hidden, 0);
+  assert.equal(beto().captain, '1'); // ya empezó: se ve
+  assert.equal(beto().captainHidden, false);
 
   const x = game.register({ email: 'x@x.com', name: 'Extra', password: 'secreto123' }).user.id;
   assert.throws(() => game.leagueRoundPicks(x, lg.id, 1), { status: 403 });

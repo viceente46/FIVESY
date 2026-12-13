@@ -1,0 +1,20 @@
+{
+  "id": "2026-12-13-copa-dieciseisavos",
+  "teams": [
+    { "id": "9118", "name": "Girona FC", "code": "GIR" },
+    { "id": "9121", "name": "CD Mirandés", "code": "MIR" },
+    { "id": "9122", "name": "CF Rayo Majadahonda", "code": "RMJ" },
+    { "id": "9123", "name": "UE Sant Andreu", "code": "SAN" },
+    { "id": "9128", "name": "Granada CF", "code": "GRA" }
+  ],
+  "matches": [
+    { "round": 3, "home": "9118", "away": "542", "date": "2026-12-16T18:00:00Z" },
+    { "round": 3, "home": "9105", "away": "548", "date": "2026-12-16T18:00:00Z" },
+    { "round": 3, "home": "9121", "away": "9004", "date": "2026-12-16T20:00:00Z" },
+    { "round": 3, "home": "9111", "away": "530", "date": "2026-12-16T20:00:00Z" },
+    { "round": 3, "home": "9122", "away": "727", "date": "2026-12-16T20:00:00Z" },
+    { "round": 3, "home": "9123", "away": "532", "date": "2026-12-16T20:00:00Z" },
+    { "round": 3, "home": "9128", "away": "531", "date": "2026-12-17T20:00:00Z" },
+    { "round": 3, "home": "9113", "away": "541", "date": "2026-12-17T20:00:00Z" }
+  ]
+}

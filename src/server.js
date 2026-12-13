@@ -4,6 +4,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { cfg, ROOT, DATA } from './config.js';
 import { readJson, writeJson } from './store.js';
+import { loadCopaPatch, applyCopaPatch, validateCopa, copaFile } from './copa.js';
 import { sync } from './sync.js';
 import { syncCalendar, readStatus, writeStatus, autoHours } from './calendar.js';
 import { syncResults, pendingRounds } from './results.js';
@@ -484,6 +485,18 @@ try {
     }
   }
 } catch (e) { console.error('[roles]', e.message); }
+try {
+  const cp = loadCopaPatch();
+  if (cp?.id && !patchDone(cp.id)) {
+    const raw = readJson(copaFile(), null);
+    if (raw) {
+      const n = applyCopaPatch(raw, cp);
+      const ok = validateCopa(raw); // si algo no cuadra, no se guarda nada
+      if (n) writeJson(copaFile(), ok, true);
+      markPatch(cp.id); console.log(`[copa] ${n} rivales/partidos añadidos (${cp.id})`);
+    }
+  }
+} catch (e) { console.error('[copa]', e.message); }
 try { syncMatches(); } catch (e) { console.error('[juego] no se pudo sincronizar el calendario', e.message); }
 
 server.listen(cfg.port, () => {
