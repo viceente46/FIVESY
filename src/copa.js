@@ -47,3 +47,15 @@ export function loadCopa(file = copaFile()) {
   const raw = readJson(file, null);
   return raw ? validateCopa(raw) : null;
 }
+
+// Parche de una sola vez (src/copa-patch.json): añade rivales y partidos que falten, sin tocar los que ya existen ni sus resultados.
+export const loadCopaPatch = () => readJson(new URL('./copa-patch.json', import.meta.url).pathname, null);
+export function applyCopaPatch(raw, patch) {
+  let n = 0;
+  raw.teams ??= []; raw.matches ??= [];
+  for (const t of patch.teams || []) if (!raw.teams.some(x => String(x.id) === String(t.id))) { raw.teams.push(t); n++; }
+  for (const m of patch.matches || []) {
+    if (!raw.matches.some(x => copaMatchId({ round: x.round, home: String(x.home), away: String(x.away) }) === copaMatchId({ round: m.round, home: String(m.home), away: String(m.away) }))) { raw.matches.push({ gh: null, ga: null, ...m }); n++; }
+  }
+  return n;
+}
