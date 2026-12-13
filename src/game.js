@@ -2,7 +2,7 @@ import crypto from 'node:crypto';
 import { db, tx } from './db.js';
 import { track, cleanSrc } from './analytics.js';
 import { loadManual } from './manual.js';
-import { scoreClubMatch, lineupErrors, lineupPoints, lineupPointsV2, coinsFromPoints, maxForRound, maxForRoundV2, maxForRoundCopa, actualResult, BOOSTS, STARTER_COINS } from './scoring.js';
+import { scoreClubMatch, lineupErrors, lineupPoints, lineupPointsV2, coinsFromPoints, maxForRound, maxForRoundV2, maxForRoundCopa, actualResult, BOOSTS, STARTER_COINS, REFERRAL_COINS, REFERRAL_MAX } from './scoring.js';
 import { pairings, duelOutcome, DUEL_BYE } from './duels.js';
 import { loadCopa, copaMatchId, COPA_BASE, isCopaRound, copaFile, passOf } from './copa.js';
 import { readJson, writeJson } from './store.js';
@@ -197,12 +197,18 @@ export function createLeague(userId, { name, clubs }, { rules = 'v2' } = {}) {
   });
 }
 
-export function joinLeague(userId, { code, clubs }) {
+export function joinLeague(userId, { code, clubs, ref }) {
   const league = db.prepare('SELECT * FROM leagues WHERE code=?').get(String(code || '').trim().toUpperCase());
   if (!league) fail(404, 'Código de liga no válido');
   if (db.prepare('SELECT 1 FROM league_members WHERE league_id=? AND user_id=?').get(league.id, userId)) fail(409, 'Ya estás en esta liga');
   const ids = cleanClubs(clubs);
-  tx(() => addMember(league.id, userId, ids));
+  tx(() => {
+    addMember(league.id, userId, ids);
+    // Invitación: solo vale si quien invita es otro miembro de esa liga
+    const inviter = Number.isInteger(Number(ref)) ? Number(ref) : 0;
+    if (inviter && inviter !== userId && db.prepare('SELECT 1 FROM league_members WHERE league_id=? AND user_id=?').get(league.id, inviter))
+      db.prepare('INSERT OR IGNORE INTO referrals (league_id, inviter_id, invitee_id, created_at) VALUES (?,?,?,?)').run(league.id, inviter, userId, nowIso());
+  });
   return { id: league.id, name: league.name };
 }
 
@@ -388,7 +394,11 @@ export function wallet(userId, leagueId) {
   const starter = v2 ? STARTER_COINS : 0;
   const earned = coinsFromPoints(s.points).earned;
   const spent = spentCoins(leagueId, userId);
-  return { v2, starter, earned, spent, balance: Math.max(0, starter + earned - spent), toNext: 10 - coinsFromPoints(s.points).carry, catalog: BOOSTS };
+  // Amigos invitados que ya han jugado su primera jornada en esta liga (hasta REFERRAL_MAX)
+  const invited = db.prepare('SELECT invitee_id FROM referrals WHERE league_id=? AND inviter_id=? ORDER BY created_at').all(leagueId, userId).map(r => r.invitee_id);
+  const played = v2 ? invited.filter(id => scoreUserInLeague(id, leagueId).entries.length > 0).length : 0;
+  const referral = Math.min(played, REFERRAL_MAX) * REFERRAL_COINS;
+  return { v2, starter, earned, spent, referral, invite: v2 ? { reward: REFERRAL_COINS, invited: invited.length, played, max: REFERRAL_MAX } : null, balance: Math.max(0, starter + earned + referral - spent), toNext: 10 - coinsFromPoints(s.points).carry, catalog: BOOSTS };
 }
 
 function boostTarget(userId, leagueId, { matchId, teamId, kind }) {
