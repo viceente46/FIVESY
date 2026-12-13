@@ -12,7 +12,8 @@ const store = {
 // Enlace de invitación (/jugar?liga=CODIGO): se recuerda el código hasta que la persona entre o cree su cuenta
 try {
   const inv = (new URLSearchParams(location.search).get('liga') || '').trim().toUpperCase();
-  if (/^[A-Z0-9]{4,12}$/.test(inv)) { localStorage.setItem('fl_join', inv); history.replaceState(null, '', location.pathname + location.hash); }
+  const refId = (new URLSearchParams(location.search).get('ref') || '').trim();
+  if (/^[A-Z0-9]{4,12}$/.test(inv)) { localStorage.setItem('fl_join', inv); if (/^\d{1,9}$/.test(refId)) localStorage.setItem('fl_ref', refId); history.replaceState(null, '', location.pathname + location.hash); }
 } catch {}
 let token = store.get('fl_token');
 let me = null, leagues = [], meta = null, squads = null, codes = {}, avatarOpen = false;
@@ -44,7 +45,8 @@ const BOOST_HELP = { shield: 'Si fallas el 1/X/2 de este partido, ganas 4 puntos
 // Cartera: monedas, lo que falta para la siguiente y a qué se puede dedicar
 function walletBar(w) {
   if (!w) return '';
-  return `<div class="wallet" role="status"><img class="coin" src="/fives.svg" alt="" width="34" height="34"><div><b>${w.balance} Fives</b><small>Te faltan ${w.toNext} pts para la siguiente · 🛡️ Escudo ${w.catalog.shield.cost} · 🚀 Turbo ${w.catalog.turbo.cost}</small></div></div>`;
+  const inv = w.invite ? `<small class="winv">Invita a un amigo: <b>+${w.invite.reward} Fives</b> cuando juegue su primera jornada${w.invite.played ? ` · ${w.invite.played}/${w.invite.max} amigos` : ''}</small>` : '';
+  return `<div class="wallet" role="status"><span class="coinwrap" aria-hidden="true"><img class="coin" src="/fives.svg" alt="" width="44" height="44"></span><div><b>${w.balance} Fives</b><small>Te faltan ${w.toNext} pts para la siguiente · 🛡️ Escudo ${w.catalog.shield.cost} · 🚀 Turbo ${w.catalog.turbo.cost}</small>${inv}</div></div>`;
 }
 // Si ha subido el total de monedas ganadas desde la última vez, se celebra
 function celebrate(leagueId, w) {
@@ -71,7 +73,7 @@ function installCard(inner = false) {
   return inner ? html : `<div id="install">${html}</div>`;
 }
 const appLink = () => location.origin + '/jugar';
-const inviteText = (name, code) => `¡Te invito a mi liga «${name}» en Fivesy! ⚽ Elige 5 clubes, adivina los onces y gana Fives para potenciar tus resultados.\nCódigo: ${code}\n${location.origin}/jugar?liga=${code}`;
+const inviteText = (name, code) => `¡Te invito a mi liga «${name}» en Fivesy! ⚽ Elige 5 clubes, adivina los onces y gana Fives para potenciar tus resultados.\nCódigo: ${code}\n${location.origin}/jugar?liga=${code}${me ? '&ref=' + me.id : ''}`;
 const appText = () => `Prueba Fivesy ⚽ Alineaciones de LaLiga y un juego para competir con tus amigos: ${appLink()}`;
 const whatsapp = text => window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank', 'noopener');
 
@@ -175,7 +177,8 @@ async function submitAuth(form) {
 // ---------- Inicio: mis ligas ----------
 function viewHome() {
   if (store.get('fl_welcome')) { store.set('fl_welcome', ''); setTimeout(() => window.Bienvenida && window.Bienvenida.show(me.name), 250); }
-  const welcome = '';
+  const first = leagues[0];
+  const welcome = first ? `<section class="invcard"><span class="coinwrap" aria-hidden="true"><img class="coin" src="/fives.svg" alt="" width="64" height="64"></span><div><b>Invita a un amigo</b><p>Te regalamos <b>10 Fives</b> por cada amigo que se una a tu liga y juegue su primera jornada.</p><button class="btn primary small" type="button" data-act="whatsapp" data-code="${esc(first.code)}" data-name="${esc(first.name)}">Invitar por WhatsApp</button></div><span class="rain" aria-hidden="true"><i></i><i></i><i></i><i></i></span></section>` : '';
   const cards = leagues.map(l => `
 <li><a class="lcard" href="#/liga/${l.id}"><b>${esc(l.name)}</b>
 <span class="sub">${l.members} ${l.members === 1 ? 'participante' : 'participantes'} · código ${esc(l.code)}</span>
@@ -228,8 +231,8 @@ async function submitLeague(form) {
   const join = form.dataset.form === 'join';
   $('#submit').disabled = true;
   try {
-    const r = await api(join ? '/leagues/join' : '/leagues', { method: 'POST', body: { ...d, clubs: [...picked] } });
-    picked = new Set(); st.code = ''; store.del('fl_join'); await loadMe();
+    const r = await api(join ? '/leagues/join' : '/leagues', { method: 'POST', body: { ...d, clubs: [...picked], ...(join && store.get('fl_ref') ? { ref: Number(store.get('fl_ref')) } : {}) } });
+    picked = new Set(); st.code = ''; store.del('fl_join'); store.del('fl_ref'); await loadMe();
     toast(join ? `Te has unido a ${r.name}` : `Liga creada. Código: ${r.code}`);
     location.hash = '#/liga/' + r.id;
   } catch (e) { viewNew(e.message); }
@@ -266,7 +269,7 @@ const RULES_V2 = `<ul><li><b>Resultado 1/X/2:</b> 10 puntos si aciertas (se cuen
 <li><b>Capitán:</b> eliges un club por jornada y todo lo que puntúa en su partido cuenta ×2. Se puede cambiar hasta que empiece su partido.</li>
 <li><b>Duelos:</b> cada jornada te enfrentas a otro miembro de la liga. Gana quien sume más puntos: 3 por victoria, 1 por empate, 1 si descansas.</li>
 <li><b>Copa del Rey:</b> competición aparte, con su ranking. Solo puntúan tus clubes que juegan esa ronda; los que aún no entran o han caído descansan. El 1/X/2 es el resultado a los <b>90 minutos</b>: si hay empate es «X». Además eliges <b>quién pasa de ronda</b> (+5 si aciertas, −10 si fallas; si no eliges, 0): cuenta lo que pase en la prórroga y los penaltis.</li>
-<li><b>Fives:</b> la moneda de Fivesy. Empiezas con 10 en cada liga y ganas 1 por cada 10 puntos (virtuales, sin valor real).</li>
+<li><b>Fives:</b> la moneda de Fivesy. Empiezas con 0 en cada liga, ganas 1 por cada 10 puntos y 10 más por cada amigo que invitas y juega su primera jornada (máximo 5 amigos por liga). Son virtuales, sin valor real.</li>
 <li><b>🛡️ Escudo (10 Fives):</b> si fallas el 1/X/2 de ese partido, te llevas 4 puntos de consolación.</li>
 <li><b>🚀 Turbo (20 Fives):</b> +50 % sobre lo que puntúe ese club en ese partido (también sobre el capitán). Solo uno por jornada.</li>
 <li>Los potenciadores se activan antes del inicio del partido y, mientras siga abierto, puedes quitarlos y recuperas los Fives.</li></ul>`;
@@ -386,12 +389,13 @@ function matchCard(m, rules) {
     const label = c.lineup ? `Once guardado (${n}/11)` : (m.locked ? 'Sin once' : 'Once sin hacer');
     const capBtn = rules === 'v2' && !m.locked ? `<button type="button" class="cap ${c.captain ? 'on' : ''}" data-act="captain" data-team="${esc(c.teamId)}" aria-pressed="${!!c.captain}" title="Capitán: puntos ×2">C</button>` : (c.captain ? '<span class="cap on" title="Capitán">C</span>' : '');
     const cat = roundCache?.data?.wallet?.catalog;
+    const earnHint = rules === 'v2' && !m.played ? `<div class="earn"><img src="/fives.svg" alt="" width="18" height="18">Hasta +${m.copa ? 3 : 2} Fives con este club</div>` : '';
     const bs = c.boosts || [];
     let boostRow = '';
     if (cat && !m.locked) boostRow = `<div class="boosts" role="group" aria-label="Potenciadores de ${esc(teamName(c.teamId))}">${Object.keys(cat).map(k => `<button type="button" class="boost${bs.includes(k) ? ' on' : ''}" data-act="boost" data-kind="${k}" data-match="${esc(m.matchId)}" data-team="${esc(c.teamId)}" aria-pressed="${bs.includes(k)}" title="${esc(BOOST_HELP[k])}"><span aria-hidden="true">${BOOST_ICON[k]}</span> ${esc(cat[k].label)} <i>${bs.includes(k) ? 'Activo ✓' : cat[k].cost + ' 🪙'}</i></button>`).join('')}</div>`;
     else if (bs.length) boostRow = `<div class="boosts">${bs.map(k => `<span class="boost on static">${BOOST_ICON[k]} ${esc(k === 'shield' ? 'Escudo' : 'Turbo')}</span>`).join('')}</div>`;
     return `<div class="lrow"><span class="st ${c.lineup ? 'ok' : ''}">${esc(teamName(c.teamId))}: ${label}${bd ? `<small class="bd">${bd}</small>` : ''}</span>
-<span style="display:flex;gap:8px;align-items:center">${right}${capBtn}<a class="btn small ${m.locked || c.lineup ? '' : 'primary'}" href="#/liga/${roundCache.leagueId}/alineacion/${encodeURIComponent(m.matchId)}/${esc(c.teamId)}">${m.locked ? 'Ver' : c.lineup ? 'Editar' : 'Hacer once'}</a></span></div>${boostRow}${officialBlock(c, m)}`;
+<span style="display:flex;gap:8px;align-items:center">${right}${capBtn}<a class="btn small ${m.locked || c.lineup ? '' : 'primary'}" href="#/liga/${roundCache.leagueId}/alineacion/${encodeURIComponent(m.matchId)}/${esc(c.teamId)}">${m.locked ? 'Ver' : c.lineup ? 'Editar' : 'Hacer once'}</a></span></div>${earnHint}${boostRow}${officialBlock(c, m)}`;
   }).join('');
   // Copa: además del 1/X/2 a los 90 minutos, se elige quién pasa de ronda (cuenta la prórroga y los penaltis)
   let qrow = '';

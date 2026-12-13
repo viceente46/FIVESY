@@ -28,6 +28,13 @@ CREATE TABLE IF NOT EXISTS leagues (
   id INTEGER PRIMARY KEY, name TEXT NOT NULL, code TEXT NOT NULL UNIQUE,
   owner_id INTEGER NOT NULL REFERENCES users(id), season TEXT NOT NULL, created_at TEXT NOT NULL
 );
+-- Invitaciones: quién invitó a quién a una liga. El Five de regalo se cobra cuando el invitado ha jugado su primera jornada
+CREATE TABLE IF NOT EXISTS referrals (
+  league_id INTEGER NOT NULL REFERENCES leagues(id) ON DELETE CASCADE,
+  inviter_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  invitee_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  created_at TEXT NOT NULL, PRIMARY KEY (league_id, invitee_id)
+);
 CREATE TABLE IF NOT EXISTS league_members (
   league_id INTEGER NOT NULL REFERENCES leagues(id) ON DELETE CASCADE,
   user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
