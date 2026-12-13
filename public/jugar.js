@@ -469,6 +469,7 @@ function renderOnces() {
   $('#tab').innerHTML = `${nav}${pills}
 ${d.hidden ? `<p class="olockn">🔒 ${d.hidden} ${d.hidden === 1 ? 'partido sigue abierto' : 'partidos siguen abiertos'} · no se enseñan hasta que empiecen</p>` : ''}
 <div class="ouser"><h3>${esc(u.name)}${u.me ? ' (tú)' : ''}</h3><span class="pts ${u.points ? '' : 'zero'}">${u.points} pts</span>${rank[0] && rank[0].points > 0 && rank[0].userId === u.userId ? '<span class="ob cap2">🏆 Líder de la jornada</span>' : ''}</div>
+${u.captain ? `<p class="sub capnote" style="margin:0 0 10px">Capitán: ${crest(u.captain, 'xs')} <b>${esc(teamName(u.captain))}</b> (puntos ×2)</p>` : u.captainHidden ? '<p class="sub capnote" style="margin:0 0 10px">🔒 Capitán elegido · se verá cuando empiece su partido</p>' : ''}
 ${u.matches.length ? u.matches.map(oncMatch).join('') : '<div class="panel"><p class="sub" style="margin:0">Ninguno de sus clubes juega en esta ronda.</p></div>'}
 <p class="sub">Verde: estaba en el once oficial · Rojo: no estaba.</p>`;
 }

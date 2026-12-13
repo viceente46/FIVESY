@@ -566,7 +566,10 @@ export function leagueRoundPicks(userId, leagueId, round) {
       };
     });
     const points = matches.reduce((a, m) => a + m.clubs.reduce((b, c) => b + (c.points || 0), 0), 0);
-    return { userId: u.id, name: u.name, me: u.id === userId, captain: v.captain, points, matches };
+    // El capitán se enseña solo cuando ya ha empezado el partido de ese club (antes sería copiar al rival)
+    const capMatch = v.matches.find(m => m.clubs.some(c => c.captain));
+    const capShown = !!capMatch && (capMatch.locked || u.id === userId);
+    return { userId: u.id, name: u.name, me: u.id === userId, captain: capShown ? v.captain : null, captainHidden: !!capMatch && !capShown, points, matches };
   });
   out.sort((a, b) => (b.me - a.me));
   return { round: Number(round), closeAt: closeAt(userId, round, leagueId), hidden, members: out };
