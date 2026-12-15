@@ -638,6 +638,20 @@ function copaEliminated(clubId) {
   });
 }
 
+// Lista de partidos de Copa para el panel (con el resultado que haya, también el fijado desde el panel)
+export function copaAdminList() {
+  const copa = deps.copa();
+  if (!copa) return { teams: [], rounds: [] };
+  const ov = Object.fromEntries(db.prepare('SELECT match_id, gh, ga, pass FROM copa_results').all().map(r => [r.match_id, r]));
+  const byRound = {};
+  for (const x of copa.matches) {
+    const id = copaMatchId(x), o = x.gh === null ? ov[id] : null;
+    (byRound[x.round] ??= []).push([x.home, x.away, x.date, null, o ? o.gh : x.gh, o ? o.ga : x.ga, id, o ? o.pass : x.pass]);
+  }
+  const rounds = Object.keys(byRound).map(Number).sort((a, b) => a - b).map(r => ({ round: COPA_BASE + r, label: `Copa · ${copa.rounds[String(r)] || 'ronda ' + r}`, copa: true, matches: byRound[r] }));
+  return { teams: copa.teams, rounds };
+}
+
 // Resultado de un partido de Copa a los 90 minutos (sin prórroga ni penaltis). Si hay empate, «pass» dice quién pasa. Se guarda en data/copa.json.
 export function setCopaResult(matchId, gh, ga, pass = null) {
   const m = matchRow(matchId);
