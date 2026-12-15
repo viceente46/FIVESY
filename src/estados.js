@@ -37,6 +37,11 @@ export function applyPosiciones(manual, patch) {
     const p = manual?.players?.find(x => x.id === String(b.id));
     if (p && ['POR', 'DEF', 'MED', 'DEL'].includes(b.pos) && p.pos !== b.pos) { p.pos = b.pos; n++; }
   }
+  for (const b of patch?.alt || []) {
+    const p = manual?.players?.find(x => x.id === String(b.id));
+    const alt = ['POR', 'DEF', 'MED', 'DEL'].includes(b.alt) && b.alt !== p?.pos ? b.alt : null;
+    if (p && alt && p.alt !== alt) { p.alt = alt; n++; }
+  }
   return n;
 }
 

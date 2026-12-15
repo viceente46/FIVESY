@@ -462,6 +462,7 @@ function renderSquad() {
     <td>${avatar(p, 'sm')}</td>
     <td><input type="text" value="${esc(p.name)}" maxlength="60" data-ent="player" data-id="${p.id}" data-f="name" aria-label="Nombre"></td>
     <td>${posSelect(p.pos, `data-ent="player" data-id="${p.id}" data-f="pos" aria-label="Posición"`)}</td>
+    <td><select data-ent="player" data-id="${p.id}" data-f="alt" aria-label="También juega de"><option value="">—</option>${POS.filter(k => k !== p.pos && k !== 'POR').map(k => `<option value="${k}"${k === p.alt ? ' selected' : ''}>${POSN[k]}</option>`).join('')}</select></td>
     <td>${roleSelect(p, `data-ent="player" data-id="${p.id}" data-f="role" aria-label="Rol en el campo"`)}</td>
     <td>${statusSelect(p.status, `data-ent="player" data-id="${p.id}" data-f="status" aria-label="Estado"`)}</td>
     <td><div class="pc"><input type="range" min="0" max="100" value="${p.pct}" data-pctr="${p.id}" aria-label="Porcentaje de ${esc(p.name)}"><input type="number" min="0" max="100" value="${p.pct}" data-pct="${p.id}" aria-label="Porcentaje"><span>%</span></div></td>
@@ -482,7 +483,7 @@ function renderSquad() {
         <label class="f" for="np-pct">Porcentaje<input type="number" id="np-pct" min="0" max="100" value="60"></label>
         <button class="btn primary" type="button" data-act="add-player">Añadir</button>
       </div></div>
-    <div class="card scrollx"><table class="tbl"><thead><tr><th></th><th>Nombre</th><th>Posición</th><th>Rol en el campo</th><th>Estado</th><th>Porcentaje</th><th>Equipo</th><th></th></tr></thead>
+    <div class="card scrollx"><table class="tbl"><thead><tr><th></th><th>Nombre</th><th>Posición</th><th>También juega de</th><th>Rol en el campo</th><th>Estado</th><th>Porcentaje</th><th>Equipo</th><th></th></tr></thead>
       <tbody>${rows || '<tr><td colspan="8" class="hint">Este equipo no tiene jugadores. Añádelos arriba.</td></tr>'}</tbody></table></div>`;
 }
 

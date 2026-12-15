@@ -96,6 +96,7 @@ export function validateManual(input) {
       name,
       pos: POS.includes(p.pos) ? p.pos : 'MED',
       ...(ROLE_KEYS.includes(p.role) ? { role: p.role } : {}),
+      ...(POS.includes(p.alt) && p.alt !== p.pos ? { alt: p.alt } : {}),
       pct: intIn(p.pct, 0, 100, 0),
       status: STATUS.includes(p.status) ? p.status : 'ok',
       photo
@@ -177,7 +178,7 @@ export function manualToLiga(m) {
   const teams = m.teams.map(t => {
     const players = m.players
       .filter(p => p.team === t.id)
-      .map(p => [p.name, p.pos, 0, 0, 0, 0, p.status, p.photo, p.id, p.pct, p.card || null, p.role || null]);
+      .map(p => [p.name, p.pos, 0, 0, 0, 0, p.status, p.photo, p.id, p.pct, p.card || null, p.role || null, p.alt || null]);
     const next = upcoming
       .filter(x => x.home === t.id || x.away === t.id)
       .slice(0, 3)

@@ -1,16 +1,12 @@
 {
- "id": "2026-12-11-pos-guler-diomande",
- "nota": "Cambios de posición. Se aplican una sola vez al arrancar; después manda el panel.",
- "pos": [
+ "id": "2026-12-15-alt-alexander-arnold",
+ "nota": "Posiciones alternativas (juega de dos cosas). Se aplican una sola vez al arrancar; después manda el panel.",
+ "pos": [],
+ "alt": [
   {
-   "id": "291964",
-   "name": "A. Güler",
-   "pos": "DEL"
-  },
-  {
-   "id": "513776",
-   "name": "Y. Diomande",
-   "pos": "DEL"
+   "id": "283",
+   "name": "T. Alexander-Arnold",
+   "alt": "MED"
   }
  ]
 }

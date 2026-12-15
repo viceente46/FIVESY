@@ -39,3 +39,18 @@ test('applyPosiciones cambia la posición y ignora valores raros', () => {
   assert.equal(applyPosiciones(m, { pos: [{ id: '1', pos: 'DEL' }, { id: '2', pos: 'XX' }, { id: '9', pos: 'DEL' }] }), 1);
   assert.deepEqual(m.players.map(p => p.pos), ['DEL', 'DEF']);
 });
+
+import { validateManual, manualToLiga } from '../src/manual.js';
+test('posición alternativa: el parche la aplica y llega a la página pública', async () => {
+  const m = { players: [{ id: '1', pos: 'DEF' }, { id: '2', pos: 'MED' }] };
+  assert.equal(applyPosiciones(m, { alt: [{ id: '1', alt: 'MED' }, { id: '2', alt: 'MED' }, { id: '1', alt: 'XX' }, { id: '9', alt: 'DEF' }] }), 1);
+  assert.equal(m.players[0].alt, 'MED');
+  assert.equal(m.players[1].alt, undefined, 'la misma posición no cuenta como alternativa');
+  const fs = await import('node:fs');
+  const man = JSON.parse(fs.readFileSync(new URL('../data/manual.json', import.meta.url), 'utf8'));
+  const v = validateManual(man);
+  assert.equal(v.players.find(p => p.id === '283').alt, 'MED');
+  const liga = manualToLiga(v);
+  const row = liga.teams.flatMap(t => t.players).find(p => p[8] === '283');
+  assert.equal(row[12], 'MED');
+});
