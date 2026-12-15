@@ -167,6 +167,7 @@ input[type=range] { accent-color: var(--accent); width: 100%; min-width: 80px; }
   .tok .pc span { display: none; }
   .tok .st { font-size: .54rem; padding: 2px 4px; letter-spacing: 0; }
 }
+[data-confirm] { min-width: 96px; white-space: nowrap; }
 </style>
 <link rel="icon" href="/icon.svg" type="image/svg+xml"><meta name="theme-color" content="#f3f6f4">
 <link rel="stylesheet" href="/brand.css">
@@ -384,7 +385,13 @@ function render() {
   renderNav();
   if (!S.doc) { $('#main').innerHTML = onboarding(); return; }
   const views = { lineup: renderLineup, squad: renderSquad, teams: renderTeams, calendar: renderCalendar, news: renderNews, backups: renderBackups };
-  $('#main').innerHTML = banner() + views[S.tab]();
+  // Se conserva dónde estabas (scroll de la página y de las tablas anchas): si no, al pulsar «Borrar» la tabla volvía al inicio y el botón «¿Seguro?» quedaba fuera de la pantalla
+  const main = $('#main'), sx = window.scrollX, sy = window.scrollY;
+  const kept = [...main.querySelectorAll('*')].map((e, i) => [i, e.scrollLeft, e.scrollTop]).filter(x => x[1] || x[2]);
+  main.innerHTML = banner() + views[S.tab]();
+  const all = main.querySelectorAll('*');
+  kept.forEach(([i, l, t]) => { if (all[i]) { all[i].scrollLeft = l; all[i].scrollTop = t; } });
+  window.scrollTo(sx, sy);
 }
 
 function onboarding() {
@@ -845,7 +852,7 @@ document.addEventListener('click', async e => {
   const el = e.target;
   if (S.confirm && !el.closest('[data-confirm="' + S.confirm + '"]')) { S.confirm = null; if (!el.closest('[data-act]')) render(); }
   const tab = el.closest('[data-tab]');
-  if (tab) { S.tab = tab.dataset.tab; S.err = ''; S.info = ''; S.sel = null; if (S.tab === 'news') await loadAlerts(); if (S.tab === 'backups') await loadBackups(); if (S.tab === 'calendar') await loadSync(); render(); return; }
+  if (tab) { S.tab = tab.dataset.tab; S.err = ''; S.info = ''; S.sel = null; if (S.tab === 'news') await loadAlerts(); if (S.tab === 'backups') await loadBackups(); if (S.tab === 'calendar') await loadSync(); render(); window.scrollTo(0, 0); $('#main').querySelectorAll('*').forEach(e => { if (e.scrollLeft) e.scrollLeft = 0; }); return; }
   const st = el.closest('[data-status]');
   if (st) {
     const p = player(st.dataset.status);
