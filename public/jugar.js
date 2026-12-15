@@ -145,7 +145,7 @@ async function loadPublic() {
     for (const t of meta.extraTeams || []) codes[t.id] = t.code;
     for (const t of liga.teams) {
       codes[t.id] = t.code;
-      squads[t.id] = t.players.map(p => ({ name: p[0], pos: p[1], status: p[6], id: p[8], pct: p[9] ?? 0, photo: !!p[7], card: p[10] || null }));
+      squads[t.id] = t.players.map(p => ({ name: p[0], pos: p[1], status: p[6], id: p[8], pct: p[9] ?? 0, photo: !!p[7], card: p[10] || null, alt: p[12] || null }));
     }
   }
 }
@@ -567,6 +567,13 @@ function layout(ids, wanted) {
   }
   const [d, m, f] = FORMS[form];
   const size = { POR: 1, DEF: d, MED: m, DEL: f };
+  // Un jugador con dos posiciones (p. ej. defensa y medio) pasa a la otra línea si en la suya ya no caben
+  for (const pos of POS) {
+    for (const id of [...by[pos]].reverse()) {
+      const alt = byId(id)?.alt;
+      if (by[pos].length > size[pos] && alt && by[alt].length < size[alt]) { by[pos].splice(by[pos].indexOf(id), 1); by[alt].push(id); }
+    }
+  }
   const slots = {}, dropped = [];
   for (const pos of POS) {
     slots[pos] = Array.from({ length: size[pos] }, (_, i) => by[pos][i] ?? null);
@@ -597,13 +604,13 @@ ${POS.map(pos => ed.slots[pos].map((_, i) => fslot(pos, i, ed.slots[pos].length)
   const act = ed.active;
   const posList = act ? [act.pos] : POS;
   const groups = posList.map(pos => {
-    const ps = squad.filter(p => p.pos === pos);
+    const ps = squad.filter(p => p.pos === pos || (act && p.alt === pos));
     if (!ps.length) return '';
     return `<section class="pgroup"><h3>${POS_NAME[pos]}</h3><ul class="plist">${ps.map(p => {
       const on = sel.has(p.id);
       let mark = '';
       if (off) mark = off.has(p.id) ? '<span class="hit">Titular</span>' : on ? '<span class="miss">No fue titular</span>' : '';
-      const note = [p.status === 'baja' ? 'Baja' : p.status === 'duda' ? 'Duda' : ''].filter(Boolean).join(' · ');
+      const note = [p.pos !== pos ? `Juega también de ${POS_NAME[p.pos].toLowerCase().replace(/s$/, '')}` : p.alt ? `También ${POS_NAME[p.alt].toLowerCase().replace(/s$/, '')}` : '', p.status === 'baja' ? 'Baja' : p.status === 'duda' ? 'Duda' : ''].filter(Boolean).join(' · ');
       return `<li><button type="button" class="pick ${p.status === 'baja' ? 'baja' : ''}" data-act="place" data-id="${esc(p.id)}" aria-pressed="${on}" ${locked ? 'disabled' : ''}>${face(p, 'sm')}<span>${esc(p.name)}<small>${esc(note)}</small></span>${mark}</button></li>`;
     }).join('')}</ul></section>`;
   }).join('');
@@ -622,16 +629,23 @@ ${groups}`;
 }
 function place(id) {
   const p = byId(id); if (!p) return;
-  const row = ed.slots[p.pos];
-  const at = row.indexOf(id);
-  if (at >= 0 && !(ed.active && ed.active.pos === p.pos && ed.active.i !== at)) { row[at] = null; ed.active = null; return; } // quitar
-  let i;
-  if (ed.active && ed.active.pos === p.pos) { i = ed.active.i; if (at >= 0) row[at] = null; }
-  else if (ed.active) { toast(`Ese hueco es de ${ed.active.pos}`, true); return; }
-  else { i = row.indexOf(null); if (i < 0) return toast(`No quedan huecos de ${p.pos}: quita a alguien o cambia de sistema`, true); }
-  row[i] = id;
-  const next = row.indexOf(null);
-  ed.active = ed.active && next >= 0 ? { pos: p.pos, i: next } : null;
+  const lines = [p.pos, ...(p.alt ? [p.alt] : [])];
+  const cur = lines.find(k => ed.slots[k].includes(id));
+  const target = ed.active && lines.includes(ed.active.pos) ? ed.active : null;
+  // Quitar: ya está en el campo y no se está eligiendo otro hueco para él
+  if (cur && !(ed.active && !(ed.active.pos === cur && ed.slots[cur][ed.active.i] === id) && target)) { ed.slots[cur][ed.slots[cur].indexOf(id)] = null; ed.active = null; return; }
+  if (ed.active && !target) { toast(`Ese hueco es de ${ed.active.pos}`, true); return; }
+  let pos, i;
+  if (target) { pos = target.pos; i = target.i; }
+  else {
+    pos = lines.find(k => ed.slots[k].includes(null));
+    if (!pos) return toast(`No quedan huecos de ${lines.join(' ni de ')}: quita a alguien o cambia de sistema`, true);
+    i = ed.slots[pos].indexOf(null);
+  }
+  lines.forEach(k => { const at = ed.slots[k].indexOf(id); if (at >= 0) ed.slots[k][at] = null; });
+  ed.slots[pos][i] = id;
+  const next = ed.slots[pos].indexOf(null);
+  ed.active = ed.active && next >= 0 ? { pos, i: next } : null;
 }
 function changeForm(f) {
   const ids = placed();
