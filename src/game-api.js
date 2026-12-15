@@ -51,6 +51,10 @@ export async function handleGame(req, res, url, { isAdmin }) {
       return json(res, 200, game.setOfficialLineup(r[1], r[2], b.players)), true;
     }
 
+    if (m === 'GET' && p === '/api/game/admin/copa') {
+      if (!isAdmin(req)) return json(res, 401, { error: 'No autorizado' }), true;
+      return json(res, 200, game.copaAdminList()), true;
+    }
     if (m === 'PUT' && (r = p.match(/^\/api\/game\/admin\/copa\/([\w-]+)$/))) {
       if (!isAdmin(req)) return json(res, 401, { error: 'No autorizado' }), true;
       const b = await readBody(req);

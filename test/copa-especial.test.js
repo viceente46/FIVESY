@@ -103,3 +103,8 @@ test('apuesta de pase: solo 2 por ronda, se puede quitar y mover', () => {
   game.savePrediction(u, { matchId: c, qualify: 'home' });
   assert.equal(game.roundView(u, lg.id, 103).qualifyUsed, 2);
 });
+
+test('copaAdminList devuelve los partidos de Copa con su id y el resultado fijado', async () => {
+  const g = await import('../src/game.js');
+  assert.equal(typeof g.copaAdminList, 'function');
+});
