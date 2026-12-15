@@ -1,0 +1,32 @@
+/* «Campo vivo»: aspecto de césped con tarjetas de cristal para toda la zona Jugar (solo la página /jugar, con <body class="cv">) */
+html:has(body.cv) { background: #083a24; }
+body.cv {
+  --bg: #0a4a2c; --surface: rgba(255,255,255,.09); --surface-2: rgba(0,0,0,.24);
+  --fg: #f4fbf7; --muted: #b8f5d6; --line: rgba(255,255,255,.2);
+  --accent: #22fb9a; --accent-fill: #22fb9a; --accent-soft: rgba(34,251,154,.16); --on-accent: #06130c;
+  --ok: #4be08f; --ok-soft: rgba(75,224,143,.18); --warn: #ffd27a; --warn-soft: rgba(255,210,122,.16); --bad: #ff9a9a; --bad-soft: rgba(255,154,154,.16);
+  --pitch-a: #1d5a3a; --pitch-b: #18502f;
+  background: linear-gradient(180deg, #0d5c36 0%, #083a24 100%) fixed; color: var(--fg);
+}
+body.cv::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: repeating-linear-gradient(180deg, rgba(255,255,255,.035) 0 60px, transparent 60px 120px); }
+body.cv .themebtn { display: none; }
+body.cv nav.bn { background: rgba(6,30,19,.94) !important; border-top-color: rgba(255,255,255,.14); backdrop-filter: blur(8px); }
+body.cv .bn a { color: #a9d9bf; } body.cv .bn a[aria-current], body.cv .bn a.on, body.cv .bn a.active { color: var(--accent); }
+body.cv header, body.cv .top, body.cv .topbar, body.cv .site-header { background: transparent; border-color: rgba(255,255,255,.14); }
+/* tarjetas de cristal */
+body.cv .panel, body.cv .lcard, body.cv .mcard, body.cv .card, body.cv .match, body.cv details, body.cv .ofx, body.cv .avpick, body.cv .intro {
+  background: var(--surface); border: 1px solid var(--line); backdrop-filter: blur(6px); box-shadow: none;
+}
+body.cv .btn { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.28); color: var(--fg); }
+body.cv .btn:hover { background: rgba(255,255,255,.16); }
+body.cv .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); box-shadow: 0 8px 22px rgba(34,251,154,.28); }
+body.cv .in, body.cv input, body.cv select, body.cv textarea { background: rgba(0,0,0,.28); border: 1px solid var(--line); color: var(--fg); }
+body.cv .seg button[aria-pressed="true"], body.cv .tabs button[aria-pressed="true"], body.cv .tabs a[aria-current] { background: var(--accent); color: var(--on-accent); }
+body.cv .roundnav b { font: 700 1.35rem var(--font-display); }
+body.cv .roundnav .btn { min-width: 44px; min-height: 44px; border-radius: 12px; }
+body.cv h1, body.cv h2 { letter-spacing: -.02em; }
+/* escudos: forma de escudo con los colores del club (si carga la imagen oficial, se ve circular y limpia) */
+.crest.shield { border-radius: 0; clip-path: polygon(0 0,100% 0,100% 52%,90% 74%,50% 100%,10% 74%,0 52%); width: 1.0em; padding-bottom: .12em; box-sizing: border-box; background: rgba(255,255,255,.14); }
+.crest.shield.xs { width: 24px; height: 27px; } .crest.shield.md { width: 40px; height: 45px; } .crest.shield.sm { width: 32px; height: 36px; } .crest.shield.xl { width: 58px; height: 65px; } .crest.shield.s { width: 30px; height: 34px; }
+.crest.shield.hasimg { clip-path: none; border-radius: 50%; padding-bottom: 0; background: rgba(255,255,255,.9) !important; height: auto; aspect-ratio: 1; }
+.crest.shield.lg { box-shadow: none; }
