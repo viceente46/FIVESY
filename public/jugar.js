@@ -105,7 +105,22 @@ const roundList = () => compNow() === 'copa' ? meta.copa.rounds.map(r => r.round
 const curRound = () => st.round ?? (compNow() === 'copa' ? meta.copa.currentRound : meta.currentRound);
 const roundLabel = r => isCopaRound(r) ? `${meta.copa.name} · ${meta.copa.rounds.find(x => x.round === Number(r))?.label || 'ronda ' + (r - 100)}` : `Jornada ${r}`;
 // Escudo y cara: la imagen va encima de las iniciales y, si no carga, se quita
-const crest = (id, size = 'xs') => `<span class="crest lg ${size}">${esc(codes[id] || teamName(id).slice(0, 3).toUpperCase())}<img src="/img/t/${esc(id)}" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>`;
+// Escudo: si carga la imagen se ve ella; si no, un escudo con los colores del club y sus siglas
+const stripesCss = (a, b) => `linear-gradient(90deg,${[0, 1, 2, 3, 4, 5].map(i => `${i % 2 ? b : a} ${(i * 16.67).toFixed(1)}% ${((i + 1) * 16.67).toFixed(1)}%`).join(',')})`;
+const CLUB_LOOK = {
+  BAR: [stripesCss('#004d98', '#a50044'), '#fff'], ATM: [stripesCss('#cb3524', '#ffffff'), '#fff'], REA: ['linear-gradient(180deg,#fff,#e9edf3)', '#14213d'],
+  BET: [stripesCss('#0bb363', '#ffffff'), '#fff'], SEV: ['linear-gradient(180deg,#fff,#e8e8e8)', '#c8102e'], VIL: ['linear-gradient(180deg,#ffe114,#e8c800)', '#00468b'],
+  VAL: ['linear-gradient(180deg,#fff,#e8e8e8)', '#1d1d1b'], BIL: [stripesCss('#ee2523', '#ffffff'), '#fff'], RSO: [stripesCss('#0067b1', '#ffffff'), '#fff'],
+  OSA: ['linear-gradient(180deg,#d91a21,#a6121a)', '#fff'], GET: ['linear-gradient(180deg,#1a6fc4,#0b4a8c)', '#fff'], CEL: ['linear-gradient(180deg,#8ac3ee,#6aaee0)', '#13306a'],
+  RAY: ['linear-gradient(180deg,#fff,#e8e8e8)', '#e53027'], ALA: [stripesCss('#0761af', '#ffffff'), '#fff'], ELC: ['linear-gradient(180deg,#fff,#e8e8e8)', '#0a7f3f'],
+  LEV: [stripesCss('#1c58a8', '#a50044'), '#fff'], 'MÁL': ['linear-gradient(180deg,#4aa3df,#2f86c4)', '#fff'], DEP: [stripesCss('#ffffff', '#1e5bb8'), '#fff'],
+  ESP: [stripesCss('#1e5bb8', '#ffffff'), '#fff'], RAC: ['linear-gradient(180deg,#0a8f4d,#077038)', '#fff']
+};
+const crest = (id, size = 'xs') => {
+  const code = codes[id] || teamName(id).slice(0, 3).toUpperCase(), look = CLUB_LOOK[code];
+  const st = look ? ` style="background:${look[0]};color:${look[1]}${look[1] === '#fff' ? ';text-shadow:0 0 3px rgba(0,0,0,.65)' : ''}"` : '';
+  return `<span class="crest lg shield ${size}"${st}>${esc(code)}<img src="/img/t/${esc(id)}" alt="" loading="lazy" decoding="async" onload="this.parentNode.classList.add('hasimg')" onerror="this.remove()"></span>`;
+};
 const initials = n => String(n).trim().split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase();
 const CARD_TXT = { R: 'Expulsado: no juega el próximo partido', Y5: '5 amarillas: no juega el próximo partido', Y4: 'Apercibido: una amarilla más y se pierde el siguiente partido' };
 const cardBadge = p => (p.card ? `<b class="cardb c-${p.card}" title="${CARD_TXT[p.card]}">${p.card === 'R' ? '' : p.card.slice(1)}</b>` : '');
