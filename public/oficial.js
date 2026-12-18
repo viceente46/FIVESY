@@ -89,7 +89,8 @@ ${st.msg ? `<p class="of-msg${st.err ? ' err' : ''}" id="of-msg" role="status">$
       (c.teams || []).forEach(t => { T[t.id] ??= { id: t.id, name: t.name, players: [] }; });
       rounds = [...D.calendar, ...c.rounds];
       const meta = await (await fetch('/api/game/meta')).json();
-      if (meta.currentComp === 'copa' && meta.copa?.currentRound && st.round === (meta.ligaClose?.round || D.calendar[0]?.round)) st.round = meta.copa.currentRound;
+      const now = Date.now(), pend = [...c.rounds].reverse().find(x => x.matches.some(m => m[4] == null && new Date(m[2]) <= now));
+      if (st.round === st.ligaRound) { if (pend) st.round = pend.round; else if (meta.currentComp === 'copa' && meta.copa?.currentRound) st.round = meta.copa.currentRound; }
       draw();
     } catch {}
   }
@@ -116,6 +117,7 @@ ${st.msg ? `<p class="of-msg${st.err ? ' err' : ''}" id="of-msg" role="status">$
     const ms = (cal?.matches || []).map((m, i) => ({ m, i })).sort((a, b) => a.m[2].localeCompare(b.m[2]));
     app.innerHTML = `<h1>Onces oficiales</h1><p class="sub">Para que se puntúen los onces de los jugadores, carga aquí el once que ha salido de titular en cada equipo. El resultado de la Liga se mete en el panel de administración (Calendario); el de la Copa, aquí mismo en cada partido.</p>
 ${autoCard()}
+${rounds.some(r => r.copa) ? `<div class="seg o-comp" role="group" aria-label="Competición"><button type="button" data-comp="liga" aria-pressed="${!cal?.copa}">Liga</button><button type="button" data-comp="copa" aria-pressed="${!!cal?.copa}">Copa del Rey</button></div>` : ''}
 <div class="roundnav"><button class="btn" type="button" data-d="-1" ${idx <= 0 ? 'disabled' : ''}>‹</button><b>${esc(cal?.label || 'Jornada ' + st.round)}</b><button class="btn" type="button" data-d="1" ${idx >= rounds.length - 1 ? 'disabled' : ''}>›</button></div>
 ${st.msg && st.open == null ? `<p class="of-msg${st.err ? ' err' : ''}" role="status">${esc(st.msg)}</p>` : ''}
 ${ms.map(({ m, i }) => { const open = st.open === i, started = new Date(m[2]) <= now; const nd = [m[0], m[1]].filter(t => st.done[mid(m) + '|' + t]).length, need = [m[0], m[1]].filter(t => T[t]?.players?.length).length; return `<article class="o-card${open ? ' open' : ''}"><button type="button" class="o-head of-head" data-open="${i}"><span class="o-team"><b>${esc(T[m[0]]?.name)}</b></span><span class="o-mid">${m[4] != null ? `<b class="o-score">${m[4]} – ${m[5]}</b>` : '<b class="o-time">vs</b>'}<small>${esc(when(m[2], { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }))}${started ? '' : ' · sin empezar'}</small></span><span class="o-team"><b>${esc(T[m[1]]?.name)}</b></span></button>${need ? `<div class="o-quick"><span class="o-st ${nd === need ? 'ok' : nd ? 'part' : ''}">${nd === need ? '✓ Onces cargados' : nd ? `${nd} de ${need} cargados` : 'Onces sin cargar'}</span>${nd < need ? `<button type="button" data-quick="${i}" ${st.busy ? 'disabled' : ''}>⚡ Confirmar probables</button>` : ''}</div>` : ''}${cal.copa ? resBox(m, i) : ''}${open ? detail(m) : ''}</article>`; }).join('')}`;
@@ -135,6 +137,15 @@ ${ms.map(({ m, i }) => { const open = st.open === i, started = new Date(m[2]) <=
     if (el.dataset.auto) return loadAuto(true);
     if (el.dataset.quick != null) return quick(Number(el.dataset.quick));
     if (el.dataset.cres != null) return saveRes(Number(el.dataset.cres));
+    if (el.dataset.comp) {
+      if (el.dataset.comp === 'copa') {
+        const cr = rounds.filter(r => r.copa), now = Date.now();
+        // La ronda de Copa más reciente con partidos ya jugados y sin resultado; si no hay, la más reciente que haya empezado; si no, la primera
+        const r = [...cr].reverse().find(x => x.matches.some(m => m[4] == null && new Date(m[2]) <= now)) || [...cr].reverse().find(x => x.matches.some(m => new Date(m[2]) <= now)) || cr[0];
+        if (r) { st.round = r.round; st.open = null; say(''); }
+      } else { st.round = st.ligaRound ?? rounds[0]?.round; st.open = null; say(''); }
+      draw(); scrollTo(0, y); return;
+    }
     if (el.dataset.d) { const i = rounds.findIndex(r => r.round === st.round) + Number(el.dataset.d); if (rounds[i]) { st.round = rounds[i].round; st.open = null; } }
     else if (el.dataset.open != null) { st.open = st.open === Number(el.dataset.open) ? null : Number(el.dataset.open); st.side = 0; say(''); }
     else if (el.dataset.side) { st.side = Number(el.dataset.side); say(''); }
@@ -145,7 +156,7 @@ ${ms.map(({ m, i }) => { const open = st.open === i, started = new Date(m[2]) <=
   (async () => {
     try {
       D = await (await fetch('/api/liga', { cache: 'no-store' })).json(); T = Object.fromEntries(D.teams.map(t => [t.id, t])); rounds = D.calendar; setTimeout(async () => { try { const r = await fetch('/api/admin/official-loaded', { headers: { Authorization: 'Bearer ' + token } }); if (r.ok) (await r.json()).keys.forEach(k => { st.done[k] = true; }); } catch {} draw(); loadAuto(false); }, 0);
-      const meta = await (await fetch('/api/game/meta')).json(); st.round = meta.ligaClose?.round || rounds[0]?.round; draw(); await loadCopa();
+      const meta = await (await fetch('/api/game/meta')).json(); st.round = st.ligaRound = meta.ligaClose?.round || rounds[0]?.round; draw(); await loadCopa();
     } catch { app.innerHTML = '<p class="lead">No se han podido cargar los datos.</p>'; }
   })();
 })();
