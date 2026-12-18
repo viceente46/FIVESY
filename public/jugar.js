@@ -41,6 +41,20 @@ function confetti(n = 26) {
   document.body.appendChild(box); setTimeout(() => box.remove(), 2200);
 }
 const BOOST_ICON = { shield: '🛡️', turbo: '🚀' };
+// Ventana de confirmación (devuelve true si se acepta). Sin botón «ok» solo informa.
+function confirmBox({ icon, title, text, ok, cancel = 'Cancelar' }) {
+  return new Promise(resolve => {
+    const box = document.createElement('div');
+    box.className = 'cfm';
+    box.innerHTML = `<div class="cfm-card" role="alertdialog" aria-modal="true" aria-labelledby="cfm-t"><div class="cfm-ico" aria-hidden="true">${icon || ''}</div><h3 id="cfm-t">${esc(title)}</h3><p>${text}</p><div class="cfm-act">${ok ? `<button type="button" class="btn" data-r="0">${esc(cancel)}</button><button type="button" class="btn primary" data-r="1">${esc(ok)}</button>` : `<button type="button" class="btn primary" data-r="0">Vale</button>`}</div></div>`;
+    const done = v => { box.remove(); document.removeEventListener('keydown', key); resolve(v); };
+    const key = e => { if (e.key === 'Escape') done(false); };
+    box.addEventListener('click', e => { const b = e.target.closest('button[data-r]'); if (b) done(b.dataset.r === '1'); else if (e.target === box) done(false); });
+    document.addEventListener('keydown', key);
+    document.body.appendChild(box);
+    box.querySelector('.btn.primary').focus();
+  });
+}
 const BOOST_HELP = { shield: 'Si fallas el 1/X/2 de este partido, ganas 4 puntos de consolación.', turbo: 'Suma un 50 % más a lo que puntúe este club en este partido. Solo uno por jornada.' };
 // Cartera: monedas, lo que falta para la siguiente y a qué se puede dedicar
 function walletBar(w) {
@@ -756,13 +770,23 @@ app.addEventListener('click', async e => {
     if (act === 'install-hide') { store.set('fl_install_hide', '1'); const box = document.getElementById('install'); if (box) box.innerHTML = ''; return; }
     if (act === 'boost') {
       const on = el.getAttribute('aria-pressed') === 'true', kind = el.dataset.kind;
+      if (!on) {
+        // Antes de gastar monedas se pide confirmación
+        const w = roundCache.data.wallet, item = w?.catalog?.[kind];
+        if (item) {
+          if (w.balance < item.cost) { await confirmBox({ icon: '🪙', title: 'Te faltan Fives', text: `Tienes <b>${w.balance}</b> y el ${esc(item.label)} cuesta <b>${item.cost}</b>. Consigues 1 Five por cada 10 puntos.` }); return; }
+          const clubName = teamName(el.dataset.team);
+          const okk = await confirmBox({ icon: BOOST_ICON[kind], title: `¿Activar ${item.label}?`, text: `Se te quitarán <b>${item.cost} Fives</b> ahora (te quedarán <b>${w.balance - item.cost}</b>) para ${esc(clubName)}. Mientras el partido siga abierto puedes quitarlo y recuperarlos.`, ok: `Activar por ${item.cost} 🪙` });
+          if (!okk) return;
+        }
+      }
       const r = await api(`/leagues/${roundCache.leagueId}/boosts${on ? '/remove' : ''}`, { method: 'POST', body: { matchId: el.dataset.match, teamId: el.dataset.team, kind } });
       const club = roundCache.data.matches.find(x => x.matchId === el.dataset.match)?.clubs.find(c => c.teamId === el.dataset.team);
       if (club) club.boosts = on ? (club.boosts || []).filter(k => k !== kind) : [...(club.boosts || []), kind];
       roundCache.data.wallet = r.wallet;
       const y = window.scrollY; renderJornada(roundCache.data, roundCache.round); window.scrollTo(0, y);
       if (on) toast('Potenciador devuelto: recuperas tus Fives');
-      else { toast(`${BOOST_ICON[kind]} ${r.wallet.catalog[kind].label} activado. ¡A por ello!`); confetti(14); }
+      else { toast(`${BOOST_ICON[kind]} ${r.wallet.catalog[kind].label} activado · −${r.wallet.catalog[kind].cost} Fives. ¡A por ello!`); confetti(14); }
       return;
     }
     if (ed && !ed.locked && ['slot', 'place', 'form', 'clear', 'cancel'].includes(act)) {

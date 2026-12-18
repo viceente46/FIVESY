@@ -265,3 +265,13 @@ h1.mt { gap: 12px; }
 @keyframes bet-in { 0% { transform: scale(.94); } 60% { transform: scale(1.04); } 100% { transform: scale(1); } }
 @keyframes shake { 0%,100% { transform: translateX(0); } 20% { transform: translateX(-6px); } 40% { transform: translateX(6px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(4px); } }
 @media (prefers-reduced-motion: reduce) { .pip.on, .pbtn.bet, .pbtn.shake { animation: none; } }
+
+/* Ventana de confirmación */
+.cfm { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; padding: 20px; background: rgba(4, 12, 8, .6); backdrop-filter: blur(3px); animation: cfmin .15s ease-out; }
+.cfm-card { width: min(380px, 100%); border-radius: 20px; padding: 22px 20px 18px; background: var(--card, #fff); color: var(--fg, #10201a); border: 1px solid var(--line, rgba(0,0,0,.1)); box-shadow: 0 20px 60px rgba(0,0,0,.4); text-align: center; animation: cfmpop .2s cubic-bezier(.2,1.3,.4,1); }
+.cfm-ico { font-size: 2.2rem; line-height: 1; margin-bottom: 8px; }
+.cfm-card h3 { margin: 0 0 8px; font: 700 1.2rem 'Space Grotesk', system-ui, sans-serif; }
+.cfm-card p { margin: 0 0 16px; font-size: .92rem; line-height: 1.45; opacity: .85; }
+.cfm-act { display: flex; gap: 10px; } .cfm-act .btn { flex: 1; justify-content: center; }
+@keyframes cfmin { from { opacity: 0; } } @keyframes cfmpop { from { transform: scale(.92); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .cfm, .cfm-card { animation: none; } }
