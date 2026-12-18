@@ -14,3 +14,4 @@
 .o-res input[type=number] { width: 56px; padding: 8px; font: 700 1rem inherit; text-align: center; border: 1px solid var(--line, #c9d3cd); border-radius: 10px; background: var(--card, #fff); color: inherit; }
 .o-res select { padding: 8px; border-radius: 10px; border: 1px solid var(--line, #c9d3cd); background: var(--card, #fff); color: inherit; font: inherit; max-width: 100%; }
 .o-res small { flex-basis: 100%; }
+.o-comp { margin: 4px 0 10px; }
